@@ -75,8 +75,8 @@ Deno.serve(async (req: Request) => {
   }));
   await sendAll(0);
   if (msg.dp && sent > 0) {
-    // double ping: ring twice more, ~4 s apart (the ring sound is ~3 s), after the response has gone out
-    const more = (async () => { for (let i = 1; i <= 2; i++) { await new Promise((r) => setTimeout(r, 4000)); await sendAll(i); } })();
+    // double ping: ring twice more, ~5.5 s apart (the ring sound is ~5 s), after the response has gone out
+    const more = (async () => { for (let i = 1; i <= 2; i++) { await new Promise((r) => setTimeout(r, 5500)); await sendAll(i); } })();
     // deno-lint-ignore no-explicit-any
     const rt = (globalThis as any).EdgeRuntime;
     if (rt?.waitUntil) rt.waitUntil(more); else await more;
