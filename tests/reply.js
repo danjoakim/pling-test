@@ -174,9 +174,15 @@ const ok=(c,m)=>assert.ok(c,m);
   await B.evaluate(()=>refresh());await B.waitForSelector(".ch .pmstrip");
   const st=await B.evaluate(()=>{const s=document.querySelector(".ch .pmstrip"),t=document.querySelector(".ch .tsub"),h=document.querySelector(".ch").getBoundingClientRect(),r=s.getBoundingClientRect();return{sub:t.textContent,pm:s.querySelector(".pmt").textContent,btn:s.querySelector(".pmv").textContent,flex:getComputedStyle(s).display,below:r.top>=h.top+40,w:Math.round(r.width)}});
   assert.strictEqual(st.pm,"«På jobb, svarer i kveld når jeg er ferdig med alt det som må gjøres»");assert.strictEqual(st.btn,"Vis");ok(!st.sub.includes("·")&&!st.sub.includes("jobb"),"statusordet står alene: "+st.sub);assert.strictEqual(st.flex,"flex");
+  ok(await B.isVisible(".ch .pmstrip .pmv"),"kuttet melding: «Vis» synlig");
   await B.click(".ch .pmstrip .pmv");assert.strictEqual(await B.textContent(".ch .pmstrip .pmv"),"Skjul");
   ok(await B.evaluate(()=>document.querySelector(".ch .pmstrip .pmt").scrollWidth<=document.querySelector(".ch .pmstrip .pmt").clientWidth+1),"Vis åpner hele meldingen");
   console.log("15 status D:",JSON.stringify(st));
+  // kort melding: alt står der allerede, så ingen «Vis»-knapp
+  await A.evaluate(()=>{const d=JSON.parse(localStorage.getItem("mockdb"));d.profiles.find(p=>p.name==="Alice").pm="kort og god";localStorage.setItem("mockdb",JSON.stringify(d))});
+  await B.evaluate(()=>refresh());await B.waitForFunction(()=>document.querySelector(".ch .pmstrip .pmt")&&document.querySelector(".ch .pmstrip .pmt").textContent.includes("kort og god"));await B.waitForTimeout(300);
+  ok(!(await B.isVisible(".ch .pmstrip .pmv")),"kort melding: ingen «Vis»-knapp");
+  console.log("16 kort personlig melding: ingen Vis-knapp");
   assert.deepStrictEqual([A.errs,B.errs],[[],[]],"ingen sidefeil: "+JSON.stringify([A.errs,B.errs]));
   await ctx.close();
  }

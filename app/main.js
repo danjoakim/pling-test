@@ -508,9 +508,12 @@ function drawTitle(){
   t.append(el("span",{class:"tsub s-"+(ST[stOf(id)]||"off")},sw)); // phone layout only (mobil.css)
   const ch=$("#ch"),old=ch.querySelector(".pmstrip");if(old)old.remove();
   if(pm){
-    const st=el("div",{class:"pmstrip"}),tx=el("span",{class:"pmt"},"\u00AB"+pm+"\u00BB"),vb=el("button",{type:"button",class:"pmv"},tr("chat.pmShow"));
+    const st=el("div",{class:"pmstrip"}),tx=el("span",{class:"pmt"},"\u00AB"+pm+"\u00BB"),vb=el("button",{type:"button",class:"pmv",hidden:true},tr("chat.pmShow"));
     vb.onclick=()=>{const o=st.classList.toggle("open");vb.textContent=o?tr("chat.pmHide"):tr("chat.pmShow")};
     st.append(tx,vb);ch.append(st);
+    // «Vis» bare når teksten faktisk er kuttet (Dan 1. des: knappen gjorde ingenting når alt allerede sto der)
+    const fit=()=>{vb.hidden=!st.classList.contains("open")&&!(tx.scrollWidth>tx.clientWidth+1)};
+    if(window.ResizeObserver)new ResizeObserver(fit).observe(tx);requestAnimationFrame(fit);
   }
 }
 // Which friend groups are folded (phone), kept per person in this browser. Offline starts folded.
