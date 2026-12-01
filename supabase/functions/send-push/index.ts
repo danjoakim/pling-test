@@ -46,7 +46,7 @@ Deno.serve(async (req: Request) => {
 
   const name = (prof?.name ?? "").toString().slice(0, 40) || "Prek!";
   const aps: Record<string, unknown> = msg.dp
-    ? { alert: { title: name, body: "vil ha tak i deg! 🔔" }, sound: "ring.caf", "interruption-level": "time-sensitive", "thread-id": msg.chat_id }
+    ? { alert: { title: name, body: "vil ha tak i deg! 🔔" }, sound: "psyk.caf", "interruption-level": "time-sensitive", "thread-id": msg.chat_id }
     : { alert: { title: name, body: "har sendt deg en melding" }, sound: "pling.caf", "thread-id": msg.chat_id };
   const payload = JSON.stringify({ aps, chat: msg.chat_id, from: msg.sender });
   const jwt = await apnsJwt();
