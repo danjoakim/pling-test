@@ -1,4 +1,4 @@
-# Lager ios/ring.wav, dobbeltpling-lyden i push (Dan 1. des 2026: xylofon 180 bpm, psykedelisk vreng, spøkelsestone). Deterministisk (fast frø).
+# Lager ios/psyk.wav (psyk.caf i appen), kandidat til dobbeltpling-lyden i push (Dan 1. des 2026: xylofon 180 bpm, psykedelisk vreng, spøkelsestone). Deterministisk (fast frø).
 # Kjør fra reporoten: python3 ios/make-ring-psyk.py   (krever numpy). Variant Q43 beregnes bare for at tilfeldighetsrekken skal bli lik; den skrives til /tmp.
 import numpy as np, wave
 SR=44100; N=int(6.5*SR); rng=np.random.default_rng(5); rng2=np.random.default_rng(9)
@@ -66,4 +66,4 @@ def ghost(dur,f0,f1,vol):
 def withghost(y,vol):
     y=y.copy(); g=ghost(3.6,470,740,vol*np.abs(y).max()); add(y,.15,g); return y
 out("/tmp/q43.wav",fin(room(withghost(y1,.5),1.5,.015,5000,.55),4.8))
-out("ios/ring.wav",fin(room(withghost(y2,.6),1.8,.02,4500,.6),5.0))
+out("ios/psyk.wav",fin(room(withghost(y2,.6),1.8,.02,4500,.6),5.0))

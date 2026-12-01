@@ -1,4 +1,4 @@
-# NB: erstattet 1. des 2026 av ios/make-ring-psyk.py (ring.wav er nå «psykedelisk xylofon med spøkelsestone»). Denne lager den gamle telefonklokken, lagret som ios/ring-telefon.wav (bytt tilbake ved å kopiere den til ring.wav).
+# Lager ios/ring.wav (gammel telefonklokke, ring.caf i appen). Den psykedeliske lyden er ios/make-ring-psyk.py -> ios/psyk.wav.
 # Renders the double-ping ringing sound (same recipe as src/sound.ts `ringing`) to ios/ring.wav. CI converts it to ring.caf (the push sound).
 import numpy as np, wave
 SR=44100; N=int(SR*3.1)

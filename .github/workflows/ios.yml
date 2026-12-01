@@ -56,6 +56,7 @@ jobs:
           step bgmode bash -c "/usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes array' $P; /usr/libexec/PlistBuddy -c 'Add :UIBackgroundModes:0 string remote-notification' $P"
           step ring afconvert -f caff -d LEI16 ring.wav ios/App/App/ring.caf
           step pling afconvert -f caff -d LEI16 sounds/pling.wav ios/App/App/pling.caf
+          step psyk afconvert -f caff -d LEI16 psyk.wav ios/App/App/psyk.caf
           step xcodeproj-gem gem install xcodeproj --no-document --user-install
           step appdelegate python3 patch-appdelegate.py
           step xcodeproj bash -c 'export GEM_PATH="$(ruby -e "puts Gem.user_dir"):$(ruby -e "puts Gem.default_dir")"; ruby add-push.rb'
