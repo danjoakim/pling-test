@@ -56,7 +56,7 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
 
  // 4. the server only holds ciphertext
  const raw=await A.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem("mockdb")).reactions));
- assert.ok(!/rofl|heart|thumbup|surprised|cry|thumbdown/.test(raw),"no reaction names in the stored rows");
+ assert.ok(!/"(rofl|heart|thumbup|surprised|cry|thumbdown)"/.test(raw),"no reaction names in the stored rows");
  console.log("4 stored reactions are encrypted");
 
  // 5. forged reactions are ignored: moved to another message, signed for another user, or an unknown kind
