@@ -121,7 +121,7 @@ function drawInvite(){
       const row=el("div",{class:"row"},
         el("button",{class:"glass sm",id:"invcopy",type:"button",onclick:async()=>{try{await navigator.clipboard.writeText(link);toast(tr("invite.copied"))}catch(e){inp.select();toast(tr("invite.selectToCopy"),true)}}},tr("nav.copyLink")));
       if(!navigator.share)row.classList.add("noshare");
-      if(navigator.share)row.append(el("button",{class:"glass sm",type:"button",onclick:()=>navigator.share({title:"Prek!",text:tr("invite.shareText"),url:link}).catch(()=>{})},el("span",{class:"shic","aria-hidden":"true"}),tr("nav.shareLink")));
+      if(navigator.share)row.append(el("button",{class:"glass sm",type:"button",onclick:()=>navigator.share({title:"prek.",text:tr("invite.shareText"),url:link}).catch(()=>{})},el("span",{class:"shic","aria-hidden":"true"}),tr("nav.shareLink")));
       box.append(q1,el("div",{class:"scantxt"},tr("nav.scanText")),inp,row,el("div",{class:"fine"},tr("invite.validity")),
         el("button",{class:"llink",type:"button",onclick:async()=>{try{const n=await q(api.revokeInvites(),tr("ctx.revokeInvites"));try{localStorage.removeItem("pling_myinv_"+(S.user&&S.user.id))}catch(e){}toast(tr("invite.revoked",{n}));drawInvite()}catch(e){fail(e)}}},tr("invite.revokeAll")));
     }catch(e){fail(e)}

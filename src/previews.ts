@@ -32,7 +32,7 @@ export function listLine(l: { mine: boolean; t: string } | undefined): string {
   return (l.mine ? tr("chat.youPrefix") : "") + (t.length > 60 ? t.slice(0, 60) + "…" : t);
 }
 
-/** The page title: "(3) Prek! testside" with unread messages, otherwise just the name. */
+/** The page title: "(3) prek. testside" with unread messages, otherwise just the name. */
 export function pageTitle(unread: Iterable<number>): string {
   const tot = [...unread].reduce((a, b) => a + b, 0);
   return (tot ? "(" + tot + ") " : "") + tr("app.pageTitle");

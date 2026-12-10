@@ -15,6 +15,6 @@ const esbuild=require("esbuild");
  for(const c of V.line)assert.strictEqual(P.listLine(c.l==="__undefined__"?undefined:c.l),c.out,"line "+JSON.stringify(c.l));
  console.log("ok   listLine gives the old answer in "+V.line.length+" cases");
  for(const c of V.title)assert.strictEqual(P.pageTitle(c.u),c.out,"title "+c.u);
- assert.strictEqual(P.pageTitle(new Map([["a",2],["b",3]]).values()),"(5) Prek! testside","also takes an iterator");
+ assert.strictEqual(P.pageTitle(new Map([["a",2],["b",3]]).values()),"(5) prek. testside","also takes an iterator");
  console.log("ok   pageTitle gives the old answer in "+V.title.length+" cases");
 })().catch(e=>{console.error("TESTFEIL",e.message);process.exit(1)});
