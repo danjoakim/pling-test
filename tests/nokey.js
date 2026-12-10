@@ -6,7 +6,7 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
 await ctx.route("**/lib/supabase.js",r=>r.fulfill({contentType:"application/javascript",body:MOCK}));
 const p=await ctx.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error")errs.push(m.text())});
 await p.goto("http://localhost:8793/");
-await p.click("text=Ny konto");await p.fill("#em","a@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#addf");
+await p.click("text=Ny konto");await p.fill("#em","a@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#addf");
 await p.evaluate(()=>{Object.keys(localStorage).filter(k=>k.startsWith("pling_test_key")).forEach(k=>localStorage.removeItem(k))});
 await p.reload();await p.waitForSelector("#pair");console.log("nøkkelskjerm vist");
 const sim=process.argv[2];

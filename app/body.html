@@ -15,7 +15,7 @@
    <span class="stw"><select id="stp" class="stpill" aria-label="{{nav.status}}"></select></span>
    </div>
    <div class="prof" id="prof" hidden>
-    <input id="pnm" placeholder="{{html.pnm.placeholder}}" maxlength="24" aria-label="{{html.pnm.aria}}">
+    <div class="nmrow"><input id="pnm" placeholder="{{html.pnm.placeholder}}" maxlength="24" aria-label="{{html.pnm.aria}}"><button class="glass sm" id="unb" type="button" aria-label="{{un.rowLabel}}"></button></div>
     <select id="st" aria-label="{{html.st.aria}}"><option value="online">{{status.on}}</option><option value="away">{{status.away}}</option><option value="busy">{{status.busy}}</option><option value="off">{{html.st.optoff}}</option></select>
     <select id="thm" aria-label="{{html.thm.aria}}"><option value="auto">{{html.thm.optauto}}</option><option value="lys">{{html.thm.optlys}}</option><option value="natt">{{html.thm.optnatt}}</option></select>
     <select id="lpv" aria-label="{{html.lpv.aria}}" title="{{html.lpv.title}}"><option value="on">{{html.lpv.opton}}</option><option value="off">{{html.lpv.optoff}}</option></select>
@@ -38,7 +38,7 @@
     <div class="add" id="addfp" hidden>
      <div class="sechd eh">{{nav.emailHead}}</div>
      <div class="fine exp">{{html.add.explain}}</div>
-     <div class="row"><input id="fe" type="email" placeholder="{{html.fe.placeholder}}" autocomplete="off" aria-label="{{html.fe.aria}}"><button class="glass sm" id="fadd" type="button">{{html.fadd.text}}</button></div>
+     <div class="row"><input id="fe" type="text" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="{{html.fe.placeholder}}" autocomplete="off" aria-label="{{html.fe.aria}}"><button class="glass sm" id="fadd" type="button">{{html.fadd.text}}</button></div>
      <div class="fine err" id="ferr" role="status"></div>
      <div class="sechd ih">{{nav.inviteHead}}</div>
      <div class="invbox" id="invbox"></div>

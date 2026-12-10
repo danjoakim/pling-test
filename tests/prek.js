@@ -11,7 +11,7 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
   await p.goto("http://localhost:8806/");await p.waitForSelector(".lh svg");
   console.log(scheme,"tittel:",await p.title(),"| logo på innlogging:",await p.locator(".lh svg.prk").count());
   await p.screenshot({path:`prek_login_${scheme}.png`});
-  await p.click("text=Ny konto");await p.fill("#em","a@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#addf");
+  await p.click("text=Ny konto");await p.fill("#em","a@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#addf");
   console.log(scheme,"tomt vindu: logo",await p.locator(".empty h1 svg.prk").count(),"| tittellinje:",await p.locator(".tbn svg.prk").count(),"| prikkfarge:",await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--dot")));
   await p.screenshot({path:`prek_main_${scheme}.png`});
   if(scheme==="light"){await p.evaluate(()=>{$("#meb").click()});await p.selectOption("#st","busy");await p.waitForTimeout(500);console.log("opptatt -> prikk:",await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--dot")));await p.screenshot({path:"prek_busy.png"})}

@@ -23,9 +23,9 @@ const srv=http.createServer((q,r)=>{const f=DIR+(q.url==="/"?"index.html":q.url.
   }
   await p.goto("http://localhost:8768/");return p};
  const A=await mk(false);
- await A.click("text=Ny konto");await A.fill("#em","alice@x.test");await A.fill("#pw","hemmelig12");await A.click("#go");await A.fill("#nm","Alice");await A.click("#mk");await A.waitForSelector("#rccode");await A.click("#skip");await A.waitForSelector("#addf");
+ await A.click("text=Ny konto");await A.fill("#em","alice@x.test");await A.fill("#pw","hemmelig12");await A.click("#go");await A.fill("#nm","Alice");await A.click("#mk");await A.waitForSelector("#unok:not([disabled])");await A.click("#unok");await A.waitForSelector("#rccode");await A.click("#skip");await A.waitForSelector("#addf");
  // Bob (samme enhet A, andre konto) gir en samtale å lese etterpå
- const Bp=await mk(false);await Bp.click("text=Ny konto");await Bp.fill("#em","bob@x.test");await Bp.fill("#pw","hemmelig12");await Bp.click("#go");await Bp.fill("#nm","Bob");await Bp.click("#mk");await Bp.waitForSelector("#rccode");await Bp.click("#skip");await Bp.waitForSelector("#addf");
+ const Bp=await mk(false);await Bp.click("text=Ny konto");await Bp.fill("#em","bob@x.test");await Bp.fill("#pw","hemmelig12");await Bp.click("#go");await Bp.fill("#nm","Bob");await Bp.click("#mk");await Bp.waitForSelector("#unok:not([disabled])");await Bp.click("#unok");await Bp.waitForSelector("#rccode");await Bp.click("#skip");await Bp.waitForSelector("#addf");
  await A.click("#addf");await A.fill("#fe","bob@x.test");await A.click("#fadd");await A.waitForTimeout(200);
  await Bp.evaluate(()=>refresh());await Bp.click("#reqs button:has-text('Godta')");await Bp.waitForSelector(".conv[data-id]");
  await A.evaluate(()=>refresh());await A.click(".conv[data-id]");await A.waitForSelector("#tx:visible");await A.fill("#tx","hemmelig før ny enhet");await A.click("#sd");await A.waitForTimeout(300);

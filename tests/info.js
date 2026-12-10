@@ -10,7 +10,7 @@ await p.click("text=Personvern og hjelp");await p.waitForSelector("#info:not([hi
 console.log("login: overskrifter",await p.locator(".infot h3").count());
 await p.screenshot({path:"info-login.png"});
 await p.keyboard.press("Escape");console.log("lukket med Esc:",await p.locator("#info").isHidden());
-await p.click("text=Ny konto");await p.fill("#em","a@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#addf");
+await p.click("text=Ny konto");await p.fill("#em","a@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#addf");
 await p.click("#men");await p.click("#infob");await p.waitForSelector("#info:not([hidden])");
 await p.locator(".infoh button").click();console.log("lukket med knapp:",await p.locator("#info").isHidden());
 console.log("feil:",errs.length?errs:"ingen");await br.close();srv.close()})();

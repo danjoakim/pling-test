@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
  const br=await chromium.launch();const ctx=await br.newContext({viewport:{width:900,height:900}});
  await ctx.route("**/lib/supabase.js",r=>r.fulfill({contentType:"application/javascript",body:MOCK}));
  const errs=[];const mk=async()=>{const p=await ctx.newPage();p.on("pageerror",e=>errs.push(e.message));await p.goto("http://localhost:8797/");return p};
- const signup=async(p,em,nm)=>{await p.click("text=Ny konto");await p.fill("#em",em);await p.fill("#pw","hemmelig12");await p.click("#go");await p.fill("#nm",nm);await p.click("#mk");await p.waitForSelector("#rccode");await p.click("#skip");await p.waitForSelector("#addf")};
+ const signup=async(p,em,nm)=>{await p.click("text=Ny konto");await p.fill("#em",em);await p.fill("#pw","hemmelig12");await p.click("#go");await p.fill("#nm",nm);await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#rccode");await p.click("#skip");await p.waitForSelector("#addf")};
  const A=await mk();await signup(A,"a@x.test","Alice");const B=await mk();await signup(B,"b@x.test","Bob");
  await A.click("#addf");await A.fill("#fe","b@x.test");await A.click("#fadd");await A.waitForTimeout(300);
  await B.evaluate(()=>refresh());await B.click("#reqs button:has-text('Godta')");await B.waitForSelector(".conv[data-id]");

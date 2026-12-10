@@ -7,11 +7,11 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
  await ctx.route("**/lib/supabase.js",r=>r.fulfill({contentType:"application/javascript",body:MOCK}));
  const mk=async()=>{const p=await ctx.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(e.message));p.on("console",m=>{if(m.type()==="error")p.errs.push(m.text())});await p.goto("http://localhost:8813/");return p};
  const A=await mk();
- const signup=async(p,em,name)=>{await p.click(".ltab:has-text('Ny bruker')");await p.fill("#em",em);await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm",name);await p.click("#mk");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#mnav")};
+ const signup=async(p,em,name)=>{await p.click(".ltab:has-text('Ny bruker')");await p.fill("#em",em);await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm",name);await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#mnav")};
  await signup(A,"alice@x.test","Dan Joakim");
  const must=(c,m)=>{if(!c)throw new Error(m)};
  await A.click("[data-tab=me]");await A.waitForTimeout(200);
- must(await A.locator(".mrow").count()===5,"fem rader i Meg (Slett konto ligger i Innstillinger)");
+ must(await A.locator(".mrow").count()===6,"seks rader i Meg (Brukernavn er ny; Slett konto ligger i Innstillinger)");
  must((await A.textContent(".mabout")).includes("Om meg"),"Om meg-kort mangler");
  must(await A.evaluate(()=>document.getElementById("avini").dataset.i2)==="DJ","to initialer");
  // Innstillinger flytter inn eksisterende kontroller og setter dem tilbake

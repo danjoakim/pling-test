@@ -43,7 +43,7 @@ const EXPECTED=[
  console.log("3 non-picture refused");
 
  // 4. the flow: sign up, choose a profile picture, it is stored (small JPEG) and shown
- await p.click("text=Ny konto");await p.fill("#em","alice@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","😊 Alice");await p.click("#mk");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#men");
+ await p.click("text=Ny konto");await p.fill("#em","alice@x.test");await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm","😊 Alice");await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#men");
  assert.strictEqual(await p.textContent("#avini"),"😊","own initial is the whole emoji");
  const png=await p.evaluate(()=>{const c=document.createElement("canvas");c.width=120;c.height=80;const g=c.getContext("2d");g.fillStyle="#2a7";g.fillRect(0,0,120,80);return c.toDataURL("image/png").split(",")[1]});
  await p.setInputFiles("#avf",{name:"me.png",mimeType:"image/png",buffer:Buffer.from(png,"base64")});

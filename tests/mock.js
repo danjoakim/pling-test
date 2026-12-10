@@ -60,13 +60,14 @@ function from(t){
     }
     if(t==="push_mutes"&&op==="select")return ok([]);
     if(t==="profiles"&&op==="update"){
-      const bad=Object.keys(payload).filter(k=>!["name","pm","about"].includes(k));if(bad.length)return err("permission denied for table profiles");
+      const bad=Object.keys(payload).filter(k=>!["name","pm","about","find_by_email"].includes(k));if(bad.length)return err("permission denied for table profiles");
       if(payload.pm&&payload.pm.length>60)return err("check constraint pm");
       d.profiles.forEach(p=>{if(p.id===me&&fl.every(f=>f(p)))Object.assign(p,payload)});save(d);return ok(null)}
     if(t==="avatars"&&op==="upsert"){if(payload.id!==me)return err("RLS: avatars");if(payload.data.length>60000)return err("check");d.avatars=(d.avatars||[]).filter(r=>r.id!==me);d.avatars.push({...payload});save(d);return ok(null)}
     if(t==="messages"&&op==="delete"){d.messages=d.messages.filter(m=>!(m.sender===me&&fl.every(f=>f(m))));save(d);return ok(null)}
     if(op==="insert"){
-      if(t==="profiles"){if(payload.id!==me)return err("RLS: profiles");if(d.profiles.some(p=>p.id===me||p.fp===payload.fp))return err("duplicate key");d.profiles.push({...payload});save(d);return ok(null)}
+      if(t==="profiles"){if(payload.id!==me)return err("RLS: profiles");if(d.profiles.some(p=>p.id===me||p.fp===payload.fp))return err("duplicate key");const bad=Object.keys(payload).filter(k=>!["id","fp","name","pub"].includes(k));if(bad.length)return err("permission denied for table profiles");
+        d.profiles.push({...payload,username:null,find_by_email:LS.getItem("mockfbe")!=="0"});save(d);return ok(null)}
       if(t==="messages"){
         const mem=d.chat_members.filter(m=>m.chat_id===payload.chat_id);
         if(payload.sender!==me||!mem.some(m=>m.user_id===me))return err("new row violates row-level security policy for table \"messages\"");
@@ -104,7 +105,19 @@ function rpc(name,a){
       r.st=a.p_st;r.typ_chat=mem?a.p_typ:null;r.typ_at=mem?Date.now():null;r.seen=Date.now();save(d);return ok(null)}
     if(name==="get_presence"){const o=(x,y)=>x<y?[x,y]:[y,x];const n=Date.now();
       return ok((d.presence||[]).filter(r=>{if(r.user_id===me)return false;const[x,y]=o(me,r.user_id);return d.friends.some(f=>f.a===x&&f.b===y)}).map(r=>({user_id:r.user_id,st:r.st,age_s:(n-r.seen)/1000,typ_chat:r.typ_chat,typ_age_s:r.typ_at?(n-r.typ_at)/1000:null})))}
-    if(name==="find_by_email"){const u=d.users.find(u=>u.email.toLowerCase()===a.p_email.trim().toLowerCase());const p=u&&u.id!==me&&d.profiles.find(p=>p.id===u.id);return ok(p?[{id:p.id,name:p.name,fp:p.fp,pub:p.pub}]:[])}
+    if(name==="find_by_email"){const u=d.users.find(u=>u.email.toLowerCase()===a.p_email.trim().toLowerCase());const p=u&&u.id!==me&&d.profiles.find(p=>p.id===u.id&&p.find_by_email!==false);return ok(p?[{id:p.id,name:p.name,fp:p.fp,pub:p.pub}]:[])}
+    /* Brukernavn: samme regler som supabase/migrations/20261210080000_username.sql */
+    const un=t=>String(t==null?"":t).trim().replace(/^@+/,"").toLowerCase();
+    const RES=["admin","administrator","prek","prekapp","support","help","hjelp","root","system","moderator","mod","team","staff","official","info","security","sikkerhet","null","undefined","anonymous","anonym","me","meg","deg","you","alle","everyone","here","kontakt","contact","abuse","postmaster","noreply","no_reply"];
+    d.uhist=d.uhist||[];d.uchecks=d.uchecks||[];
+    const uok=n=>!/^[a-z0-9_]{3,20}$/.test(n)?"ugyldig":RES.includes(n)?"reservert":d.profiles.some(p=>p.username===n)?"tatt":d.uhist.some(h=>h.name===n&&h.free_at>Date.now()&&h.owner!==me)?"tatt":null;
+    const rate=n=>{const now=Date.now();d.uchecks=d.uchecks.filter(c=>c.at>now-6e5);if(d.uchecks.filter(c=>c.u===me).length+n>120){save(d);return false}for(let i=0;i<n;i++)d.uchecks.push({u:me,at:now});return true};
+    if(name==="usernames_free"){const l=a.p_names||[];if(l.length>10)return err("for mange navn");if(!rate(l.length))return err("for mange forsøk, vent litt");save(d);return ok(l.map(un).filter(n=>!uok(n)))}
+    if(name==="find_by_username"){if(!rate(1))return err("for mange forsøk, vent litt");save(d);const p=d.profiles.find(p=>p.username===un(a.p_name)&&p.id!==me);return ok(p?[{id:p.id,name:p.name,fp:p.fp,pub:p.pub}]:[])}
+    if(name==="set_username"){const n=un(a.p_name),mp=d.profiles.find(p=>p.id===me);if(!mp)return err("lag profil først");if(mp.username===n)return ok(n);if(!rate(1))return err("for mange forsøk, vent litt");
+      const c=uok(n);if(c==="ugyldig")return err("ugyldig brukernavn");if(c)return err("brukernavnet er ikke ledig");
+      d.uhist=d.uhist.filter(h=>!(h.name===n&&h.owner===me));if(mp.username)d.uhist=d.uhist.filter(h=>h.name!==mp.username).concat([{name:mp.username,owner:me,free_at:Date.now()+30*864e5}]);
+      mp.username=n;save(d);return ok(n)}
     d.blocks=d.blocks||[];
     if(name==="block_user"){const p=d.profiles.find(p=>p.id===a.p_other);if(!p)return err("finner ikke bruker");if(!d.blocks.some(b=>b.blocker===me&&b.blocked===a.p_other))d.blocks.push({blocker:me,blocked:a.p_other,name:p.name});const[x,y]=ord(me,a.p_other);d.friends=d.friends.filter(r=>!(r.a===x&&r.b===y));d.friend_requests=d.friend_requests.filter(r=>!((r.from_id===me&&r.to_id===a.p_other)||(r.from_id===a.p_other&&r.to_id===me)));save(d);return ok(null)}
     if(name==="report_message"){d.reports=d.reports||[];d.reports.push({reporter:me,chat_id:a.p_chat,message_id:a.p_message,reason:a.p_reason,body:a.p_text});if(a.p_block){const o=(d.chat_members||[]).find(x=>x.chat_id===a.p_chat&&x.user_id!==me);if(o&&!d.blocks.some(b=>b.blocker===me&&b.blocked===o.user_id))d.blocks.push({blocker:me,blocked:o.user_id,name:""});const[x,y]=ord(me,o.user_id);d.friends=d.friends.filter(r=>!(r.a===x&&r.b===y))}save(d);return ok(null)}

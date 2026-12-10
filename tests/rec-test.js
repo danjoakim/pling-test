@@ -7,7 +7,7 @@ const srv=http.createServer((q,r)=>{const f=DIR+(q.url==="/"?"index.html":q.url.
  await ctx.route("**/lib/supabase.js",r=>r.fulfill({contentType:"application/javascript",body:MOCK}));
  const errs=[];const mk=async()=>{const p=await ctx.newPage();p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error")errs.push(m.text())});await p.goto("http://localhost:8766/");return p};
  const A=await mk(),B=await mk();
- const reg=async(p,em,name)=>{await p.click("text=Ny konto");await p.fill("#em",em);await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm",name);await p.click("#mk");await p.waitForSelector("#rccode")};
+ const reg=async(p,em,name)=>{await p.click("text=Ny konto");await p.fill("#em",em);await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm",name);await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#rccode")};
  await reg(A,"alice@x.test","Alice");
  const code=await A.textContent("#rccode");console.log("1 kode:",code,"| format ok:",/^([0-9A-HJKMNP-TV-Z]{5}-){4}[0-9A-HJKMNP-TV-Z]{5}$/.test(code));
  await A.fill("#rcv","FEIL-KODE");await A.click("#rcgo");await A.waitForTimeout(200);console.log("2 feil kode avvist:",await A.isVisible("#rccode"));

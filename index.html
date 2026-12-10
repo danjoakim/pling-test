@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-W85WU/RSEE4WhbC75kCJJxP1i5qTSmDVf1lWRInonsk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-HdRgbd9pE4GC51dnnSH00YXQwNPunsQuNfR4G0qslW4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>Prek! testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -170,7 +170,7 @@ button.ghost{background:transparent;border-color:var(--line);text-shadow:none;co
 .code{font:700 min(20px,4.3vw)/1.5 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.03em;white-space:nowrap;background:#0b1636;border:1px dashed var(--luna1);border-radius:8px;padding:14px 8px;text-align:center;user-select:all}
 .qr{background:#fff;padding:10px;border-radius:10px;justify-self:center}
 .qr svg{display:block;width:min(60vw,240px);height:auto}
-#toast{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:auto;background:#1a2f66;border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:none;z-index:9;box-shadow:0 6px 24px #000a}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:auto;background:#1a2f66;border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:none;z-index:9;pointer-events:none;box-shadow:0 6px 24px #000a}
 #toast.bad{border-color:var(--glow-busy)}
 .pairreq{border-color:var(--luna1)!important;margin:8px}
 .pairreq .code{display:inline-block;padding:2px 10px;font-size:18px}
@@ -635,6 +635,50 @@ html.lys .swi{background:#e3eefa}html.lys .swi svg{stroke:#2a6fd0}html.lys .swi.
 .m .qt,.rxo,.rxk,.rps .rpx{text-shadow:none}
 html.lys .rxo{background:transparent;background-image:none;text-shadow:none}
 html.lys .rpb{background:#fff;text-shadow:none;color:#4a7aa8}
+
+/* Brukernavn (Dan 10. des 2026): felt med @ og ledig-sjekk (skjermen «Velg brukernavn» og siden under Meg). Natt er standard, dag har egne farger. */
+.unbox{display:grid;gap:8px;width:100%}
+.unf{display:flex;align-items:center;gap:4px;height:56px;box-sizing:border-box;padding:0 16px;border-radius:16px;border:1px solid #2a4468;background:#12294d;transition:border-color .15s}
+.unf .una{font:600 20px var(--ui);color:#6f93b8}
+.unf .uni{flex:1;min-width:0;height:100%!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0;font:600 20px var(--ui);color:#fff;outline:0}
+.unf .unm{width:20px;height:20px;flex:none}
+.unf[data-s=ok]{border-color:#43d65a}
+.unf[data-s=ok] .unm{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2343d65a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.unf[data-s=taken],.unf[data-s=bad]{border-color:#ee4b3f}
+.unst{min-height:20px;font:500 14px/1.4 var(--ui);color:#9fb4d4}
+.unst[data-s=ok]{color:#43d65a;font-weight:600}
+.unst[data-s=taken],.unst[data-s=bad]{color:#ff7a6e}
+.unchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.unchips .unh{font:500 14px var(--ui);color:#9fb4d4}
+.unchip{height:36px;padding:0 14px;border-radius:18px;border:0;background:#1c3a6a;color:#fff;font:600 14.5px var(--ui);cursor:pointer}
+.unrow{display:flex;align-items:center;gap:8px}
+.unbig{flex:1;min-width:0;font:700 20px var(--ui);color:#fff;overflow-wrap:anywhere}
+.uncard{display:grid;gap:12px;padding:16px;border-radius:18px;background:#13294d;border:1px solid #223c66}
+.unbtns{display:flex;gap:8px}
+.unnote{margin:0;font:400 13.5px/1.45 var(--ui);color:#9fb4d4}
+.unfb{display:flex;align-items:center;gap:14px}
+.unfl{flex:1;min-width:0}
+.unft{font:600 16px var(--ui);color:#fff}
+.unfbt{font:400 13px/1.4 var(--ui);color:#9fb4d4;margin-top:3px}
+.untog{flex:none;width:50px;height:30px;border-radius:15px;border:0;padding:0;background:#2a4573;position:relative;cursor:pointer}
+.untog .untk{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
+.untog.on{background:#2d62c4}.untog.on .untk{left:22px}
+html.lys .unf{background:#fff;border-color:#c5ddf2}
+html.lys .unf .una{color:#6f93b8}
+html.lys .unf .uni{color:#10304f}
+html.lys .unst,html.lys .unchips .unh,html.lys .unnote,html.lys .unfbt{color:#4d6f93}
+html.lys .unst[data-s=ok]{color:#1f9e3a}
+html.lys .unst[data-s=taken],html.lys .unst[data-s=bad]{color:#c8352a}
+html.lys .unf[data-s=taken],html.lys .unf[data-s=bad]{border-color:#c8352a}
+html.lys .unchip{background:#e3eef8;color:#10304f}
+html.lys .unbig,html.lys .unft{color:#10304f}
+html.lys .uncard{background:#f3f8fd;border-color:#d4e4f3}
+html.lys .untog{background:#c5ddf2}html.lys .untog.on{background:#2d62c4}
+
+.prof .nmrow{display:flex;gap:8px;align-items:stretch}
+.prof .nmrow #pnm{flex:1;min-width:0}
+.prof .nmrow #unb{flex:none;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unbtns{margin-top:6px}
 
 /*# Telefonvisning (smal skjerm): følger tegningene i designfilen «Prek! mobil» (Kompiser, Samtale, Legg til, Meg). Gjelder bare ≤700px, så PC og skrivebordsappen er uendret. Kommer etter extra.css. */
 .mnav{display:none}
@@ -1402,7 +1446,7 @@ html.lys .conv .pml{color:#4d6f93}
    <span class="stw"><select id="stp" class="stpill" aria-label="Din status"></select></span>
    </div>
    <div class="prof" id="prof" hidden>
-    <input id="pnm" placeholder="Visningsnavn" maxlength="24" aria-label="Visningsnavn">
+    <div class="nmrow"><input id="pnm" placeholder="Visningsnavn" maxlength="24" aria-label="Visningsnavn"><button class="glass sm" id="unb" type="button" aria-label="Brukernavn"></button></div>
     <select id="st" aria-label="Status"><option value="online">Pålogget</option><option value="away">Borte</option><option value="busy">Opptatt</option><option value="off">Vis meg som frakoblet</option></select>
     <select id="thm" aria-label="Utseende"><option value="auto">Utseende: automatisk</option><option value="lys">Utseende: lys (dag)</option><option value="natt">Utseende: mørk (kveld)</option></select>
     <select id="lpv" aria-label="Forhåndsvisning av lenker" title="Når du sender en lenke, henter en tjeneste hos oss tittel og bilde. Mottakeren kontakter aldri nettstedet."><option value="on">Forhåndsvisning av lenker: på</option><option value="off">Forhåndsvisning av lenker: av</option></select>
@@ -1423,16 +1467,16 @@ html.lys .conv .pml{color:#4d6f93}
         <div id="reqs" hidden></div>
     <div class="homebar"><span class="grp">Kompiser</span><button class="glass" id="addf" type="button" aria-expanded="false">+ Legg til kompis</button></div>
     <div class="add" id="addfp" hidden>
-     <div class="sechd eh">Legg til med e-post</div>
-     <div class="fine exp">Skriv e-posten til en kompis som har konto i Prek!.</div>
-     <div class="row"><input id="fe" type="email" placeholder="Kompis' e-post" autocomplete="off" aria-label="Kompis' e-postadresse"><button class="glass sm" id="fadd" type="button">Legg til</button></div>
+     <div class="sechd eh">Legg til med brukernavn eller e-post</div>
+     <div class="fine exp">Skriv @brukernavnet eller e-posten til en kompis som har konto i Prek!.</div>
+     <div class="row"><input id="fe" type="text" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="@brukernavn eller e-post" autocomplete="off" aria-label="Kompisens brukernavn eller e-postadresse"><button class="glass sm" id="fadd" type="button">Legg til</button></div>
      <div class="fine err" id="ferr" role="status"></div>
      <div class="sechd ih">Inviter en kompis</div>
      <div class="invbox" id="invbox"></div>
      <div class="sechd ch2">Har du fått en kode?</div>
      <div class="row coderow"><input id="cd2" type="text" placeholder="Lim inn koden her" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Har du fått en kode?"><button class="glass sm" id="cdgo" type="button">Legg til</button></div>
      <button class="scanbtn" id="scanbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></svg>Skann kompisens kode</button>
-     <button class="emailtog" id="emailtog" type="button" aria-expanded="false">Legg til med e-post</button>
+     <button class="emailtog" id="emailtog" type="button" aria-expanded="false">Legg til med brukernavn eller e-post</button>
     </div>
     <div class="list" id="friends"></div>
     <button id="rqbn" class="rqbn" type="button" hidden><span class="rqn"></span><span class="rqt"></span><span class="rqc" aria-hidden="true">›</span></button>
@@ -1866,7 +1910,7 @@ var PrekI18n = (() => {
     "friends.accept": "Godta",
     "friends.decline": "Avsl\xE5",
     // adding friends (round 3)
-    "friend.notFound": "Fant ingen med den e-posten. Kompisen m\xE5 ha laget konto og profil f\xF8rst.",
+    "friend.notFound": "Fant ingen. Sjekk brukernavnet eller e-posten, og at kompisen har laget konto.",
     // blocking (round 3)
     "block.remove": "Fjern",
     // muting (round 3)
@@ -1975,6 +2019,32 @@ var PrekI18n = (() => {
     "setup.enterName": "Skriv et navn",
     // sign-in and key screens: ctx (round 4)
     "ctx.createProfile": "Lage profil",
+    // brukernavn (10. des 2026)
+    "un.title": "Velg brukernavn",
+    "un.explain": "Dette er adressen kompisene dine skriver inn for \xE5 finne deg. Du kan bytte senere.",
+    "un.placeholder": "brukernavn",
+    "un.rules": "3\u201320 tegn: a\u2013z, 0\u20139 og understrek.",
+    "un.checking": "Sjekker \u2026",
+    "un.free": "Ledig",
+    "un.taken": "Ikke ledig",
+    "un.same": "Dette er brukernavnet ditt n\xE5",
+    "un.try": "Pr\xF8v et av disse:",
+    "un.skip": "Hopp over, jeg velger senere",
+    "un.none": "Velg brukernavn",
+    "un.rowLabel": "Brukernavn",
+    "un.copy": "Kopier",
+    "un.copied": "Brukernavnet er kopiert",
+    "un.edit": "Endre",
+    "un.save": "Lagre",
+    "un.cancel": "Avbryt",
+    "un.saved": "Brukernavnet er lagret",
+    "un.shareHint": "Gi kompisene @brukernavnet ditt. E-posten din trenger de ikke.",
+    "un.changeNote": "N\xE5r du bytter, st\xE5r det gamle sperret i 30 dager, s\xE5 ingen kan overta det og late som de er deg. Kompisene dine beholdes uansett.",
+    "un.fbeLabel": "Finn meg med e-post",
+    "un.fbeOn": "P\xE5: kompiser som kan e-posten din kan finne deg og sende en foresp\xF8rsel.",
+    "un.fbeOff": "Av: ingen kan finne deg ved \xE5 skrive e-posten din.",
+    "ctx.checkUsername": "Sjekke brukernavn",
+    "ctx.setUsername": "Lagre brukernavn",
     // sign-in and key screens: setup (round 4)
     "setup.welcome": "Velkommen",
     "setup.explain": "Velg navnet kompisene dine skal se. N\xF8kkelen som krypterer samtalene lages n\xE5, og blir liggende i denne nettleseren.",
@@ -2044,7 +2114,7 @@ var PrekI18n = (() => {
     "nav.today": "I dag",
     "nav.yesterday": "I g\xE5r",
     "nav.addTitle": "Legg til kompis",
-    "nav.emailHead": "Legg til med e-post",
+    "nav.emailHead": "Legg til med brukernavn eller e-post",
     "nav.inviteHead": "Inviter en kompis",
     "nav.codeHead": "Har du f\xE5tt en kode?",
     "nav.codePh": "Lim inn koden her",
@@ -2055,8 +2125,8 @@ var PrekI18n = (() => {
     "nav.friends": "Kompiser",
     "nav.add": "Legg til",
     "nav.me": "Meg",
-    "html.fe.placeholder": "Kompis' e-post",
-    "html.fe.aria": "Kompis' e-postadresse",
+    "html.fe.placeholder": "@brukernavn eller e-post",
+    "html.fe.aria": "Kompisens brukernavn eller e-postadresse",
     "html.fadd.text": "Legg til",
     "html.emptyh.text": "Trykk p\xE5 en kompis for \xE5 preke.",
     "html.back.aria": "Lukk samtalen",
@@ -2077,7 +2147,7 @@ var PrekI18n = (() => {
     "html.dp.title": "Spiller to plinger og vibrerer hos mottakeren",
     "html.profile.security": "Sikkerhet",
     "html.home.friendsHeading": "Kompiser",
-    "html.add.explain": "Skriv e-posten til en kompis som har konto i Prek!.",
+    "html.add.explain": "Skriv @brukernavnet eller e-posten til en kompis som har konto i Prek!.",
     "html.menu.hereNow": "Her n\xE5",
     "html.menu.safetyNumber": "Sikkerhetsnummer",
     "html.menu.secLabel": "Sikkerhet",
@@ -2270,6 +2340,12 @@ var PrekApi = (() => {
       closeLive: () => c.removeAllChannels(),
       // friends and requests
       findByEmail: (email) => call("find_by_email", { p_email: email }),
+      /** Exact match on a username (with or without @). */
+      findByUsername: (name) => call("find_by_username", { p_name: name }),
+      /** Which of up to 10 names are free (valid, not reserved, not taken, not quarantined). Rate limited on the server. */
+      usernamesFree: (names) => call("usernames_free", { p_names: names }),
+      /** Sets or changes your own username; the old one is quarantined for 30 days. Returns the saved name. */
+      setUsername: (name) => call("set_username", { p_name: name }),
       /** Returns "friends" when the other side had already asked, otherwise "sent". */
       sendRequest: (to) => call("send_request", { p_to: to }),
       acceptRequest: (from) => call("accept_request", { p_from: from }),
@@ -2907,7 +2983,7 @@ var PrekShrink = (() => {
     "friends.accept": "Godta",
     "friends.decline": "Avsl\xE5",
     // adding friends (round 3)
-    "friend.notFound": "Fant ingen med den e-posten. Kompisen m\xE5 ha laget konto og profil f\xF8rst.",
+    "friend.notFound": "Fant ingen. Sjekk brukernavnet eller e-posten, og at kompisen har laget konto.",
     // blocking (round 3)
     "block.remove": "Fjern",
     // muting (round 3)
@@ -3016,6 +3092,32 @@ var PrekShrink = (() => {
     "setup.enterName": "Skriv et navn",
     // sign-in and key screens: ctx (round 4)
     "ctx.createProfile": "Lage profil",
+    // brukernavn (10. des 2026)
+    "un.title": "Velg brukernavn",
+    "un.explain": "Dette er adressen kompisene dine skriver inn for \xE5 finne deg. Du kan bytte senere.",
+    "un.placeholder": "brukernavn",
+    "un.rules": "3\u201320 tegn: a\u2013z, 0\u20139 og understrek.",
+    "un.checking": "Sjekker \u2026",
+    "un.free": "Ledig",
+    "un.taken": "Ikke ledig",
+    "un.same": "Dette er brukernavnet ditt n\xE5",
+    "un.try": "Pr\xF8v et av disse:",
+    "un.skip": "Hopp over, jeg velger senere",
+    "un.none": "Velg brukernavn",
+    "un.rowLabel": "Brukernavn",
+    "un.copy": "Kopier",
+    "un.copied": "Brukernavnet er kopiert",
+    "un.edit": "Endre",
+    "un.save": "Lagre",
+    "un.cancel": "Avbryt",
+    "un.saved": "Brukernavnet er lagret",
+    "un.shareHint": "Gi kompisene @brukernavnet ditt. E-posten din trenger de ikke.",
+    "un.changeNote": "N\xE5r du bytter, st\xE5r det gamle sperret i 30 dager, s\xE5 ingen kan overta det og late som de er deg. Kompisene dine beholdes uansett.",
+    "un.fbeLabel": "Finn meg med e-post",
+    "un.fbeOn": "P\xE5: kompiser som kan e-posten din kan finne deg og sende en foresp\xF8rsel.",
+    "un.fbeOff": "Av: ingen kan finne deg ved \xE5 skrive e-posten din.",
+    "ctx.checkUsername": "Sjekke brukernavn",
+    "ctx.setUsername": "Lagre brukernavn",
     // sign-in and key screens: setup (round 4)
     "setup.welcome": "Velkommen",
     "setup.explain": "Velg navnet kompisene dine skal se. N\xF8kkelen som krypterer samtalene lages n\xE5, og blir liggende i denne nettleseren.",
@@ -3085,7 +3187,7 @@ var PrekShrink = (() => {
     "nav.today": "I dag",
     "nav.yesterday": "I g\xE5r",
     "nav.addTitle": "Legg til kompis",
-    "nav.emailHead": "Legg til med e-post",
+    "nav.emailHead": "Legg til med brukernavn eller e-post",
     "nav.inviteHead": "Inviter en kompis",
     "nav.codeHead": "Har du f\xE5tt en kode?",
     "nav.codePh": "Lim inn koden her",
@@ -3096,8 +3198,8 @@ var PrekShrink = (() => {
     "nav.friends": "Kompiser",
     "nav.add": "Legg til",
     "nav.me": "Meg",
-    "html.fe.placeholder": "Kompis' e-post",
-    "html.fe.aria": "Kompis' e-postadresse",
+    "html.fe.placeholder": "@brukernavn eller e-post",
+    "html.fe.aria": "Kompisens brukernavn eller e-postadresse",
     "html.fadd.text": "Legg til",
     "html.emptyh.text": "Trykk p\xE5 en kompis for \xE5 preke.",
     "html.back.aria": "Lukk samtalen",
@@ -3118,7 +3220,7 @@ var PrekShrink = (() => {
     "html.dp.title": "Spiller to plinger og vibrerer hos mottakeren",
     "html.profile.security": "Sikkerhet",
     "html.home.friendsHeading": "Kompiser",
-    "html.add.explain": "Skriv e-posten til en kompis som har konto i Prek!.",
+    "html.add.explain": "Skriv @brukernavnet eller e-posten til en kompis som har konto i Prek!.",
     "html.menu.hereNow": "Her n\xE5",
     "html.menu.safetyNumber": "Sikkerhetsnummer",
     "html.menu.secLabel": "Sikkerhet",
@@ -4135,7 +4237,7 @@ var PrekPreviews = (() => {
     "friends.accept": "Godta",
     "friends.decline": "Avsl\xE5",
     // adding friends (round 3)
-    "friend.notFound": "Fant ingen med den e-posten. Kompisen m\xE5 ha laget konto og profil f\xF8rst.",
+    "friend.notFound": "Fant ingen. Sjekk brukernavnet eller e-posten, og at kompisen har laget konto.",
     // blocking (round 3)
     "block.remove": "Fjern",
     // muting (round 3)
@@ -4244,6 +4346,32 @@ var PrekPreviews = (() => {
     "setup.enterName": "Skriv et navn",
     // sign-in and key screens: ctx (round 4)
     "ctx.createProfile": "Lage profil",
+    // brukernavn (10. des 2026)
+    "un.title": "Velg brukernavn",
+    "un.explain": "Dette er adressen kompisene dine skriver inn for \xE5 finne deg. Du kan bytte senere.",
+    "un.placeholder": "brukernavn",
+    "un.rules": "3\u201320 tegn: a\u2013z, 0\u20139 og understrek.",
+    "un.checking": "Sjekker \u2026",
+    "un.free": "Ledig",
+    "un.taken": "Ikke ledig",
+    "un.same": "Dette er brukernavnet ditt n\xE5",
+    "un.try": "Pr\xF8v et av disse:",
+    "un.skip": "Hopp over, jeg velger senere",
+    "un.none": "Velg brukernavn",
+    "un.rowLabel": "Brukernavn",
+    "un.copy": "Kopier",
+    "un.copied": "Brukernavnet er kopiert",
+    "un.edit": "Endre",
+    "un.save": "Lagre",
+    "un.cancel": "Avbryt",
+    "un.saved": "Brukernavnet er lagret",
+    "un.shareHint": "Gi kompisene @brukernavnet ditt. E-posten din trenger de ikke.",
+    "un.changeNote": "N\xE5r du bytter, st\xE5r det gamle sperret i 30 dager, s\xE5 ingen kan overta det og late som de er deg. Kompisene dine beholdes uansett.",
+    "un.fbeLabel": "Finn meg med e-post",
+    "un.fbeOn": "P\xE5: kompiser som kan e-posten din kan finne deg og sende en foresp\xF8rsel.",
+    "un.fbeOff": "Av: ingen kan finne deg ved \xE5 skrive e-posten din.",
+    "ctx.checkUsername": "Sjekke brukernavn",
+    "ctx.setUsername": "Lagre brukernavn",
     // sign-in and key screens: setup (round 4)
     "setup.welcome": "Velkommen",
     "setup.explain": "Velg navnet kompisene dine skal se. N\xF8kkelen som krypterer samtalene lages n\xE5, og blir liggende i denne nettleseren.",
@@ -4313,7 +4441,7 @@ var PrekPreviews = (() => {
     "nav.today": "I dag",
     "nav.yesterday": "I g\xE5r",
     "nav.addTitle": "Legg til kompis",
-    "nav.emailHead": "Legg til med e-post",
+    "nav.emailHead": "Legg til med brukernavn eller e-post",
     "nav.inviteHead": "Inviter en kompis",
     "nav.codeHead": "Har du f\xE5tt en kode?",
     "nav.codePh": "Lim inn koden her",
@@ -4324,8 +4452,8 @@ var PrekPreviews = (() => {
     "nav.friends": "Kompiser",
     "nav.add": "Legg til",
     "nav.me": "Meg",
-    "html.fe.placeholder": "Kompis' e-post",
-    "html.fe.aria": "Kompis' e-postadresse",
+    "html.fe.placeholder": "@brukernavn eller e-post",
+    "html.fe.aria": "Kompisens brukernavn eller e-postadresse",
     "html.fadd.text": "Legg til",
     "html.emptyh.text": "Trykk p\xE5 en kompis for \xE5 preke.",
     "html.back.aria": "Lukk samtalen",
@@ -4346,7 +4474,7 @@ var PrekPreviews = (() => {
     "html.dp.title": "Spiller to plinger og vibrerer hos mottakeren",
     "html.profile.security": "Sikkerhet",
     "html.home.friendsHeading": "Kompiser",
-    "html.add.explain": "Skriv e-posten til en kompis som har konto i Prek!.",
+    "html.add.explain": "Skriv @brukernavnet eller e-posten til en kompis som har konto i Prek!.",
     "html.menu.hereNow": "Her n\xE5",
     "html.menu.safetyNumber": "Sikkerhetsnummer",
     "html.menu.secLabel": "Sikkerhet",
@@ -5032,7 +5160,7 @@ var PrekHelpers = (() => {
     "friends.accept": "Godta",
     "friends.decline": "Avsl\xE5",
     // adding friends (round 3)
-    "friend.notFound": "Fant ingen med den e-posten. Kompisen m\xE5 ha laget konto og profil f\xF8rst.",
+    "friend.notFound": "Fant ingen. Sjekk brukernavnet eller e-posten, og at kompisen har laget konto.",
     // blocking (round 3)
     "block.remove": "Fjern",
     // muting (round 3)
@@ -5141,6 +5269,32 @@ var PrekHelpers = (() => {
     "setup.enterName": "Skriv et navn",
     // sign-in and key screens: ctx (round 4)
     "ctx.createProfile": "Lage profil",
+    // brukernavn (10. des 2026)
+    "un.title": "Velg brukernavn",
+    "un.explain": "Dette er adressen kompisene dine skriver inn for \xE5 finne deg. Du kan bytte senere.",
+    "un.placeholder": "brukernavn",
+    "un.rules": "3\u201320 tegn: a\u2013z, 0\u20139 og understrek.",
+    "un.checking": "Sjekker \u2026",
+    "un.free": "Ledig",
+    "un.taken": "Ikke ledig",
+    "un.same": "Dette er brukernavnet ditt n\xE5",
+    "un.try": "Pr\xF8v et av disse:",
+    "un.skip": "Hopp over, jeg velger senere",
+    "un.none": "Velg brukernavn",
+    "un.rowLabel": "Brukernavn",
+    "un.copy": "Kopier",
+    "un.copied": "Brukernavnet er kopiert",
+    "un.edit": "Endre",
+    "un.save": "Lagre",
+    "un.cancel": "Avbryt",
+    "un.saved": "Brukernavnet er lagret",
+    "un.shareHint": "Gi kompisene @brukernavnet ditt. E-posten din trenger de ikke.",
+    "un.changeNote": "N\xE5r du bytter, st\xE5r det gamle sperret i 30 dager, s\xE5 ingen kan overta det og late som de er deg. Kompisene dine beholdes uansett.",
+    "un.fbeLabel": "Finn meg med e-post",
+    "un.fbeOn": "P\xE5: kompiser som kan e-posten din kan finne deg og sende en foresp\xF8rsel.",
+    "un.fbeOff": "Av: ingen kan finne deg ved \xE5 skrive e-posten din.",
+    "ctx.checkUsername": "Sjekke brukernavn",
+    "ctx.setUsername": "Lagre brukernavn",
     // sign-in and key screens: setup (round 4)
     "setup.welcome": "Velkommen",
     "setup.explain": "Velg navnet kompisene dine skal se. N\xF8kkelen som krypterer samtalene lages n\xE5, og blir liggende i denne nettleseren.",
@@ -5210,7 +5364,7 @@ var PrekHelpers = (() => {
     "nav.today": "I dag",
     "nav.yesterday": "I g\xE5r",
     "nav.addTitle": "Legg til kompis",
-    "nav.emailHead": "Legg til med e-post",
+    "nav.emailHead": "Legg til med brukernavn eller e-post",
     "nav.inviteHead": "Inviter en kompis",
     "nav.codeHead": "Har du f\xE5tt en kode?",
     "nav.codePh": "Lim inn koden her",
@@ -5221,8 +5375,8 @@ var PrekHelpers = (() => {
     "nav.friends": "Kompiser",
     "nav.add": "Legg til",
     "nav.me": "Meg",
-    "html.fe.placeholder": "Kompis' e-post",
-    "html.fe.aria": "Kompis' e-postadresse",
+    "html.fe.placeholder": "@brukernavn eller e-post",
+    "html.fe.aria": "Kompisens brukernavn eller e-postadresse",
     "html.fadd.text": "Legg til",
     "html.emptyh.text": "Trykk p\xE5 en kompis for \xE5 preke.",
     "html.back.aria": "Lukk samtalen",
@@ -5243,7 +5397,7 @@ var PrekHelpers = (() => {
     "html.dp.title": "Spiller to plinger og vibrerer hos mottakeren",
     "html.profile.security": "Sikkerhet",
     "html.home.friendsHeading": "Kompiser",
-    "html.add.explain": "Skriv e-posten til en kompis som har konto i Prek!.",
+    "html.add.explain": "Skriv @brukernavnet eller e-posten til en kompis som har konto i Prek!.",
     "html.menu.hereNow": "Her n\xE5",
     "html.menu.safetyNumber": "Sikkerhetsnummer",
     "html.menu.secLabel": "Sikkerhet",
@@ -5450,6 +5604,99 @@ var PrekReply = (() => {
   return __toCommonJS(reply_exports);
 })();
 
+"use strict";
+var PrekUsername = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/username.ts
+  var username_exports = {};
+  __export(username_exports, {
+    UNAME_MAX: () => UNAME_MAX,
+    UNAME_MIN: () => UNAME_MIN,
+    nameWords: () => nameWords,
+    normalizeUsername: () => normalizeUsername,
+    numberedVariants: () => numberedVariants,
+    parseLookup: () => parseLookup,
+    suggestUsernames: () => suggestUsernames,
+    usernameFormatOk: () => usernameFormatOk
+  });
+  var UNAME_MIN = 3;
+  var UNAME_MAX = 20;
+  function normalizeUsername(t) {
+    return typeof t === "string" ? t.trim().replace(/^@+/, "").toLowerCase() : "";
+  }
+  function usernameFormatOk(n) {
+    return /^[a-z0-9_]{3,20}$/.test(n);
+  }
+  function parseLookup(input) {
+    const s = typeof input === "string" ? input.trim() : "";
+    if (!s) return null;
+    if (s.startsWith("@")) {
+      const v = normalizeUsername(s);
+      return v ? { kind: "username", value: v } : null;
+    }
+    if (s.includes("@")) return { kind: "email", value: s };
+    return { kind: "username", value: normalizeUsername(s) };
+  }
+  var MAP = { \u00E6: "ae", \u00F8: "o", \u00E5: "a", \u00E4: "a", \u00F6: "o", \u00FC: "u", \u00DF: "ss", \u00F0: "d", \u00FE: "th", \u0142: "l", \u0111: "d" };
+  function nameWords(name) {
+    if (typeof name !== "string") return [];
+    const s = name.toLowerCase().replace(/[æøåäöüßðþłđ]/g, (c) => MAP[c]).normalize("NFD").replace(/[̀-ͯ]/g, "");
+    return s.split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  var clip = (s) => s.slice(0, UNAME_MAX).replace(/_+$/g, "");
+  function suggestUsernames(name, email, max = 6) {
+    const w = nameWords(name);
+    const out = [];
+    const add = (c) => {
+      c = clip(c);
+      if (usernameFormatOk(c) && !out.includes(c)) out.push(c);
+    };
+    if (w.length) {
+      add(w.join("_"));
+      add(w.join(""));
+      if (w.length > 1) {
+        add(w[0] + "_" + w[w.length - 1][0]);
+        add(w[0] + w[w.length - 1][0]);
+        add(w[0] + "_" + w[w.length - 1]);
+      }
+      add(w[0]);
+    }
+    if (typeof email === "string" && email.includes("@")) {
+      const local = nameWords(email.split("@")[0]).join("");
+      if (local) add(local);
+    }
+    return out.slice(0, max);
+  }
+  function numberedVariants(base, n = 3, rand = Math.random) {
+    const out = [];
+    let guard = 0;
+    while (out.length < n && guard++ < 50) {
+      const num = String(1 + Math.floor(rand() * 99));
+      const c = clip(base.slice(0, UNAME_MAX - num.length)) + num;
+      if (usernameFormatOk(c) && !out.includes(c)) out.push(c);
+    }
+    return out;
+  }
+  return __toCommonJS(username_exports);
+})();
+
 /* ---------- kryptering ----------
    The cryptography itself lives in src/crypto.ts (bundled into PrekCrypto by build.py).
    This file only connects it to the app: browser storage (key per user), app state (S) and Supabase. */
@@ -5600,13 +5847,111 @@ const fetchPreview=u=>PrekLinks.fetchPreview(api.linkPreview,u);
 const {groupReactions,applyReaction,reactionPayload,menuPosition}=PrekReactions;
 const loadReacts=(cid,key)=>PrekReactions.loadReactions(()=>api.listReactions(cid),(iv,ct)=>open(key,iv,ct),RX_OK);
 const {makeReply,validReply,quoteAuthor}=PrekReply;
+const {normalizeUsername,usernameFormatOk,parseLookup,suggestUsernames,numberedVariants}=PrekUsername;
+
+/* Felt med @ foran, ledig-sjekk mens du skriver (venter 350 ms) og forslag når navnet er tatt. o: {current, seed(), onState(ok), onEnter()} */
+function unameBox(o){
+  const inp=el("input",{type:"text",class:"uni",id:o.id||"un",maxlength:"20",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false","aria-label":tr("un.title"),placeholder:tr("un.placeholder")});
+  const field=el("div",{class:"unf"},el("span",{class:"una","aria-hidden":"true"},"@"),inp,el("span",{class:"unm","aria-hidden":"true"}));
+  const st=el("div",{class:"unst",role:"status"}),chips=el("div",{class:"unchips",hidden:true});
+  const root=el("div",{class:"unbox"},field,st,chips);
+  let seq=0,timer=0,last="";
+  const set=(kind,txt)=>{field.dataset.s=kind;st.dataset.s=kind;st.textContent=txt||"";if(o.onState)o.onState(kind==="ok")};
+  const freeOf=async names=>(await q(api.usernamesFree(names),tr("ctx.checkUsername")))||[];
+  const offer=async base=>{ // forslag: først rene navn, så navn med tall; bare de som er ledige
+    const plain=suggestUsernames(base.name||base.value||"",base.email,6);
+    const cand=[...plain];for(const c of numberedVariants(plain[0]||base.value||"bruker",3))if(!cand.includes(c))cand.push(c);
+    const ok=await freeOf(cand.slice(0,10));return cand.filter(c=>ok.includes(c)).slice(0,3)};
+  const paintChips=list=>{chips.textContent="";chips.hidden=!list.length;if(!list.length)return;
+    chips.append(el("span",{class:"unh"},tr("un.try")));
+    for(const s of list)chips.append(el("button",{type:"button",class:"unchip",onclick:()=>{inp.value=s;touch()}},"@"+s))};
+  const run=async()=>{
+    const v=normalizeUsername(inp.value),me=++seq;last=v;
+    if(!v){set("",tr("un.rules"));paintChips([]);return}
+    if(!usernameFormatOk(v)){set("bad",tr("un.rules"));paintChips([]);return}
+    if(o.current&&v===o.current){set("same",tr("un.same"));paintChips([]);return}
+    set("wait",tr("un.checking"));
+    try{
+      const ok=await freeOf([v]);if(me!==seq)return;
+      if(ok.includes(v)){set("ok",tr("un.free"));paintChips([])}
+      else{set("taken",tr("un.taken"));const l=await offer({value:v});if(me===seq)paintChips(l)}
+    }catch(e){if(me===seq){set("bad",String(e.message||e).replace(/^[^:]*:\s*/,""));paintChips([])}}
+  };
+  const touch=()=>{clearTimeout(timer);const v=normalizeUsername(inp.value);if(usernameFormatOk(v)&&!(o.current&&v===o.current))set("wait",tr("un.checking"));timer=setTimeout(run,350)};
+  inp.addEventListener("input",touch);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);run().then(()=>{if(o.onEnter)o.onEnter()})}});
+  set("",tr("un.rules"));
+  return{root,input:inp,value:()=>normalizeUsername(inp.value),
+    /* Fyller feltet med første ledige forslag fra navnet (og e-posten) brukeren har skrevet. */
+    async seed(name,email){try{const l=await offer({name,email});if(l.length&&!inp.value){inp.value=l[0];await run()}else if(!inp.value)set("",tr("un.rules"))}catch(e){}},
+    focus:()=>inp.focus(),check:run};
+}
+
+/* Skjermen «Velg brukernavn». opts: {name, email, required, commit(u), done()}. Nye brukere må velge; eksisterende kan hoppe over (én gang). */
+function viewUsername(opts){
+  const app=scrHost();
+  const msg=el("div",{class:"fine err",id:"unerr",role:"status"});
+  const go=el("button",{id:"unok",type:"button",disabled:true},tr("setup.continue"));
+  const box=unameBox({id:"un",onState:ok=>{go.disabled=!ok},onEnter:()=>{if(!go.disabled)go.click()}});
+  go.onclick=async()=>{
+    const u=box.value();go.disabled=true;msg.textContent="";
+    try{await opts.commit(u);opts.done()}
+    catch(e){msg.textContent=String(e.message||e).replace(/^[^:]*:\s*/,"");await box.check()}
+  };
+  const kids=[el("h1",{},tr("un.title")),el("div",{class:"card"},el("p",{},tr("un.explain")),box.root,msg,el("p",{},go))];
+  if(!opts.required)kids.push(el("button",{class:"llink",id:"unskip",type:"button",onclick:()=>{try{localStorage.setItem("pling_unskip_"+S.user.id,"1")}catch(e){}opts.done()}},tr("un.skip")));
+  app.append(...kids);
+  box.seed(opts.name||"",opts.email);
+  if(!narrow())box.focus();
+}
+
+/* Siden «Brukernavn» under Meg (som N i mockupen): ditt navn med Kopier og Endre, og om du kan finnes via e-post. */
+function pageUsername(){
+  showPage(tr("un.rowLabel"),body=>{
+    const mine=()=>S.profile.username||null;
+    const nm=el("div",{class:"unbig",id:"unbig"}),cp=el("button",{class:"glass sm",type:"button",id:"uncopy"},tr("un.copy")),ed=el("button",{class:"glass sm",type:"button",id:"unedit"},tr("un.edit"));
+    const top=el("div",{class:"unrow"},nm,cp,ed);
+    const editor=el("div",{class:"uned",hidden:true});
+    const msg=el("div",{class:"fine err",id:"unerr2",role:"status"});
+    const paint=()=>{nm.textContent=mine()?"@"+mine():tr("un.none");cp.hidden=!mine();ed.textContent=mine()?tr("un.edit"):tr("un.none");ed.hidden=!editor.hidden};
+    const shut=()=>{editor.hidden=true;editor.textContent="";paint()};
+    ed.onclick=()=>{
+      editor.textContent="";editor.hidden=false;ed.hidden=true;msg.textContent="";
+      const save=el("button",{class:"glass sm",type:"button",id:"unsave",disabled:true},tr("un.save")),cancel=el("button",{class:"glass sm",type:"button",onclick:shut},tr("un.cancel"));
+      const box=unameBox({id:"un2",current:mine(),onState:ok=>{save.disabled=!ok},onEnter:()=>{if(!save.disabled)save.click()}});
+      save.onclick=async()=>{
+        save.disabled=true;msg.textContent="";
+        try{const r=await q(api.setUsername(box.value()));S.profile.username=r;toast(tr("un.saved"));shut();if(S.paintUser)S.paintUser()}
+        catch(e){msg.textContent=String(e.message||e).replace(/^[^:]*:\s*/,"");box.check()}
+      };
+      editor.append(box.root,el("div",{class:"unbtns"},save,cancel));box.focus();
+      if(!mine())box.seed(S.profile.name,S.user&&S.user.email);
+    };
+    cp.onclick=async()=>{try{await navigator.clipboard.writeText("@"+mine());toast(tr("un.copied"))}catch(e){toast("@"+mine())}};
+    paint();
+    // Finn meg med e-post
+    const fb=el("button",{type:"button",class:"untog",id:"fbe",role:"switch"},el("span",{class:"untk"}));
+    const fbt=el("div",{class:"unfbt"});
+    const paintFb=()=>{const on=S.profile.find_by_email!==false;fb.setAttribute("aria-checked",String(on));fb.classList.toggle("on",on);fbt.textContent=on?tr("un.fbeOn"):tr("un.fbeOff")};
+    fb.onclick=async()=>{
+      const on=!(S.profile.find_by_email!==false);fb.disabled=true;
+      try{await q(api.updateProfile(S.user.id,{find_by_email:on}),tr("ctx.setUsername"));S.profile.find_by_email=on;paintFb()}
+      catch(e){fail(e)}
+      fb.disabled=false;
+    };
+    paintFb();
+    body.append(el("div",{class:"uncard"},top,editor,msg),el("p",{class:"unnote"},tr("un.shareHint")),
+      el("div",{class:"uncard unfb"},el("div",{class:"unfl"},el("div",{class:"unft"},tr("un.fbeLabel")),fbt),fb),
+      el("p",{class:"unnote"},tr("un.changeNote")));
+  });
+}
 const {previewText,listLine,pageTitle}=PrekPreviews;
 const {relations,sortFriendRows}=PrekFriends;
 const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=PrekPresence;
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="59fd84c";
+const PREK_VERSION="0.1.0",PREK_BUILD="28d83e4";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -5798,23 +6143,34 @@ async function afterLogin(user){
   if(!S.profile){viewSetup();return}
   const fp=await fpOf(S.id.pub);
   if(fp!==S.profile.fp){viewNoKey();return}
+  // Eksisterende brukere uten brukernavn får velge ett én gang (kan hoppe over); nye velger alltid under oppsettet.
+  let skipped=false;try{skipped=!!localStorage.getItem("pling_unskip_"+user.id)}catch(e){}
+  if(!S.profile.username&&!skipped){
+    viewUsername({required:false,name:S.profile.name,email:user.email,commit:async u=>{S.profile.username=await q(api.setUsername(u),tr("ctx.setUsername"))},done:()=>start()});return}
   await start();
 }
 function viewSetup(){
   const app=scrHost();
   const name=el("input",{type:"text",placeholder:tr("setup.displayName"),maxlength:"40",id:"nm"});
-  const go=async()=>{
+  const go=()=>{
     const n=name.value.trim();if(!n)return toast(tr("setup.enterName"),true);
-    try{
-      const id=S.id||await makeIdentity(S.user.id);S.id=id;
-      const fp=await fpOf(id.pub);
-      await q(api.createProfile({id:S.user.id,fp,name:n,pub:id.pub}),tr("ctx.createProfile"));
-      S.profile={id:S.user.id,fp,name:n,pub:id.pub};showRecovery(true);
-    }catch(e){fail(e)}
+    // Steg 2: brukernavn (obligatorisk). Profilen lages først når navnet er valgt; lykkes ikke selve lagringen av navnet, finnes profilen og neste forsøk setter bare navnet.
+    viewUsername({required:true,name:n,email:S.user.email,
+      commit:async u=>{
+        if(!S.profile){
+          const id=S.id||await makeIdentity(S.user.id);S.id=id;
+          const fp=await fpOf(id.pub);
+          await q(api.createProfile({id:S.user.id,fp,name:n,pub:id.pub}),tr("ctx.createProfile"));
+          S.profile={id:S.user.id,fp,name:n,pub:id.pub,username:null,find_by_email:false}; // som databasens standard for nye brukere
+        }
+        S.profile.username=await q(api.setUsername(u),tr("ctx.setUsername"));
+      },
+      done:()=>showRecovery(true)});
   };
   app.append(el("h1",{},tr("setup.welcome")),el("div",{class:"card"},
     el("p",{},tr("setup.explain")),
     el("p",{},name),el("button",{id:"mk",onclick:go},tr("setup.continue"))));
+  name.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 function viewNoKey(){
   const app=scrHost();
@@ -6340,7 +6696,7 @@ function paintMe(){
   $("#men").textContent=nm;
   const na=$("#navav");if(na){na.textContent="";na.append(avEl(nm,okAv(myAv)?myAv:null,ST[S.status]));$("#navnm").textContent=nm}
   const sel=$("#st");$("#mep").textContent=sel.options[sel.selectedIndex].text;const pmi=$("#pm");if(document.activeElement!==pmi)pmi.value=S.profile.pm||"";
-  const f=$("#mef");f.textContent="";f.append(ff(ST[S.status]));if(S.paintAbout)S.paintAbout();
+  const f=$("#mef");f.textContent="";f.append(ff(ST[S.status]));if(S.paintAbout)S.paintAbout();if(S.paintUser)S.paintUser();
   for(const b of document.querySelectorAll("#prof .seg"))b.setAttribute("aria-pressed",String(b.dataset.v===sel.value));
   const sp=$("#stp");if(sp){if(!sp.options.length)for(const o of sel.options)sp.append(new Option(o.text,o.value));sp.value=sel.value}
 }
@@ -6922,6 +7278,7 @@ function wire(){
   $("#delb").addEventListener("click",showDelete);
   $("#lpv").value=LP_ON()?"on":"off";$("#lpv").addEventListener("change",e=>{try{localStorage.setItem("pling_lp",e.target.value==="off"?"0":"1")}catch(x){}});
   $("#thm").value=window.plingThemeGet();$("#thm").addEventListener("change",e=>window.plingTheme(e.target.value));
+  $("#unb").addEventListener("click",()=>pageUsername());
   $("#pnm").addEventListener("change",()=>{const n=$("#pnm").value.trim();if(!n){$("#pnm").value=S.profile.name;return}if(n!==S.profile.name)saveProfile({name:n.slice(0,24)})});
   $("#pm").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();if(e.key==="Escape"){e.target.value=S.profile.pm||"";e.target.blur()}});
   $("#pm").addEventListener("change",()=>{const v=$("#pm").value.trim().slice(0,60);saveProfile({pm:v||null})});
@@ -6996,6 +7353,8 @@ function wire(){
     row("M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",tr("me.rowName"),"",()=>pageName());
     const snd=row("M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7",tr("me.rowSound"),"",()=>{setSound(!soundOn());paintSnd();if(soundOn())pling()});
     const paintSnd=()=>{snd.querySelector(".mrv").textContent=soundOn()?tr("me.soundOn"):tr("me.soundOff")};paintSnd();
+    const unr=row("M16 12a4 4 0 1 0-1.2 2.9c0 1.6 1 2.6 2.2 2.6 1.9 0 3-2 3-5.5a8 8 0 1 0-3.4 6.6M16 12v-1.5",tr("un.rowLabel"),"",()=>pageUsername());
+    S.paintUser=()=>{const u=S.profile&&S.profile.username;unr.querySelector(".mrv").textContent=u?"@"+u:tr("un.none");const b=$("#unb");if(b)b.textContent=u?"@"+u:tr("un.none")};S.paintUser();
     row("M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",tr("me.rowDevices"),"",()=>pageDevices());
     row("M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.3 3h-4l-.3 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.3 2.6h4l.3-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z",tr("me.rowSettings"),"",()=>pageSettings());
     row("M10 4H5v16h5M15 8l4 4-4 4M19 12H9",tr("common.logout"),"",doLogout);
@@ -7017,7 +7376,8 @@ function wire(){
   const add=async()=>{
     const v=$("#fe").value.trim(),err=$("#ferr");err.textContent="";if(!v)return;
     try{
-      const f=await q(api.findByEmail(v),tr("ctx.search"));
+      const lk=PrekUsername.parseLookup(v);if(!lk)return;
+      const f=await q(lk.kind==="email"?api.findByEmail(lk.value):api.findByUsername(lk.value),tr("ctx.search"));
       if(!f.length){err.textContent=tr("friend.notFound");return}
       const r=await q(api.sendRequest(f[0].id),tr("ctx.request"));
       toast(r==="friends"?tr("friend.nowFriends"):tr("friend.requestSent",{name:f[0].name}));$("#fe").value="";$("#addfp").hidden=true;$("#addf").setAttribute("aria-expanded","false");refresh();

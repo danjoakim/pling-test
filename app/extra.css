@@ -12,7 +12,7 @@ button.ghost{background:transparent;border-color:var(--line);text-shadow:none;co
 .code{font:700 min(20px,4.3vw)/1.5 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.03em;white-space:nowrap;background:#0b1636;border:1px dashed var(--luna1);border-radius:8px;padding:14px 8px;text-align:center;user-select:all}
 .qr{background:#fff;padding:10px;border-radius:10px;justify-self:center}
 .qr svg{display:block;width:min(60vw,240px);height:auto}
-#toast{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:auto;background:#1a2f66;border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:none;z-index:9;box-shadow:0 6px 24px #000a}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:auto;background:#1a2f66;border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:none;z-index:9;pointer-events:none;box-shadow:0 6px 24px #000a}
 #toast.bad{border-color:var(--glow-busy)}
 .pairreq{border-color:var(--luna1)!important;margin:8px}
 .pairreq .code{display:inline-block;padding:2px 10px;font-size:18px}
@@ -477,3 +477,47 @@ html.lys .swi{background:#e3eefa}html.lys .swi svg{stroke:#2a6fd0}html.lys .swi.
 .m .qt,.rxo,.rxk,.rps .rpx{text-shadow:none}
 html.lys .rxo{background:transparent;background-image:none;text-shadow:none}
 html.lys .rpb{background:#fff;text-shadow:none;color:#4a7aa8}
+
+/* Brukernavn (Dan 10. des 2026): felt med @ og ledig-sjekk (skjermen «Velg brukernavn» og siden under Meg). Natt er standard, dag har egne farger. */
+.unbox{display:grid;gap:8px;width:100%}
+.unf{display:flex;align-items:center;gap:4px;height:56px;box-sizing:border-box;padding:0 16px;border-radius:16px;border:1px solid #2a4468;background:#12294d;transition:border-color .15s}
+.unf .una{font:600 20px var(--ui);color:#6f93b8}
+.unf .uni{flex:1;min-width:0;height:100%!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0;font:600 20px var(--ui);color:#fff;outline:0}
+.unf .unm{width:20px;height:20px;flex:none}
+.unf[data-s=ok]{border-color:#43d65a}
+.unf[data-s=ok] .unm{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2343d65a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.unf[data-s=taken],.unf[data-s=bad]{border-color:#ee4b3f}
+.unst{min-height:20px;font:500 14px/1.4 var(--ui);color:#9fb4d4}
+.unst[data-s=ok]{color:#43d65a;font-weight:600}
+.unst[data-s=taken],.unst[data-s=bad]{color:#ff7a6e}
+.unchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.unchips .unh{font:500 14px var(--ui);color:#9fb4d4}
+.unchip{height:36px;padding:0 14px;border-radius:18px;border:0;background:#1c3a6a;color:#fff;font:600 14.5px var(--ui);cursor:pointer}
+.unrow{display:flex;align-items:center;gap:8px}
+.unbig{flex:1;min-width:0;font:700 20px var(--ui);color:#fff;overflow-wrap:anywhere}
+.uncard{display:grid;gap:12px;padding:16px;border-radius:18px;background:#13294d;border:1px solid #223c66}
+.unbtns{display:flex;gap:8px}
+.unnote{margin:0;font:400 13.5px/1.45 var(--ui);color:#9fb4d4}
+.unfb{display:flex;align-items:center;gap:14px}
+.unfl{flex:1;min-width:0}
+.unft{font:600 16px var(--ui);color:#fff}
+.unfbt{font:400 13px/1.4 var(--ui);color:#9fb4d4;margin-top:3px}
+.untog{flex:none;width:50px;height:30px;border-radius:15px;border:0;padding:0;background:#2a4573;position:relative;cursor:pointer}
+.untog .untk{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
+.untog.on{background:#2d62c4}.untog.on .untk{left:22px}
+html.lys .unf{background:#fff;border-color:#c5ddf2}
+html.lys .unf .una{color:#6f93b8}
+html.lys .unf .uni{color:#10304f}
+html.lys .unst,html.lys .unchips .unh,html.lys .unnote,html.lys .unfbt{color:#4d6f93}
+html.lys .unst[data-s=ok]{color:#1f9e3a}
+html.lys .unst[data-s=taken],html.lys .unst[data-s=bad]{color:#c8352a}
+html.lys .unf[data-s=taken],html.lys .unf[data-s=bad]{border-color:#c8352a}
+html.lys .unchip{background:#e3eef8;color:#10304f}
+html.lys .unbig,html.lys .unft{color:#10304f}
+html.lys .uncard{background:#f3f8fd;border-color:#d4e4f3}
+html.lys .untog{background:#c5ddf2}html.lys .untog.on{background:#2d62c4}
+
+.prof .nmrow{display:flex;gap:8px;align-items:stretch}
+.prof .nmrow #pnm{flex:1;min-width:0}
+.prof .nmrow #unb{flex:none;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unbtns{margin-top:6px}

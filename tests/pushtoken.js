@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
  const br=await chromium.launch();const ctx=await br.newContext({viewport:{width:900,height:900}});
  await ctx.route("**/lib/supabase.js",r=>r.fulfill({contentType:"application/javascript",body:MOCK}));
  const errs=[];const p=await ctx.newPage();p.on("pageerror",e=>errs.push(e.message));await p.goto("http://localhost:8804/");
- await p.click("text=Ny konto");await p.fill("#em",'a@x.test');await p.fill("#pw","hemmelig12");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#rccode");await p.click("#skip");await p.waitForSelector("#addf");
+ await p.click("text=Ny konto");await p.fill("#em",'a@x.test');await p.fill("#pw","hemmelig12");await p.click("#go");await p.fill("#nm","Alice");await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#rccode");await p.click("#skip");await p.waitForSelector("#addf");
  const rows=()=>p.evaluate(()=>(JSON.parse(localStorage.getItem("mockdb")).push_tokens||[]).map(r=>[r.user_id===S.user.id,r.token.length,r.platform]));
  // the phone says yes to notifications and iOS hands over a token
  await p.evaluate(async()=>{let cb;window.Capacitor={isNativePlatform:()=>true,Plugins:{PushNotifications:{

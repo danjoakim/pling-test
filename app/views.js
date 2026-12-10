@@ -62,23 +62,34 @@ async function afterLogin(user){
   if(!S.profile){viewSetup();return}
   const fp=await fpOf(S.id.pub);
   if(fp!==S.profile.fp){viewNoKey();return}
+  // Eksisterende brukere uten brukernavn får velge ett én gang (kan hoppe over); nye velger alltid under oppsettet.
+  let skipped=false;try{skipped=!!localStorage.getItem("pling_unskip_"+user.id)}catch(e){}
+  if(!S.profile.username&&!skipped){
+    viewUsername({required:false,name:S.profile.name,email:user.email,commit:async u=>{S.profile.username=await q(api.setUsername(u),tr("ctx.setUsername"))},done:()=>start()});return}
   await start();
 }
 function viewSetup(){
   const app=scrHost();
   const name=el("input",{type:"text",placeholder:tr("setup.displayName"),maxlength:"40",id:"nm"});
-  const go=async()=>{
+  const go=()=>{
     const n=name.value.trim();if(!n)return toast(tr("setup.enterName"),true);
-    try{
-      const id=S.id||await makeIdentity(S.user.id);S.id=id;
-      const fp=await fpOf(id.pub);
-      await q(api.createProfile({id:S.user.id,fp,name:n,pub:id.pub}),tr("ctx.createProfile"));
-      S.profile={id:S.user.id,fp,name:n,pub:id.pub};showRecovery(true);
-    }catch(e){fail(e)}
+    // Steg 2: brukernavn (obligatorisk). Profilen lages først når navnet er valgt; lykkes ikke selve lagringen av navnet, finnes profilen og neste forsøk setter bare navnet.
+    viewUsername({required:true,name:n,email:S.user.email,
+      commit:async u=>{
+        if(!S.profile){
+          const id=S.id||await makeIdentity(S.user.id);S.id=id;
+          const fp=await fpOf(id.pub);
+          await q(api.createProfile({id:S.user.id,fp,name:n,pub:id.pub}),tr("ctx.createProfile"));
+          S.profile={id:S.user.id,fp,name:n,pub:id.pub,username:null,find_by_email:false}; // som databasens standard for nye brukere
+        }
+        S.profile.username=await q(api.setUsername(u),tr("ctx.setUsername"));
+      },
+      done:()=>showRecovery(true)});
   };
   app.append(el("h1",{},tr("setup.welcome")),el("div",{class:"card"},
     el("p",{},tr("setup.explain")),
     el("p",{},name),el("button",{id:"mk",onclick:go},tr("setup.continue"))));
+  name.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 function viewNoKey(){
   const app=scrHost();
