@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-djHWSqa3HEDS7Oqq96OoFKHjLr4dVXEZMKV9ijgIR/4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-q/91b7dQR6AMrXa7njjiX22zGyLhFMjY9tTBcKJ0SA4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -1411,6 +1411,9 @@ html.lys .ch .ti .tsub.s-on{color:#1c8a37}html.lys .ch .ti .tsub.s-busy{color:#c
 .bar #tx,.win .bar #tx{order:2;flex:1 1 0;height:50px;min-height:50px;max-height:164px;border-radius:25px;border:1px solid #c5ddf2;background:#fff;padding:13px 52px 13px 18px;font-size:17px;line-height:24px;color:#10304f;box-sizing:border-box;width:auto}
 html:not(.lys) .bar #tx,html:not(.lys) .win .bar #tx{background:#12294d;border-color:#2a4468;color:#e6f0fb}
 .bar #eb{margin-bottom:3px}
+/* Smilefjeset ligger utenfor feltet, ved siden av + (15. des): ingen trykk på feltets kant treffer det, og det står langt fra bjella og pila */
+.bar #eb{order:2;margin:0 0 3px;width:38px;min-width:38px}
+.bar #tx,.win .bar #tx{order:3;padding-right:18px}
 .bar:not(.has) #sd{display:none!important}
 }
 
@@ -5951,7 +5954,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="25ba27d";
+const PREK_VERSION="0.1.0",PREK_BUILD="edf322c";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;

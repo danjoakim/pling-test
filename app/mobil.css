@@ -729,6 +729,9 @@ html.lys .ch .ti .tsub.s-on{color:#1c8a37}html.lys .ch .ti .tsub.s-busy{color:#c
 .bar #tx,.win .bar #tx{order:2;flex:1 1 0;height:50px;min-height:50px;max-height:164px;border-radius:25px;border:1px solid #c5ddf2;background:#fff;padding:13px 52px 13px 18px;font-size:17px;line-height:24px;color:#10304f;box-sizing:border-box;width:auto}
 html:not(.lys) .bar #tx,html:not(.lys) .win .bar #tx{background:#12294d;border-color:#2a4468;color:#e6f0fb}
 .bar #eb{margin-bottom:3px}
+/* Smilefjeset ligger utenfor feltet, ved siden av + (15. des): ingen trykk på feltets kant treffer det, og det står langt fra bjella og pila */
+.bar #eb{order:2;margin:0 0 3px;width:38px;min-width:38px}
+.bar #tx,.win .bar #tx{order:3;padding-right:18px}
 .bar:not(.has) #sd{display:none!important}
 }
 
