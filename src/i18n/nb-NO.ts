@@ -426,6 +426,7 @@ export const nb = {
   "html.eb.aria": "Vis emoji",
   "html.ab.aria": "Send et bilde",
   "html.ab.title": "Send et bilde",
+  "html.gb.title": "Send en GIF",
   "html.cb.aria": "Ta bilde med kameraet",
   "html.cb.title": "Ta bilde med kameraet",
   "html.tx.placeholder": "Hva skjer?",

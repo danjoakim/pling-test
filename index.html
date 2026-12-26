@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-q/91b7dQR6AMrXa7njjiX22zGyLhFMjY9tTBcKJ0SA4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-7qG0cdtdUmfy3Mpuv6Kx1HBuePSLYTA5Yg1BVuLM7oI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -1275,7 +1275,8 @@ html:not(.lys) .shell.tab-me .stw::after{border-color:#8fb0d2}
 .plusm button::before{content:"";flex:none;width:34px;height:34px;border-radius:10px;background:#1b3a6b;box-shadow:none}
 .plusm button::after{content:"";position:absolute;left:14px;width:34px;height:34px;background:#8fc0ff;-webkit-mask:var(--pi) center/22px no-repeat;mask:var(--pi) center/22px no-repeat;pointer-events:none}
 .plusm button{position:relative;--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='M4 18l5-5 4 4 3-3 4 4'/%3E%3C/svg%3E")}
-.plusm button:nth-child(2){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
+.plusm button:nth-child(2){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Cpath d='M10 9l5 3-5 3z'/%3E%3C/svg%3E")}
+.plusm button:nth-child(3){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
 html.lys .plusm button::before{background:#e3effb}
 html.lys .plusm button::after{background:#2a5fb8}
 .plusm{gap:2px;padding:8px}
@@ -1522,7 +1523,7 @@ html.lys .conv .pml{color:#4d6f93}
    <div class="epv" id="epv" hidden aria-hidden="true"></div>
    <div class="rps" id="rps" hidden></div>
    <div class="emo" id="emo" hidden></div>
-   <div class="bar" id="bar" hidden><button class="plusb" id="plusb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Legg ved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="glass eb" id="eb" type="button" aria-label="Vis emoji"><svg class="smil" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f7d231" stroke="#d9a916" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#10304f"/><circle cx="20.5" cy="13" r="2" fill="#10304f"/><path d="M9.5 19 Q16 26 22.5 19" fill="none" stroke="#10304f" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="glass eb" id="ab" type="button" aria-label="Send et bilde" title="Send et bilde">📎</button><button class="glass eb" id="cb" type="button" aria-label="Ta bilde med kameraet" title="Ta bilde med kameraet">📷</button><input class="vh" id="af" type="file" accept="image/*" tabindex="-1"><input class="vh" id="cf" type="file" accept="image/*" capture="environment" tabindex="-1"><textarea id="tx" rows="1" placeholder="Hva skjer?" maxlength="4000" autocomplete="off" autocorrect="on" enterkeyhint="enter" aria-label="Melding"></textarea><button id="sd" type="button">Send</button><button id="dp" class="hot" type="button" title="Spiller to plinger og vibrerer hos mottakeren">Dobbeltpling</button></div>
+   <div class="bar" id="bar" hidden><button class="plusb" id="plusb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Legg ved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="glass eb" id="eb" type="button" aria-label="Vis emoji"><svg class="smil" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f7d231" stroke="#d9a916" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#10304f"/><circle cx="20.5" cy="13" r="2" fill="#10304f"/><path d="M9.5 19 Q16 26 22.5 19" fill="none" stroke="#10304f" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="glass eb" id="ab" type="button" aria-label="Send et bilde" title="Send et bilde">📎</button><button class="glass eb" id="cb" type="button" aria-label="Ta bilde med kameraet" title="Ta bilde med kameraet">📷</button><input class="vh" id="af" type="file" accept="image/*" tabindex="-1"><input class="vh" id="gf" type="file" accept="image/gif,.gif" tabindex="-1"><input class="vh" id="cf" type="file" accept="image/*" capture="environment" tabindex="-1"><textarea id="tx" rows="1" placeholder="Hva skjer?" maxlength="4000" autocomplete="off" autocorrect="on" enterkeyhint="enter" aria-label="Melding"></textarea><button id="sd" type="button">Send</button><button id="dp" class="hot" type="button" title="Spiller to plinger og vibrerer hos mottakeren">Dobbeltpling</button></div>
   </section>
  </div>
 </div>
@@ -2143,6 +2144,7 @@ var PrekI18n = (() => {
     "html.eb.aria": "Vis emoji",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
+    "html.gb.title": "Send en GIF",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -3216,6 +3218,7 @@ var PrekShrink = (() => {
     "html.eb.aria": "Vis emoji",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
+    "html.gb.title": "Send en GIF",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -4470,6 +4473,7 @@ var PrekPreviews = (() => {
     "html.eb.aria": "Vis emoji",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
+    "html.gb.title": "Send en GIF",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -5393,6 +5397,7 @@ var PrekHelpers = (() => {
     "html.eb.aria": "Vis emoji",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
+    "html.gb.title": "Send en GIF",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -5954,7 +5959,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="edf322c";
+const PREK_VERSION="0.1.0",PREK_BUILD="17d0b98";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -7455,7 +7460,7 @@ function wire(){
   emo.append(el("span",{class:"emoh","aria-hidden":"true"}),el("div",{class:"etabs"},t1,t2),pf,pe);
   $("#plusb").addEventListener("click",e=>{ // telefon: «+» åpner Bilde / Kamera
     e.stopPropagation();const old=document.querySelector(".plusm");if(old){old.remove();$("#plusb").setAttribute("aria-expanded","false");return}
-    const m=el("div",{class:"plusm",role:"menu"},el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");pickPhoto()}},tr("html.ab.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");camOpen()}},tr("html.cb.title")));
+    const m=el("div",{class:"plusm",role:"menu"},el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");pickPhoto()}},tr("html.ab.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#gf").click()}},tr("html.gb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");camOpen()}},tr("html.cb.title")));
     $("#bar").append(m);$("#plusb").setAttribute("aria-expanded","true");
   });
   document.addEventListener("click",e=>{const m=document.querySelector(".plusm");if(m&&!e.target.closest(".plusm,#plusb")){m.remove();$("#plusb").setAttribute("aria-expanded","false")}});
@@ -7463,6 +7468,8 @@ function wire(){
   $("#cb").addEventListener("click",camOpen);
   $("#cf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendImage(f)});
   $("#af").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendImage(f)});
+  /* HVORFOR: «Send en GIF» bruker vanlig filvalg, ikke Capacitors bildevelger (den gjør alt om til JPEG, så GIF-er ble stillbilder). iOS kan gi tom filtype; da avgjør filnavnet. */
+  $("#gf").addEventListener("change",e=>{let f=e.target.files[0];e.target.value="";if(!f)return;if(f.type!=="image/gif"&&/\.gif$/i.test(f.name))f=new File([f],f.name,{type:"image/gif"});sendImage(f)});
   tx.addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(f=>/^image\//.test(f.type));if(f){e.preventDefault();sendImage(f)}});
   $("#lb").addEventListener("click",e=>{if(e.target.id==="lb"){$("#lb").hidden=true;$("#lb").textContent=""}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#lb").hidden){$("#lb").hidden=true;$("#lb").textContent=""}});
