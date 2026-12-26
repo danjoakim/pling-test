@@ -1,0 +1,40 @@
+// A GIF in the chat plays for about 4 seconds (three loops, at least 4 s) and then stands still; a tap plays it again, a tap while it plays opens the big view.
+// With «reduce motion» it is still from the start. Uses the fake Supabase.
+const {chromium}=require("playwright");
+const http=require("http"),fs=require("fs"),assert=require("assert");
+const DIR=require("path").resolve(__dirname,"..")+"/",MOCK=fs.readFileSync(__dirname+"/mock.js","utf8");
+const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.slice(1):DIR+"index.html";r.setHeader("content-type",f.endsWith(".js")?"application/javascript":"text/html; charset=utf-8");r.end(fs.readFileSync(f))}).listen(8793);
+(async()=>{
+ const br=await chromium.launch();const ctx=await br.newContext({viewport:{width:1000,height:760}});
+ await ctx.route("**/lib/supabase.js",r=>r.fulfill({contentType:"application/javascript",body:MOCK}));
+ const mk=async()=>{const p=await ctx.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(e.message));p.on("console",m=>{if(m.type()==="error")p.errs.push(m.text())});await p.goto("http://localhost:8793/");return p};
+ const A=await mk(),B=await mk();
+ const signup=async(p,em,name)=>{await p.click("text=Ny konto");await p.fill("#em",em);await p.fill("#pw","hemmelig1");await p.click("#go");await p.fill("#nm",name);await p.click("#mk");await p.waitForSelector("#unok:not([disabled])");await p.click("#unok");await p.waitForSelector("#skip");await p.click("#skip");await p.waitForSelector("#men")};
+ await signup(A,"alice@x.test","Alice");await signup(B,"bob@x.test","Bob");
+ await A.click("#addf");await A.fill("#fe","bob@x.test");await A.click("#fadd");await A.waitForSelector("text=Venter på svar");
+ await B.evaluate(()=>refresh());await B.waitForSelector("#reqs:not([hidden]) button");
+ await B.click("#reqs button:has-text('Godta')");await B.waitForSelector(".conv[data-id]");
+ await A.evaluate(()=>refresh());await A.waitForSelector(".conv[data-id]");
+ await A.click(".conv[data-id]");await A.waitForSelector("#tx:visible");
+ await B.click(".conv[data-id]");await B.waitForSelector("#tx:visible");
+ const send=async(text)=>{await A.fill("#tx",text);await A.click("#sd");await A.waitForFunction(()=>!document.querySelector("#sd").disabled,null,{timeout:15000});await A.waitForTimeout(600)};
+ const pics=p=>p.evaluate(()=>document.querySelectorAll("#log .pic-box img").length);
+ const cards=p=>p.evaluate(()=>document.querySelectorAll("#log a.lkc").length);
+ const frames=p=>p.evaluate(async()=>{const imgs=document.querySelectorAll("#log .pic-box img");const i=imgs[imgs.length-1];const b=await fetch(i.src).then(r=>r.arrayBuffer());const d=new ImageDecoder({data:b,type:"image/gif"});await d.tracks.ready;await d.completed;return{head:new TextDecoder().decode(new Uint8Array(b).slice(0,6)),frames:d.tracks.selectedTrack.frameCount}});
+ const gifBuf=Buffer.from("R0lGODlhCgAHAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAACgAHAAAIEAABCBxIsKDBgwgTKlxIMCAAIfkEAQoAAQAsAAAAAAoABwCBAAD/AAAAAAAAAAAACBAAAQgcSLCgwYMIEypcSDAgADs=","base64");
+ const fs2=require("fs"),os=require("os"),pth=require("path");const tmp=fs2.mkdtempSync(pth.join(os.tmpdir(),"prek-gs-"));fs2.writeFileSync(pth.join(tmp,"t.gif"),gifBuf);
+ await A.setViewportSize({width:390,height:780});await A.waitForTimeout(300);
+ await A.setInputFiles("#gf",pth.join(tmp,"t.gif"));await A.waitForSelector("#log .pic-box img");
+ const st=()=>A.evaluate(()=>{const i=[...document.querySelectorAll("#log .pic-box img")].pop();return{frozen:!!i.dataset.frozen,png:i.src.startsWith("data:image/png"),lb:!$("#lb").hidden}});
+ assert.deepStrictEqual(await st(),{frozen:false,png:false,lb:false},"spiller først");
+ await A.waitForTimeout(5000);
+ assert.deepStrictEqual(await st(),{frozen:true,png:true,lb:false},"står stille etter fire sekunder");
+ await A.click("#log .pic-box img");await A.waitForTimeout(300);
+ assert.deepStrictEqual(await st(),{frozen:false,png:false,lb:false},"trykk spiller på nytt, åpner ikke store visning");
+ await A.click("#log .pic-box img");await A.waitForTimeout(300);
+ assert.strictEqual((await st()).lb,true,"trykk mens den spiller åpner store visning");
+ await A.click("#lb button");
+ await A.waitForTimeout(5000);assert.strictEqual((await st()).frozen,true,"stopper igjen");
+ assert.deepStrictEqual(A.errs.filter(e=>!/Failed to load resource/.test(e)),[],"feil "+A.errs);
+ console.log("ok   gifstop");await br.close();srv.close();fs2.rmSync(tmp,{recursive:true,force:true});
+})().catch(e=>{console.log("FEIL:",e.message);process.exit(1)});

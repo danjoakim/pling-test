@@ -945,10 +945,24 @@ async function sendImage(file){
     toast(tr("img.sent"))
   }catch(e){fail(e);if(path)api.removeFiles([path]).then(()=>{},()=>{})}
 }
+/* GIF-er går ikke i loop til evig tid (Dan 26. des: «looper fortsatt»; samme tanke som for figurene: ellers blir chatten voldsom). Spilles i tre runder, minst 4 og høyst 15 sekunder,
+   og står så stille på bildet den nådde. Trykk spiller på nytt; trykk mens den spiller åpner den store visningen (der går den som vanlig). «Reduser bevegelse»: stille fra start. */
+function gifMs(bytes){let n=0,ms=0;for(let k=0;k+7<bytes.length;k++)if(bytes[k]===0x21&&bytes[k+1]===0xF9&&bytes[k+2]===4&&bytes[k+7]===0){n++;const d=bytes[k+4]|bytes[k+5]<<8;ms+=(d<2?10:d)*10}return{frames:n,ms}}
+function gifFreeze(i){try{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);i.dataset.frozen="1";i.src=c.toDataURL("image/png")}catch(e){}}
+async function gifStop(i,u){
+  try{
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches){if(i.complete&&i.naturalWidth)gifFreeze(i);else i.addEventListener("load",()=>gifFreeze(i),{once:true});return}
+    const g=gifMs(new Uint8Array(await(await fetch(u)).arrayBuffer()));if(g.frames<2)return;
+    const ms=Math.min(15000,Math.max(4000,g.ms*3));
+    setTimeout(()=>{if(i.isConnected&&!i.dataset.frozen&&i.src===u)gifFreeze(i)},ms);
+  }catch(e){}
+}
 function picEl(img){
   const box=el("span",{class:"pic-box",style:"width:"+Math.min(img.w||240,240)+"px;aspect-ratio:"+(img.w||4)+"/"+(img.h||3)});
   const gifT=img.t==="image/gif"; /* HVORFOR: avsenderens felt, så bare nøyaktig denne verdien godtas */
-  const show=u=>{const i=el("img",{alt:gifT?"GIF":tr("img.alt"),src:u,tabindex:"0"});i.addEventListener("click",()=>lightbox(u,gifT));i.addEventListener("keydown",e=>{if(e.key==="Enter")lightbox(u,gifT)});box.textContent="";box.append(i)};
+  const show=u=>{const i=el("img",{alt:gifT?"GIF":tr("img.alt"),src:u,tabindex:"0"});
+    const open=()=>{if(gifT&&i.dataset.frozen){i.dataset.frozen="";i.src=u;gifStop(i,u);return}lightbox(u,gifT)};
+    i.addEventListener("click",open);i.addEventListener("keydown",e=>{if(e.key==="Enter")open()});box.textContent="";box.append(i);if(gifT)gifStop(i,u)};
   if(picCache.has(img.p)){show(picCache.get(img.p));return box}
   box.textContent=tr("img.loading");
   const other=S.profiles.get(S.chat.other);
