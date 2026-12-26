@@ -1190,6 +1190,10 @@ function wire(){
   const tx=$("#tx");
   const send=async()=>{
     const t=tx.value.trim();if(!t)return;tx.value="";drawPv();
+    /* Én lenke til en GIF, ingenting annet: send selve GIF-en (animert, kryptert som egne bilder), uten kort og uten tekst. Uten svar-henvisning og med lenkeforhåndsvisning på (serveren må se adressen). Går noe galt, sendes lenken som vanlig melding. */
+    const gl=LP_ON()&&!replyTo?PrekLinks.gifLinkOnly(t):null;
+    if(gl){const sd0=$("#sd");sd0.disabled=true;sd0.textContent="…";let g=null;try{g=await fetchGif(gl)}finally{sd0.disabled=false;sd0.textContent=tr("common.send")}
+      if(g){await sendImage(new File([g],"gif.gif",{type:"image/gif"}));return}}
     const pl={t,ts:Date.now()},u=LP_ON()?firstUrl(t):null,sd=$("#sd"),rp=replyTo;if(rp){pl.rp=rp;clearReply()}
     if(u){sd.disabled=true;sd.textContent="…";try{const lk=await fetchPreview(u);if(lk)pl.lk=lk}finally{sd.disabled=false;sd.textContent=tr("common.send")}}
     if(!await sendMsg(pl)){tx.value=t;drawPv();if(rp&&!replyTo){replyTo=rp;drawReply()}}};

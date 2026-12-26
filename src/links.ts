@@ -36,6 +36,47 @@ export function firstUrl(t: string): string | null {
   return okHttp(u) && u.length <= 2000 ? u : null;
 }
 
+/** Sites whose page address (not just a direct .gif file) can be turned into the animated GIF by the preview function. */
+const GIF_PAGE_HOSTS = ["giphy.com", "klipy.com"];
+
+/**
+ * The address when the whole text is one single link to a GIF: a direct file (path ends in .gif) or a page on a known GIF site.
+ * Anything else (text around the link, several links, other pages) gives null, so the message is sent the normal way with a link card.
+ */
+export function gifLinkOnly(t: string): string | null {
+  const s = t.trim();
+  if (!s || /\s/.test(s)) return null;
+  const u = firstUrl(s);
+  if (!u || u !== s) return null;
+  try {
+    const x = new URL(u), h = x.hostname.toLowerCase();
+    if (/\.gif$/i.test(x.pathname)) return u;
+    return GIF_PAGE_HOSTS.some(g => h === g || h.endsWith("." + g)) ? u : null;
+  } catch { return null; }
+}
+
+/** The biggest GIF the preview function may send back (bytes). Bigger files are shrunk by the normal image path afterwards. */
+export const GIF_LINK_MAX = 6_000_000;
+
+/**
+ * Asks the preview function for the GIF itself (`call` is `api.linkGif`). Returns the bytes only when they really start with
+ * a GIF header and are not too big; otherwise null (the message is then sent the normal way). Gives up after `timeoutMs`.
+ */
+export async function fetchGif(
+  call: (url: string) => PromiseLike<{ data?: any } | null | undefined>, u: string, timeoutMs = 15000,
+): Promise<Uint8Array | null> {
+  try {
+    const r = await Promise.race([call(u), new Promise<never>((_, j) => setTimeout(() => j(new Error("tid")), timeoutMs))]);
+    const d = r && r.data;
+    if (!d || !d.ok || !d.gif || typeof d.gif.b64 !== "string" || d.gif.b64.length > GIF_LINK_MAX * 1.4) return null;
+    const bin = atob(d.gif.b64), n = bin.length;
+    if (n < 14 || n > GIF_LINK_MAX || bin.slice(0, 4) !== "GIF8") return null;
+    const u8 = new Uint8Array(n);
+    for (let i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  } catch { return null; }
+}
+
 /**
  * Splits a text into plain pieces and links, in order. A found address that is not a valid http(s) address stays part of the
  * plain text around it.

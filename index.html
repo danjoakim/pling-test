@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-7qG0cdtdUmfy3Mpuv6Kx1HBuePSLYTA5Yg1BVuLM7oI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-tyWEL4uRRa/MDL6T6qRNIvCypEFlt1KSlxqdtDjViqI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -2337,6 +2337,8 @@ var PrekApi = (() => {
       // ---- other ----
       /** Edge function that fetches a link preview. Returns { data, error } like the client does. */
       linkPreview: (url) => c.functions.invoke("linkpreview", { body: { url } }),
+      /** Same function, but it answers with the GIF file itself (base64) for a link to a GIF. */
+      linkGif: (url) => c.functions.invoke("linkpreview", { body: { url, gif: true } }),
       /** Deletes the signed-in user's account for good (edge function `delete-account`; see claude/slett-konto.md). */
       deleteAccount: () => c.functions.invoke("delete-account", { body: {} }),
       /** Live updates. Same channel and tables as before; each callback just triggers a refresh in the app. */
@@ -3705,9 +3707,12 @@ var PrekLinks = (() => {
   // src/links.ts
   var links_exports = {};
   __export(links_exports, {
+    GIF_LINK_MAX: () => GIF_LINK_MAX,
     cutUrl: () => cutUrl,
+    fetchGif: () => fetchGif,
     fetchPreview: () => fetchPreview,
     firstUrl: () => firstUrl,
+    gifLinkOnly: () => gifLinkOnly,
     hostOf: () => hostOf,
     okHttp: () => okHttp,
     splitLinks: () => splitLinks,
@@ -3736,6 +3741,35 @@ var PrekLinks = (() => {
     if (!r) return null;
     const u = cutUrl(r[0])[0];
     return okHttp(u) && u.length <= 2e3 ? u : null;
+  }
+  var GIF_PAGE_HOSTS = ["giphy.com", "klipy.com"];
+  function gifLinkOnly(t) {
+    const s = t.trim();
+    if (!s || /\s/.test(s)) return null;
+    const u = firstUrl(s);
+    if (!u || u !== s) return null;
+    try {
+      const x = new URL(u), h = x.hostname.toLowerCase();
+      if (/\.gif$/i.test(x.pathname)) return u;
+      return GIF_PAGE_HOSTS.some((g) => h === g || h.endsWith("." + g)) ? u : null;
+    } catch {
+      return null;
+    }
+  }
+  var GIF_LINK_MAX = 6e6;
+  async function fetchGif(call, u, timeoutMs = 15e3) {
+    try {
+      const r = await Promise.race([call(u), new Promise((_, j) => setTimeout(() => j(new Error("tid")), timeoutMs))]);
+      const d = r && r.data;
+      if (!d || !d.ok || !d.gif || typeof d.gif.b64 !== "string" || d.gif.b64.length > GIF_LINK_MAX * 1.4) return null;
+      const bin = atob(d.gif.b64), n = bin.length;
+      if (n < 14 || n > GIF_LINK_MAX || bin.slice(0, 4) !== "GIF8") return null;
+      const u8 = new Uint8Array(n);
+      for (let i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+      return u8;
+    } catch {
+      return null;
+    }
   }
   function splitLinks(t) {
     const out = [], re = /https?:\/\/[^\s<>"']+/gi;
@@ -5852,6 +5886,7 @@ function lkCard(l){
   return a;
 }
 const fetchPreview=u=>PrekLinks.fetchPreview(api.linkPreview,u);
+const fetchGif=u=>PrekLinks.fetchGif(api.linkGif,u);
 const {groupReactions,applyReaction,reactionPayload,menuPosition}=PrekReactions;
 const loadReacts=(cid,key)=>PrekReactions.loadReactions(()=>api.listReactions(cid),(iv,ct)=>open(key,iv,ct),RX_OK);
 const {makeReply,validReply,quoteAuthor}=PrekReply;
@@ -5959,7 +5994,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="17d0b98";
+const PREK_VERSION="0.1.0",PREK_BUILD="d25967c";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -7421,6 +7456,10 @@ function wire(){
   const tx=$("#tx");
   const send=async()=>{
     const t=tx.value.trim();if(!t)return;tx.value="";drawPv();
+    /* Én lenke til en GIF, ingenting annet: send selve GIF-en (animert, kryptert som egne bilder), uten kort og uten tekst. Uten svar-henvisning og med lenkeforhåndsvisning på (serveren må se adressen). Går noe galt, sendes lenken som vanlig melding. */
+    const gl=LP_ON()&&!replyTo?PrekLinks.gifLinkOnly(t):null;
+    if(gl){const sd0=$("#sd");sd0.disabled=true;sd0.textContent="…";let g=null;try{g=await fetchGif(gl)}finally{sd0.disabled=false;sd0.textContent=tr("common.send")}
+      if(g){await sendImage(new File([g],"gif.gif",{type:"image/gif"}));return}}
     const pl={t,ts:Date.now()},u=LP_ON()?firstUrl(t):null,sd=$("#sd"),rp=replyTo;if(rp){pl.rp=rp;clearReply()}
     if(u){sd.disabled=true;sd.textContent="…";try{const lk=await fetchPreview(u);if(lk)pl.lk=lk}finally{sd.disabled=false;sd.textContent=tr("common.send")}}
     if(!await sendMsg(pl)){tx.value=t;drawPv();if(rp&&!replyTo){replyTo=rp;drawReply()}}};

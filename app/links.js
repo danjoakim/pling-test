@@ -23,3 +23,4 @@ function lkCard(l){
   return a;
 }
 const fetchPreview=u=>PrekLinks.fetchPreview(api.linkPreview,u);
+const fetchGif=u=>PrekLinks.fetchGif(api.linkGif,u);

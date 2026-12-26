@@ -182,6 +182,7 @@ const functions={async invoke(name,o){window.__lpCalls=(window.__lpCalls||0)+1;w
     d.friends=d.friends.filter(f=>f.a!==me&&f.b!==me);d.friend_requests=d.friend_requests.filter(f=>f.from_id!==me&&f.to_id!==me);
     d.profiles=d.profiles.filter(p=>p.id!==me);d.avatars=d.avatars.filter(a=>a.id!==me);d.key_backups=d.key_backups.filter(k=>k.user_id!==me);d.users=d.users.filter(u=>u.id!==me);save(d);
     return {data:{ok:true,chats:cs.length,files:0},error:null}}
+  if(o&&o.body&&o.body.gif){window.__gifCalls=(window.__gifCalls||0)+1;if(window.__gifFail)return {data:{ok:false,error:"x"},error:null};return {data:{ok:true,gif:{ct:"image/gif",b64:"R0lGODlhCgAHAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAACgAHAAAIEAABCBxIsKDBgwgTKlxIMCAAIfkEAQoAAQAsAAAAAAoABwCBAAD/AAAAAAAAAAAACBAAAQgcSLCgwYMIEypcSDAgADs="}},error:null}}
   if(window.__lpFail)return {data:{ok:false,error:"x"},error:null};
   const png="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
   return {data:{ok:true,ti:"Viktig sak i Bergen",d:"En lengre beskrivelse av saken som vises i kortet.",s:"Avisen",img:{ct:"image/png",b64:png}},error:null}}};
