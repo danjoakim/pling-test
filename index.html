@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-8zk6AiwZINMbb5iZ1rDt9m4FjuNsmjZHG7+kndgZ4E0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-CXwGL74ItDf1PAxITrPU0EwDA6HMqHvkUHUZR9KzZjw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -1444,6 +1444,12 @@ html.lys .rps{background:#fff;border-color:#c5ddf2}
 .conv .npm{display:none}
 .conv .pml{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:italic 400 13.5px/1.35 var(--ui);color:#a9c0e3;white-space:normal;overflow-wrap:anywhere}
 html.lys .conv .pml{color:#4d6f93}
+}
+/* Bilder, GIF-er og videoer står uten ramme (Dan 27. des: «de ekstreme rammene»): ingen boble rundt, bare innholdet. Tidspunktet står under. */
+@media(max-width:700px){
+.m.pic,.m.mine.pic,html.lys .m.pic,html.lys .m.mine.pic,.m.pic.pending{background:none;border-color:transparent;box-shadow:none;padding:0}
+.m.pic .pic-box,.m.pic .vid-box{border-radius:16px}
+.m.pic .pic-box img{border-radius:16px}
 }
 
 </style>
@@ -6193,7 +6199,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="438bad9";
+const PREK_VERSION="0.1.0",PREK_BUILD="11d70c4";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
