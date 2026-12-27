@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-HlaJ9Y5FSqRBqV8Zh7HyFCE4xOfXrKvQbo4vm8O3p5o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-6/I7P4KKrLA9X/aHNQFJxRCTgOSt2LRq3PZnwL6/6Bg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -1454,16 +1454,17 @@ html.lys .conv .pml{color:#4d6f93}
 .m.pic .pic-box img{border-radius:16px}
 }
 
-/* Skrivefeltet får plass mens man skriver (27. des): pluss, smilefjes og bjelle gjemmes bak en pil, feltet er litt lavere */
-.bmore{display:none}
+/* Skrivefeltet får plass (27. des): knappene rundt er litt mindre, så feltet blir bredere og teksten bryter sjeldnere. Dan valgte «litt mindre» i mockupen. */
 @media(max-width:700px){
 .bar #tx,.win .bar #tx{height:44px;min-height:44px;border-radius:22px;padding-top:10px;padding-bottom:10px}
-.bar.has:not(.open) #plusb,.bar.has:not(.open) #eb,.bar.has:not(.open) #dp{display:none!important}
-.bar.has:not(.open) .bmore{display:grid}
-.bar.has.open .bmore{display:grid;transform:rotate(180deg)}
-.bar .bmore{order:0;flex:none;place-items:center;width:38px;height:44px;padding:0;border:0;background:none;color:#2a5fb8;-webkit-tap-highlight-color:transparent}
-html:not(.lys) .bar .bmore{color:#7db3f2}
-.bmore svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bar .plusb{width:38px;height:38px}
+.bar .plusb svg{width:20px;height:20px}
+.bar #eb{width:32px;min-width:32px;height:38px;min-height:38px;margin:0 0 3px}
+.bar .plusb,.bar #dp{margin-bottom:3px}
+.bar #sd{margin-bottom:2px}
+.bar #eb .smil{width:26px;height:26px}
+.bar #dp{width:38px;height:38px;min-width:38px;min-height:38px}
+.bar #sd{width:40px;height:40px;min-width:40px;min-height:40px}
 }
 
 </style>
@@ -1559,7 +1560,7 @@ html:not(.lys) .bar .bmore{color:#7db3f2}
    <div class="epv" id="epv" hidden aria-hidden="true"></div>
    <div class="rps" id="rps" hidden></div>
    <div class="emo" id="emo" hidden></div>
-   <div class="bar" id="bar" hidden><button class="bmore" id="bmore" type="button" aria-expanded="false" aria-label="Vis flere valg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="plusb" id="plusb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Legg ved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="glass eb" id="eb" type="button" aria-label="Vis emoji"><svg class="smil" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f7d231" stroke="#d9a916" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#10304f"/><circle cx="20.5" cy="13" r="2" fill="#10304f"/><path d="M9.5 19 Q16 26 22.5 19" fill="none" stroke="#10304f" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="glass eb" id="ab" type="button" aria-label="Send et bilde" title="Send et bilde">📎</button><button class="glass eb" id="cb" type="button" aria-label="Ta bilde med kameraet" title="Ta bilde med kameraet">📷</button><input class="vh" id="af" type="file" accept="image/*" tabindex="-1"><input class="vh" id="gf" type="file" accept="image/gif,.gif" tabindex="-1"><input class="vh" id="vf" type="file" accept="video/*" tabindex="-1"><input class="vh" id="vc" type="file" accept="video/*" capture="environment" tabindex="-1"><input class="vh" id="cf" type="file" accept="image/*" capture="environment" tabindex="-1"><textarea id="tx" rows="1" placeholder="Hva skjer?" maxlength="4000" autocomplete="off" autocorrect="on" enterkeyhint="enter" aria-label="Melding"></textarea><button id="sd" type="button">Send</button><button id="dp" class="hot" type="button" title="Spiller to plinger og vibrerer hos mottakeren">Dobbeltpling</button></div>
+   <div class="bar" id="bar" hidden><button class="plusb" id="plusb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Legg ved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="glass eb" id="eb" type="button" aria-label="Vis emoji"><svg class="smil" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f7d231" stroke="#d9a916" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#10304f"/><circle cx="20.5" cy="13" r="2" fill="#10304f"/><path d="M9.5 19 Q16 26 22.5 19" fill="none" stroke="#10304f" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="glass eb" id="ab" type="button" aria-label="Send et bilde" title="Send et bilde">📎</button><button class="glass eb" id="cb" type="button" aria-label="Ta bilde med kameraet" title="Ta bilde med kameraet">📷</button><input class="vh" id="af" type="file" accept="image/*" tabindex="-1"><input class="vh" id="gf" type="file" accept="image/gif,.gif" tabindex="-1"><input class="vh" id="vf" type="file" accept="video/*" tabindex="-1"><input class="vh" id="vc" type="file" accept="video/*" capture="environment" tabindex="-1"><input class="vh" id="cf" type="file" accept="image/*" capture="environment" tabindex="-1"><textarea id="tx" rows="1" placeholder="Hva skjer?" maxlength="4000" autocomplete="off" autocorrect="on" enterkeyhint="enter" aria-label="Melding"></textarea><button id="sd" type="button">Send</button><button id="dp" class="hot" type="button" title="Spiller to plinger og vibrerer hos mottakeren">Dobbeltpling</button></div>
   </section>
  </div>
 </div>
@@ -2180,7 +2181,6 @@ var PrekI18n = (() => {
     "html.ex.opt7": "Etter 7 dager",
     "html.ex.opt30": "Etter 30 dager",
     "html.eb.aria": "Vis emoji",
-    "html.bm.aria": "Vis flere valg",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
@@ -3279,7 +3279,6 @@ var PrekShrink = (() => {
     "html.ex.opt7": "Etter 7 dager",
     "html.ex.opt30": "Etter 30 dager",
     "html.eb.aria": "Vis emoji",
-    "html.bm.aria": "Vis flere valg",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
@@ -4606,7 +4605,6 @@ var PrekPreviews = (() => {
     "html.ex.opt7": "Etter 7 dager",
     "html.ex.opt30": "Etter 30 dager",
     "html.eb.aria": "Vis emoji",
-    "html.bm.aria": "Vis flere valg",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
@@ -5554,7 +5552,6 @@ var PrekHelpers = (() => {
     "html.ex.opt7": "Etter 7 dager",
     "html.ex.opt30": "Etter 30 dager",
     "html.eb.aria": "Vis emoji",
-    "html.bm.aria": "Vis flere valg",
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
@@ -6213,7 +6210,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="fe4055b";
+const PREK_VERSION="0.1.0",PREK_BUILD="dd70551";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -7805,12 +7802,9 @@ function wire(){
   /* Feltet vokser oppover til omtrent seks linjer (CSS max-height), så ruller det inni. Pila vises bare når det står tekst (`.has`, mobil.css). */
   const fit=()=>{
     $("#bar").classList.toggle("has",!!tx.value.trim());
-    if(!tx.value.trim()){$("#bar").classList.remove("open");$("#bmore").setAttribute("aria-expanded","false")}
     if(!tx.value){tx.style.height="";return}
     tx.style.height="auto";const ex=tx.offsetHeight-tx.clientHeight;tx.style.height=(tx.scrollHeight+ex)+"px";
   };
-  /* Mens det skrives gjemmer pluss, smilefjes og bjelle seg bak én pil (som i Messenger), så feltet får plass (Dan 27. des). Pila åpner dem igjen. */
-  $("#bmore").addEventListener("click",()=>{const b=$("#bar"),o=b.classList.toggle("open");$("#bmore").setAttribute("aria-expanded",String(o))});
   tx.addEventListener("input",fit);
   /* «skriver …»: første tastetrykk etter en pause sendes med en gang, så sendes det hvert 2. sekund mens du skriver. Tomt felt sender «ikke skriver» med en gang. */
   tx.addEventListener("input",()=>{if(!S.chat)return;const now=Date.now();

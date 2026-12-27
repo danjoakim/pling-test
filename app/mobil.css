@@ -756,14 +756,15 @@ html.lys .conv .pml{color:#4d6f93}
 .m.pic .pic-box img{border-radius:16px}
 }
 
-/* Skrivefeltet får plass mens man skriver (27. des): pluss, smilefjes og bjelle gjemmes bak en pil, feltet er litt lavere */
-.bmore{display:none}
+/* Skrivefeltet får plass (27. des): knappene rundt er litt mindre, så feltet blir bredere og teksten bryter sjeldnere. Dan valgte «litt mindre» i mockupen. */
 @media(max-width:700px){
 .bar #tx,.win .bar #tx{height:44px;min-height:44px;border-radius:22px;padding-top:10px;padding-bottom:10px}
-.bar.has:not(.open) #plusb,.bar.has:not(.open) #eb,.bar.has:not(.open) #dp{display:none!important}
-.bar.has:not(.open) .bmore{display:grid}
-.bar.has.open .bmore{display:grid;transform:rotate(180deg)}
-.bar .bmore{order:0;flex:none;place-items:center;width:38px;height:44px;padding:0;border:0;background:none;color:#2a5fb8;-webkit-tap-highlight-color:transparent}
-html:not(.lys) .bar .bmore{color:#7db3f2}
-.bmore svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bar .plusb{width:38px;height:38px}
+.bar .plusb svg{width:20px;height:20px}
+.bar #eb{width:32px;min-width:32px;height:38px;min-height:38px;margin:0 0 3px}
+.bar .plusb,.bar #dp{margin-bottom:3px}
+.bar #sd{margin-bottom:2px}
+.bar #eb .smil{width:26px;height:26px}
+.bar #dp{width:38px;height:38px;min-width:38px;min-height:38px}
+.bar #sd{width:40px;height:40px;min-width:40px;min-height:40px}
 }

@@ -426,7 +426,6 @@ export const nb = {
   "html.ex.opt7": "Etter 7 dager",
   "html.ex.opt30": "Etter 30 dager",
   "html.eb.aria": "Vis emoji",
-  "html.bm.aria": "Vis flere valg",
   "html.ab.aria": "Send et bilde",
   "html.ab.title": "Send et bilde",
   "html.gb.title": "Send en GIF",
