@@ -27,7 +27,7 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
  await A.setViewportSize({width:390,height:780});await A.waitForTimeout(400);
  await A.click("#plusb");await A.waitForSelector(".plusm");
  const items=await A.$$eval(".plusm button",b=>b.map(x=>x.textContent));
- assert.deepStrictEqual(items,["Send et bilde","Send en GIF","Ta bilde med kameraet"],"menu: "+items);
+ assert.deepStrictEqual(items,["Send et bilde","Send en GIF","Send en video","Ta bilde med kameraet","Ta opp video"],"menu: "+items);
  const acc=await A.getAttribute("#gf","accept");assert(/gif/.test(acc)&&!/image\/\*/.test(acc),"gf accept: "+acc);
  await A.click("#plusb");
  // typeless file with a .gif name (what iOS can hand over): still sent as a GIF

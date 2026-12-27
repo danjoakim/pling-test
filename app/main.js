@@ -234,7 +234,7 @@ function showReport(m){
   let pick="spam",blk=true;
   const box=el("div",{class:"infob",role:"dialog","aria-modal":"true","aria-label":tr("rpt.title")});
   box.append(el("div",{class:"infoh"},el("b",{},tr("rpt.title")),el("span",{class:"pgt"},tr("rpt.title")),el("button",{class:"glass sm",type:"button","aria-label":tr("del.cancel"),onclick:closeInfo},tr("del.cancel"))));
-  const quote=el("div",{class:"rptq"},m.img?tr("rpt.img"):String(m.t==null?"":m.t));
+  const quote=el("div",{class:"rptq"},m.img?tr("rpt.img"):m.vid?tr("rpt.vid"):String(m.t==null?"":m.t));
   const grp=el("div",{class:"rptr",role:"radiogroup","aria-label":tr("rpt.title")}),opts=[];
   const paint=()=>{for(const[b,k]of opts){b.setAttribute("aria-checked",String(k===pick));b.classList.toggle("on",k===pick)}};
   for(const[k,lb]of reasons){const b=el("button",{type:"button",role:"radio",class:"rptro"},el("span",{class:"rpto"},el("span",{})),el("span",{},lb));b.onclick=()=>{pick=k;paint()};opts.push([b,k]);grp.append(b)}
@@ -247,7 +247,7 @@ function showReport(m){
   o.classList.add("pg");o.append(box);o.hidden=false;o.onclick=e=>{if(e.target===o)closeInfo()};
   go.addEventListener("click",async()=>{
     if(go.disabled)return;go.disabled=true;go.textContent=tr("rpt.sending");msg.textContent="";
-    let r;try{r=await api.reportMessage(cid,m.id,pick,m.img?tr("rpt.img"):String(m.t==null?"":m.t),blk)}catch(e){r={error:e}}
+    let r;try{r=await api.reportMessage(cid,m.id,pick,m.img?tr("rpt.img"):m.vid?tr("rpt.vid"):String(m.t==null?"":m.t),blk)}catch(e){r={error:e}}
     if(r&&!r.error){closeInfo();toast(tr("rpt.done"));if(blk){closeChat();refresh()}return}
     msg.textContent=tr("rpt.failed");go.textContent=tr("rpt.send");go.disabled=false});
   go.focus();
@@ -655,7 +655,7 @@ const PAGE=50;
 /* ---------- lenker og forhåndsvisning: src/links.ts, glue i app/links.js ---------- */
 async function decodeRows(rows,key){
   const out=[];
-  for(const r of rows){const m=await open(key,r.iv,r.ct);out.push({id:r.id,mine:r.sender===S.user.id,t:m&&m.t!=null?String(m.t):null,dp:!!(m&&m.dp),img:(m&&m.img&&typeof m.img.p==="string")?m.img:null,lk:validLk(m&&m.lk),rp:validReply(m&&m.rp),ok:!!m,ts:r.created_at})}
+  for(const r of rows){const m=await open(key,r.iv,r.ct);out.push({id:r.id,mine:r.sender===S.user.id,t:m&&m.t!=null?String(m.t):null,dp:!!(m&&m.dp),img:(m&&m.img&&typeof m.img.p==="string")?m.img:null,vid:validVid(m&&m.vid),lk:validLk(m&&m.lk),rp:validReply(m&&m.rp),ok:!!m,ts:r.created_at})}
   return out;
 }
 async function loadMsgs(){
@@ -725,13 +725,14 @@ function drawLog(keepPos){
     const t0=seen.get(m.id),isNew=!firstDraw&&t0===undefined&&(m.mine?!!m.pending:true);if(!firstDraw&&t0===undefined&&!m.mine)incoming++;
     if(t0===undefined)seen.set(m.id,firstDraw?0:Date.now());
     const age=isNew?0:(t0?Date.now()-t0:Infinity),enter=isNew||age<250;
-    const d=el("div",{class:"m"+(m.mine?" mine":"")+(m.img?" pic":"")+(m.pending?" pending":"")+(cont?" cont":"")+(enter?" enter":"")});d.dataset.mid=m.id;if(enter&&age>0)d.style.animationDelay="-"+age+"ms";
+    const d=el("div",{class:"m"+(m.mine?" mine":"")+((m.img||m.vid)?" pic":"")+(m.pending?" pending":"")+(cont?" cont":"")+(enter?" enter":"")});d.dataset.mid=m.id;if(enter&&age>0)d.style.animationDelay="-"+age+"ms";
     if(m.rp)d.append(quoteEl(m));
     if(m.img)d.append(picEl(m.img));else
+    if(m.vid)d.append(vidEl(m.vid,m.pending));else
     if(m.ok)d.append(...linkify(m.t==null?"":m.t,m.lk));else d.append(tr("chat.undecryptable"));
     if(m.lk)d.append(lkCard(m.lk));
     d.append(el("br"),el("time",{},tm(m.ts)));
-    if((m.ok||m.img)&&!m.pending){const ch=rxChips(m);if(ch)d.append(ch);if(typeof m.id==="number"&&makeReply(m))d.append(el("button",{type:"button",class:"rpb","aria-label":tr("reply.menu"),title:tr("reply.menu"),onclick:e=>{e.stopPropagation();startReply(m)}},"\u21A9\uFE0E"));d.append(el("button",{type:"button",class:"rxb","aria-label":tr("rx.ariaReact"),title:tr("rx.react"),onclick:e=>{e.stopPropagation();openRx(m,e.currentTarget)}},"☺"))}
+    if((m.ok||m.img||m.vid)&&!m.pending){const ch=rxChips(m);if(ch)d.append(ch);if(typeof m.id==="number"&&makeReply(m))d.append(el("button",{type:"button",class:"rpb","aria-label":tr("reply.menu"),title:tr("reply.menu"),onclick:e=>{e.stopPropagation();startReply(m)}},"\u21A9\uFE0E"));d.append(el("button",{type:"button",class:"rxb","aria-label":tr("rx.ariaReact"),title:tr("rx.react"),onclick:e=>{e.stopPropagation();openRx(m,e.currentTarget)}},"☺"))}
     log.append(d);
     const nx=S.msgs[i+1],last=!nx||nx.dp||nx.mine!==m.mine||Math.abs(new Date(nx.ts)-new Date(m.ts))>=18e4||new Date(nx.ts).toDateString()!==new Date(m.ts).toDateString();
     if(last&&!m.pending){ // phone layout: time (and read ticks on mine) under the last bubble of a run; hidden on desktop
@@ -774,9 +775,10 @@ function openRx(m,anchor){
   }
   /* Reaksjonene på én rad, handlingene på en rad under, så menyen aldri blir bredere enn skjermen (Dan 26. nov). */
   const ac=el("div",{class:"rxa"});
-  if((m.ok||m.img)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk rxr",onclick:e=>{e.stopPropagation();closeRx();startReply(m)}},tr("reply.menu")));
-  if(m.ok&&m.t!=null&&!m.img)ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();copyText(String(m.t))}},tr("common.copy")));
-  if(!m.mine&&(m.ok||m.img)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();showReport(m)}},tr("rpt.menu")));
+  if((m.ok||m.img||m.vid)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk rxr",onclick:e=>{e.stopPropagation();closeRx();startReply(m)}},tr("reply.menu")));
+  if((m.img||m.vid)&&!m.pending)ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();saveMedia(m)}},tr("save.menu")));
+  if(m.ok&&m.t!=null&&!m.img&&!m.vid)ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();copyText(String(m.t))}},tr("common.copy")));
+  if(!m.mine&&(m.ok||m.img||m.vid)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();showReport(m)}},tr("rpt.menu")));
   if(ac.children.length)p.append(ac);
   document.body.append(p);rxPop=p;
   const a=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
@@ -798,7 +800,7 @@ document.addEventListener("pointerdown",e=>{
   lpCancel();
   const mid=b.dataset.mid;
   lp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{
-    lp=null;const m=S.msgs.find(z=>String(z.id)===mid);if(!m||!(m.ok||m.img))return;
+    lp=null;const m=S.msgs.find(z=>String(z.id)===mid);if(!m||!(m.ok||m.img||m.vid))return;
     lpFired=Date.now();b.classList.add("lpd");setTimeout(()=>b.classList.remove("lpd"),700);
     try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}
     openRx(m,b);
@@ -830,7 +832,7 @@ function drawReply2(b){
   const r=replyTo,x=el("button",{type:"button",class:"rpx","aria-label":tr("reply.cancel"),title:tr("reply.cancel"),onclick:()=>{clearReply();$("#tx").focus()}},"✕");
   b.append(el("span",{class:"rpl","aria-hidden":"true"}),el("span",{class:"rsm"},
     el("span",{class:"rpn"},r.a?tr("reply.toMe"):tr("reply.toOther",{name:nameOf(S.chat.other)})),
-    el("span",{class:"rpt"},r.k==="img"?tr("reply.img"):r.q)),x);
+    el("span",{class:"rpt"},r.k==="img"?tr("reply.img"):r.k==="vid"?tr("reply.vid"):r.q)),x);
   b.hidden=false;
 }
 /* Sitatet øverst i boblen. Finnes ikke originalen lenger (slettet eller utløpt) står det «Meldingen er slettet». */
@@ -839,7 +841,7 @@ function quoteEl(m){
   const gone=r.i!=null&&oldest!=null&&!nums.some(z=>z.id===r.i)&&(r.i>=oldest||!S.more);
   const q=el("button",{type:"button",class:"qt"+(gone?" gone":""),"aria-label":tr("reply.jump"),onclick:e=>{e.stopPropagation();if(gone)toast(tr("reply.gone"));else jumpTo(r.i)}},
     el("span",{class:"qtn"},me?tr("reply.me"):nameOf(S.chat.other)));
-  q.append(el("span",{class:"qtt"},...(gone?[tr("reply.gone")]:r.k==="img"?[tr("reply.img")]:emojiNodes(r.q))));
+  q.append(el("span",{class:"qtt"},...(gone?[tr("reply.gone")]:r.k==="img"?[tr("reply.img")]:r.k==="vid"?[tr("reply.vid")]:emojiNodes(r.q))));
   return q;
 }
 async function jumpTo(i){
@@ -856,7 +858,7 @@ async function jumpTo(i){
  document.addEventListener("pointerdown",e=>{
   sw=null;if(e.pointerType!=="touch"||!S.chat)return;
   const b=e.target.closest&&e.target.closest("#log .m[data-mid]");if(!b||e.target.closest("a,button,.rxs"))return;
-  const m=S.msgs.find(z=>String(z.id)===b.dataset.mid);if(!m||!(m.ok||m.img)||m.pending||!makeReply(m))return;
+  const m=S.msgs.find(z=>String(z.id)===b.dataset.mid);if(!m||!(m.ok||m.img||m.vid)||m.pending||!makeReply(m))return;
   sw={b,m,x:e.clientX,y:e.clientY,id:e.pointerId,dir:m.mine?-1:1,on:false,dx:0,hit:false};
  });
  document.addEventListener("pointermove",e=>{
@@ -981,6 +983,100 @@ function lightbox(u,gif){
   b.append(el("img",{src:u,alt:tr("img.alt")}),el("div",{class:"row"},
     el("a",{class:"btnlink",href:u,download:gif?"prek.gif":"prek-bilde.jpg"},tr("img.download")),el("button",{class:"glass",type:"button",onclick:()=>{b.hidden=true;b.textContent=""}},tr("common.close"))));
   b.hidden=false;
+}
+
+/* ---------- videoklipp (27. des) ----------
+   Krypteres som bilder (samme nøkkel, samme bøtte) og meldingen bærer `vid` i den krypterte delen. Ingen grense på lengde, men på størrelse (VID_MAX).
+   Klipp under VID_AUTO hentes av seg selv; større venter på trykk. Mens det sendes eller hentes går en ring rundt avspillingsknappen. Se claude/video.md. */
+const {validVid,vidMime,fmtDur,fmtSize,vidName,VID_MAX,VID_AUTO}=PrekVideo;
+const vidCache=new Map(),vidLoading=new Map();
+const VPLAY='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="rgba(10,20,40,.55)"/><path d="M22 17l16 10-16 10z" fill="#fff"/></svg>';
+const VRING='<svg class="vring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="rgba(10,20,40,.55)"/><circle cx="27" cy="27" r="22" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle cx="27" cy="27" r="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 140"/></svg>';
+function vidMeta(file){
+  return new Promise((ok,no)=>{
+    const u=URL.createObjectURL(file),v=document.createElement("video");v.preload="metadata";v.muted=true;v.playsInline=true;
+    let end=false;const done=f=>{if(end)return;end=true;clearTimeout(tm);v.removeAttribute("src");try{v.load()}catch(e){}URL.revokeObjectURL(u);f()};
+    const tm=setTimeout(()=>done(()=>no(new Error(tr("vid.readFailed")))),8000);
+    v.onloadedmetadata=()=>{const r={w:v.videoWidth||16,h:v.videoHeight||9,d:isFinite(v.duration)?v.duration:0};done(()=>ok(r))}; /* HVORFOR: les verdiene før done() tømmer elementet */
+    v.onerror=()=>done(()=>no(new Error(tr("vid.readFailed"))));
+    v.src=u;
+  });
+}
+function vidLoad(v){
+  if(vidCache.has(v.p))return Promise.resolve(vidCache.get(v.p));
+  if(vidLoading.has(v.p))return vidLoading.get(v.p);
+  const other=S.profiles.get(S.chat.other);
+  const pr=(async()=>{
+    const r=await api.downloadFile(v.p);if(r.error)throw r.error;
+    const buf=new Uint8Array(await r.data.arrayBuffer()),key=await pairKey(other.pub);
+    const pt=await PrekCrypto.decryptBytes(key,buf);
+    const u=URL.createObjectURL(new Blob([pt],{type:v.t}));vidCache.set(v.p,u);return u;
+  })();
+  vidLoading.set(v.p,pr);const done=()=>vidLoading.delete(v.p);pr.then(done,done);return pr;
+}
+function vidEl(v,pending){
+  const box=el("span",{class:"vid-box",style:"aspect-ratio:"+v.w+"/"+v.h});
+  const lab=el("span",{class:"vid-lab"},[fmtDur(v.d),fmtSize(v.s)].filter(Boolean).join(" · "));
+  const btn=el("button",{type:"button",class:"vid-btn","aria-label":tr("vid.play")});
+  const busy=on=>{btn.innerHTML=on?VRING:VPLAY;btn.disabled=on;box.classList.toggle("busy",on)};
+  const poster=u=>{if(box.querySelector("video"))return;const vd=el("video",{src:u+"#t=0.1",preload:"metadata",playsinline:"","aria-hidden":"true",tabindex:"-1"});vd.muted=true;box.prepend(vd)};
+  box.append(btn,lab);
+  const have=vidCache.get(v.p);
+  if(pending){if(have)poster(have);busy(true);return box}
+  busy(false);
+  const load=async()=>{
+    busy(true);
+    try{const u=await vidLoad(v);poster(u);busy(false);return u}
+    catch(e){busy(false);box.classList.add("gone");lab.textContent=tr("vid.missing");btn.hidden=true;return null}
+  };
+  btn.addEventListener("click",async e=>{e.stopPropagation();const u=vidCache.get(v.p)||await load();if(u)videoBox(u)});
+  if(have)poster(have);else if(v.s<=(window.__vidAuto||VID_AUTO))load(); /* __vidAuto: bare for testene (den falske lagringen rommer ikke 10 MB) */
+  return box;
+}
+function videoBox(u){
+  const b=$("#lb");b.textContent="";
+  const vd=el("video",{src:u,controls:"",playsinline:"",autoplay:"","aria-label":tr("vid.alt")});
+  const close=()=>{try{vd.pause()}catch(e){}b.hidden=true;b.textContent=""};
+  b.append(vd,el("div",{class:"row"},el("button",{class:"glass",type:"button",onclick:close},tr("common.close"))));
+  b.hidden=false;vd.play().catch(()=>{});
+}
+async function sendVideo(file){
+  if(!S.chat||!file)return;
+  const t=vidMime(file);if(!t){toast(tr("vid.onlyVideo"),true);return}
+  if(file.size>VID_MAX){toast(tr("vid.tooBig"),true);return}
+  const cid=S.chat.id,other=S.profiles.get(S.chat.other);let path=null,p=null;
+  try{
+    const meta=await vidMeta(file);
+    path=cid+"/"+crypto.randomUUID();
+    vidCache.set(path,URL.createObjectURL(file)); /* egen kopi: ingen ny nedlasting og dekryptering av det vi selv sendte */
+    const v={p:path,w:meta.w,h:meta.h,d:meta.d,s:file.size,t};
+    p={id:"p"+Date.now(),cid,pending:true,mine:true,t:null,dp:false,img:null,vid:v,lk:null,rp:null,ok:true,ts:new Date().toISOString()};
+    pend.push(p);S.msgs=[...S.msgs,p];S.justSent=true;drawLog();
+    const key=await pairKey(other.pub),blob=await PrekCrypto.encryptBytes(key,new Uint8Array(await file.arrayBuffer()));
+    const up=await api.uploadFile(path,blob);
+    if(up.error)throw new Error(tr("img.uploadFailed",{msg:up.error.message}));
+    const ok=await sendMsg({vid:v,ts:Date.now()},path);
+    if(ok){try{await loadMsgs()}catch(e){}}
+    pend=pend.filter(x=>x!==p);S.msgs=S.msgs.filter(x=>x!==p);if(S.chat)drawLog(true);
+    if(!ok){await api.removeFiles([path]);return}
+    toast(tr("vid.sent"));
+  }catch(e){
+    if(p){pend=pend.filter(x=>x!==p);S.msgs=S.msgs.filter(x=>x!==p);if(S.chat)drawLog(true)}
+    fail(e);if(path)api.removeFiles([path]).then(()=>{},()=>{});
+  }
+}
+/* «Lagre» i hold-inne-menyen (Dan 27. des): via iPhones delingsark (ingen plugin), ellers vanlig nedlasting. Første gang sier vi at kopien ikke lenger er beskyttet. Ingen melding til motparten. */
+async function saveMedia(m){
+  const v=m.vid,u=v?vidCache.get(v.p):m.img?picCache.get(m.img.p):null;
+  if(!u){toast(tr("save.notReady"));return}
+  try{if(!localStorage.getItem("pling_save_ok")){localStorage.setItem("pling_save_ok","1");toast(tr("save.notice"));return}}catch(e){}
+  try{
+    const b=await(await fetch(u)).blob(),gif=!!(m.img&&m.img.t==="image/gif");
+    const name=v?vidName(v.t):gif?"prek.gif":"prek-bilde.jpg";
+    const f=new File([b],name,{type:b.type||(v?v.t:gif?"image/gif":"image/jpeg")});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+    const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+  }catch(e){if(!(e&&e.name==="AbortError"))toast(tr("save.failed"),true)}
 }
 
 /* ---------- kamera i appen ----------
@@ -1191,14 +1287,14 @@ function wire(){
     if(!s){s=true;L.textContent=tr("common.sure");t=setTimeout(()=>{s=false;L.textContent=label},3500);return}
     clearTimeout(t);s=false;L.textContent=label;fn()})};
   sure($("#bx"),tr("chat.deleteMine"),async()=>{try{
-    const mine=S.msgs.filter(m=>m.mine&&m.img).map(m=>m.img.p);
+    const mine=S.msgs.filter(m=>m.mine&&(m.img||m.vid)).map(m=>(m.img||m.vid).p);
     if(mine.length)await api.removeFiles(mine);
     await q(api.deleteMyMessages(S.chat.id,S.user.id),tr("ctx.delete"));S.sig=null;toast(tr("msg.mineDeleted"));refreshSoon()}catch(e){fail(e)}});
   sure($("#bfr"),tr("chat.removeFriend"),async()=>{try{await q(api.removeFriend(S.chat.other),tr("ctx.removeFriend"));closeChat();refresh()}catch(e){fail(e)}});
   $("#bmu").addEventListener("click",()=>{if(!S.chat)return;const id=S.chat.other,on=!muted(id);setMuted(id,on);drawMute();drawFriends();toast(on?tr("mute.on"):tr("mute.off"))});
   sure($("#bbl"),tr("chat.block"),async()=>{try{await q(api.blockUser(S.chat.other),tr("ctx.block"));closeChat();toast(tr("block.done"));refresh()}catch(e){fail(e)}});
   $("#bd").addEventListener("click",()=>{
-    const t=S.msgs.map(m=>"["+new Date(m.ts).toLocaleString("nb-NO")+"] "+(m.mine?S.profile.name:nameOf(S.chat.other))+": "+(m.dp?tr("chat.dlDp"):m.img?tr("chat.dlImage"):m.ok?m.t:tr("chat.undecryptable"))).join("\n");
+    const t=S.msgs.map(m=>"["+new Date(m.ts).toLocaleString("nb-NO")+"] "+(m.mine?S.profile.name:nameOf(S.chat.other))+": "+(m.dp?tr("chat.dlDp"):m.img?tr("chat.dlImage"):m.vid?tr("chat.dlVideo"):m.ok?m.t:tr("chat.undecryptable"))).join("\n");
     download("prek-samtale.txt",t+"\n");
   });
   const tx=$("#tx");
@@ -1250,7 +1346,7 @@ function wire(){
   emo.append(el("span",{class:"emoh","aria-hidden":"true"}),el("div",{class:"etabs"},t1,t2),pf,pe);
   $("#plusb").addEventListener("click",e=>{ // telefon: «+» åpner Bilde / Kamera
     e.stopPropagation();const old=document.querySelector(".plusm");if(old){old.remove();$("#plusb").setAttribute("aria-expanded","false");return}
-    const m=el("div",{class:"plusm",role:"menu"},el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");pickPhoto()}},tr("html.ab.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#gf").click()}},tr("html.gb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");camOpen()}},tr("html.cb.title")));
+    const m=el("div",{class:"plusm",role:"menu"},el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");pickPhoto()}},tr("html.ab.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#gf").click()}},tr("html.gb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#vf").click()}},tr("html.vb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");camOpen()}},tr("html.cb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#vc").click()}},tr("html.vr.title")));
     $("#bar").append(m);$("#plusb").setAttribute("aria-expanded","true");
   });
   document.addEventListener("click",e=>{const m=document.querySelector(".plusm");if(m&&!e.target.closest(".plusm,#plusb")){m.remove();$("#plusb").setAttribute("aria-expanded","false")}});
@@ -1259,6 +1355,8 @@ function wire(){
   $("#cf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendImage(f)});
   $("#af").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendImage(f)});
   /* HVORFOR: «Send en GIF» bruker vanlig filvalg, ikke Capacitors bildevelger (den gjør alt om til JPEG, så GIF-er ble stillbilder). iOS kan gi tom filtype; da avgjør filnavnet. */
+  /* Video (27. des): «Send en video» velger fra biblioteket, «Ta opp video» åpner kameraet i videomodus (capture). Begge gir en fil til sendVideo. */
+  for(const id of["#vf","#vc"])$(id).addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendVideo(f)});
   $("#gf").addEventListener("change",e=>{let f=e.target.files[0];e.target.value="";if(!f)return;if(f.type!=="image/gif"&&/\.gif$/i.test(f.name))f=new File([f],f.name,{type:"image/gif"});sendImage(f)});
   tx.addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(f=>/^image\//.test(f.type));if(f){e.preventDefault();sendImage(f)}});
   $("#lb").addEventListener("click",e=>{if(e.target.id==="lb"){$("#lb").hidden=true;$("#lb").textContent=""}});

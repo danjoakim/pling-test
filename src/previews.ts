@@ -15,13 +15,14 @@ import { tr } from "./i18n";
 import { emoji } from "./emoji";
 
 /** What the list needs to know about a decrypted message. `null` or `undefined` means it could not be decrypted. */
-export interface PreviewSource { dp?: unknown; img?: { t?: unknown } | null; t?: unknown }
+export interface PreviewSource { dp?: unknown; img?: { t?: unknown } | null; vid?: unknown; t?: unknown }
 
 /** The text for a message in the chat list. */
 export function previewText(m: PreviewSource | null | undefined): string {
   if (!m) return tr("chat.undecryptable");
   if (m.dp) return tr("chat.dp");
   if (m.img) return m.img.t === "image/gif" ? "GIF" : tr("chat.previewImage");
+  if (m.vid) return tr("chat.previewVideo");
   return String(m.t == null ? "" : m.t);
 }
 

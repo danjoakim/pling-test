@@ -9,6 +9,8 @@ const esbuild=require("esbuild");
  assert.deepStrictEqual(R.makeReply({id:7,mine:false,t:"Hei på deg"}),{i:7,a:0,q:"Hei på deg"},"kompisens melding");
  assert.deepStrictEqual(R.makeReply({id:7,mine:true,t:"Hei"}),{i:7,a:1,q:"Hei"},"egen melding");
  assert.deepStrictEqual(R.makeReply({id:9,mine:false,t:null,img:{p:"x"}}),{i:9,a:0,q:"",k:"img"},"bilde");
+ assert.deepStrictEqual(R.makeReply({id:11,mine:true,t:null,vid:{p:"x"}}),{i:11,a:1,q:"",k:"vid"},"video");
+ assert.deepStrictEqual(R.validReply({i:4,a:0,k:"vid",q:"<b>x</b>"}),{i:4,a:0,q:"",k:"vid"},"video: teksten ignoreres");
  assert.strictEqual(R.makeReply({id:"p123",mine:true,t:"venter"}),null,"melding som ikke er lagret kan ikke siteres");
  assert.strictEqual(R.makeReply({id:3,mine:true,t:"   "}),null,"tom tekst");
  assert.strictEqual(R.makeReply({id:0,mine:true,t:"x"}),null);

@@ -4,7 +4,7 @@
  * (kopi, så sitatet virker også om originalen er slettet eller ikke er lastet), `k` er "img" når originalen var et bilde.
  * Avsenderen er ikke tillitsfull for mottakeren: alt valideres av `validReply` før det vises.
  */
-export interface Reply { i: number | null; a: 0 | 1; q: string; k?: "img" }
+export interface Reply { i: number | null; a: 0 | 1; q: string; k?: "img" | "vid" }
 
 export const REPLY_Q_MAX = 140;
 
@@ -16,10 +16,11 @@ export function cleanQuote(t: unknown, n = REPLY_Q_MAX): string {
 }
 
 /** What to send when replying to `orig`. Null when the message cannot be replied to (not saved yet, no content). */
-export function makeReply(orig: { id: unknown; mine: boolean; t?: string | null; img?: unknown }): Reply | null {
+export function makeReply(orig: { id: unknown; mine: boolean; t?: string | null; img?: unknown; vid?: unknown }): Reply | null {
   if (typeof orig.id !== "number" || !Number.isInteger(orig.id) || orig.id < 1) return null;
   const a: 0 | 1 = orig.mine ? 1 : 0;
   if (orig.img) return { i: orig.id, a, q: "", k: "img" };
+  if (orig.vid) return { i: orig.id, a, q: "", k: "vid" };
   const q = cleanQuote(orig.t);
   if (!q) return null;
   return { i: orig.id, a, q };
@@ -32,6 +33,7 @@ export function validReply(x: unknown): Reply | null {
   const i = typeof v.i === "number" && Number.isInteger(v.i) && v.i >= 1 && v.i <= 1e15 ? v.i : null;
   const a: 0 | 1 = v.a === 1 ? 1 : 0;
   if (v.k === "img") return { i, a, q: "", k: "img" };
+  if (v.k === "vid") return { i, a, q: "", k: "vid" };
   const q = cleanQuote(v.q, REPLY_Q_MAX);
   if (!q) return null;
   return { i, a, q };

@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-M1w4+XlnyFEXhl/EuSWyzUws7tUs6BLmboZnyjCsAaY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-NQMvRI5NW9sXvn1MPo5wYZVn9JP3SmaiezVHe9jppNg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -186,6 +186,7 @@ button.ghost{background:transparent;border-color:var(--line);text-shadow:none;co
 .lb{position:fixed;inset:0;z-index:20;background:#000d;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:16px}
 .lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:80vh;border-radius:8px;box-shadow:0 8px 40px #000}
+.lb video{max-width:100%;max-height:78vh;border-radius:8px;background:#000}
 .btnlink{display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:6px 10px;color:var(--ink);text-decoration:none;font-size:13px;background:linear-gradient(#26407e,#1a2f64)}
 .older{align-self:center;flex:none}
 
@@ -679,6 +680,19 @@ html.lys .untog{background:#c5ddf2}html.lys .untog.on{background:#2d62c4}
 .prof .nmrow #pnm{flex:1;min-width:0}
 .prof .nmrow #unb{flex:none;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .unbtns{margin-top:6px}
+
+/* Videoklipp (27. des) */
+.vid-box{position:relative;display:block;width:240px;max-width:100%;max-height:340px;min-width:120px;background:#0c1838;border-radius:14px;overflow:hidden}
+.vid-box video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vid-btn{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vid-btn svg{display:block;width:54px;height:54px}
+.vid-btn[disabled]{cursor:default}
+.vid-lab{position:absolute;left:8px;bottom:8px;padding:2px 9px;border-radius:10px;background:rgba(10,20,40,.6);color:#fff;font-size:12px;font-weight:700;line-height:1.5}
+.vid-box.gone{aspect-ratio:auto!important;min-height:60px}
+.vid-box.gone .vid-lab{position:static;display:block;padding:14px;background:none;color:var(--mut);font-weight:400}
+.vring{transform-origin:50% 50%;animation:vspin 1s linear infinite}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vring{animation:none}}
 
 /*# Telefonvisning (smal skjerm): følger tegningene i designfilen «Prek! mobil» (Kompiser, Samtale, Legg til, Meg). Gjelder bare ≤700px, så PC og skrivebordsappen er uendret. Kommer etter extra.css. */
 .mnav{display:none}
@@ -1276,7 +1290,9 @@ html:not(.lys) .shell.tab-me .stw::after{border-color:#8fb0d2}
 .plusm button::after{content:"";position:absolute;left:14px;width:34px;height:34px;background:#8fc0ff;-webkit-mask:var(--pi) center/22px no-repeat;mask:var(--pi) center/22px no-repeat;pointer-events:none}
 .plusm button{position:relative;--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='M4 18l5-5 4 4 3-3 4 4'/%3E%3C/svg%3E")}
 .plusm button:nth-child(2){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Cpath d='M10 9l5 3-5 3z'/%3E%3C/svg%3E")}
-.plusm button:nth-child(3){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
+.plusm button:nth-child(3){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='12' height='12' rx='3'/%3E%3Cpath d='M15 10l6-3v10l-6-3z'/%3E%3C/svg%3E")}
+.plusm button:nth-child(4){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
+.plusm button:nth-child(5){--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='3.5' fill='black'/%3E%3C/svg%3E")}
 html.lys .plusm button::before{background:#e3effb}
 html.lys .plusm button::after{background:#2a5fb8}
 .plusm{gap:2px;padding:8px}
@@ -1523,7 +1539,7 @@ html.lys .conv .pml{color:#4d6f93}
    <div class="epv" id="epv" hidden aria-hidden="true"></div>
    <div class="rps" id="rps" hidden></div>
    <div class="emo" id="emo" hidden></div>
-   <div class="bar" id="bar" hidden><button class="plusb" id="plusb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Legg ved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="glass eb" id="eb" type="button" aria-label="Vis emoji"><svg class="smil" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f7d231" stroke="#d9a916" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#10304f"/><circle cx="20.5" cy="13" r="2" fill="#10304f"/><path d="M9.5 19 Q16 26 22.5 19" fill="none" stroke="#10304f" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="glass eb" id="ab" type="button" aria-label="Send et bilde" title="Send et bilde">📎</button><button class="glass eb" id="cb" type="button" aria-label="Ta bilde med kameraet" title="Ta bilde med kameraet">📷</button><input class="vh" id="af" type="file" accept="image/*" tabindex="-1"><input class="vh" id="gf" type="file" accept="image/gif,.gif" tabindex="-1"><input class="vh" id="cf" type="file" accept="image/*" capture="environment" tabindex="-1"><textarea id="tx" rows="1" placeholder="Hva skjer?" maxlength="4000" autocomplete="off" autocorrect="on" enterkeyhint="enter" aria-label="Melding"></textarea><button id="sd" type="button">Send</button><button id="dp" class="hot" type="button" title="Spiller to plinger og vibrerer hos mottakeren">Dobbeltpling</button></div>
+   <div class="bar" id="bar" hidden><button class="plusb" id="plusb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Legg ved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="glass eb" id="eb" type="button" aria-label="Vis emoji"><svg class="smil" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f7d231" stroke="#d9a916" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#10304f"/><circle cx="20.5" cy="13" r="2" fill="#10304f"/><path d="M9.5 19 Q16 26 22.5 19" fill="none" stroke="#10304f" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="glass eb" id="ab" type="button" aria-label="Send et bilde" title="Send et bilde">📎</button><button class="glass eb" id="cb" type="button" aria-label="Ta bilde med kameraet" title="Ta bilde med kameraet">📷</button><input class="vh" id="af" type="file" accept="image/*" tabindex="-1"><input class="vh" id="gf" type="file" accept="image/gif,.gif" tabindex="-1"><input class="vh" id="vf" type="file" accept="video/*" tabindex="-1"><input class="vh" id="vc" type="file" accept="video/*" capture="environment" tabindex="-1"><input class="vh" id="cf" type="file" accept="image/*" capture="environment" tabindex="-1"><textarea id="tx" rows="1" placeholder="Hva skjer?" maxlength="4000" autocomplete="off" autocorrect="on" enterkeyhint="enter" aria-label="Melding"></textarea><button id="sd" type="button">Send</button><button id="dp" class="hot" type="button" title="Spiller to plinger og vibrerer hos mottakeren">Dobbeltpling</button></div>
   </section>
  </div>
 </div>
@@ -1782,6 +1798,7 @@ var PrekI18n = (() => {
     "rpt.done": "Takk, rapporten er sendt",
     "rpt.failed": "Rapporten ble ikke sendt. Pr\xF8v igjen om litt.",
     "rpt.img": "(bilde)",
+    "rpt.vid": "(video)",
     "del.open": "Slett konto",
     "del.title": "Vil du slette kontoen din?",
     "del.lead": "Dette kan ikke angres.",
@@ -1942,6 +1959,7 @@ var PrekI18n = (() => {
     "reply.toMe": "Svarer deg selv",
     "reply.cancel": "Avbryt svar",
     "reply.img": "Bilde",
+    "reply.vid": "Video",
     "reply.gone": "Meldingen er slettet",
     "reply.jump": "G\xE5 til meldingen",
     "chat.newMsg": "Ny melding \u2193",
@@ -2145,6 +2163,8 @@ var PrekI18n = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "html.vb.title": "Send en video",
+    "html.vr.title": "Ta opp video",
     "ig.post": "Instagram-innlegg",
     "ig.reel": "Instagram-reel",
     "ig.story": "Instagram-story",
@@ -2220,11 +2240,24 @@ var PrekI18n = (() => {
     "ctx.fetchBackup": "Hente sikkerhetskopi",
     "common.unknown": "Ukjent",
     "chat.previewImage": "\u{1F4F7} Bilde",
+    "chat.previewVideo": "\u{1F3AC} Video",
     "chat.undecryptable": "(kan ikke dekrypteres)",
     "chat.dlDp": "(dobbeltpling)",
     "chat.dlImage": "(bilde)",
+    "chat.dlVideo": "(video)",
     "chat.mutedTitle": "Dempet",
     "img.alt": "Bilde",
+    "vid.onlyVideo": "Bare videoklipp kan sendes",
+    "vid.sent": "Klippet er sendt",
+    "vid.readFailed": "Kunne ikke lese videoen",
+    "vid.tooBig": "Du har lastet opp et klipp som er for stort. Velg en kortere video.",
+    "vid.play": "Spill av",
+    "vid.missing": "(klippet finnes ikke lenger eller kan ikke \xE5pnes)",
+    "vid.alt": "Videoklipp",
+    "save.menu": "Lagre",
+    "save.notice": "Kopien i Bilder er ikke beskyttet av prek. Trykk Lagre igjen for \xE5 fortsette.",
+    "save.notReady": "Vent til klippet er hentet",
+    "save.failed": "Kunne ikke lagre",
     "emo.tabFigures": "Figurer",
     "emo.tabEmoji": "Emoji",
     "keypin.title": "N\xF8kkelen til {name} er endret",
@@ -2864,6 +2897,7 @@ var PrekShrink = (() => {
     "rpt.done": "Takk, rapporten er sendt",
     "rpt.failed": "Rapporten ble ikke sendt. Pr\xF8v igjen om litt.",
     "rpt.img": "(bilde)",
+    "rpt.vid": "(video)",
     "del.open": "Slett konto",
     "del.title": "Vil du slette kontoen din?",
     "del.lead": "Dette kan ikke angres.",
@@ -3024,6 +3058,7 @@ var PrekShrink = (() => {
     "reply.toMe": "Svarer deg selv",
     "reply.cancel": "Avbryt svar",
     "reply.img": "Bilde",
+    "reply.vid": "Video",
     "reply.gone": "Meldingen er slettet",
     "reply.jump": "G\xE5 til meldingen",
     "chat.newMsg": "Ny melding \u2193",
@@ -3227,6 +3262,8 @@ var PrekShrink = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "html.vb.title": "Send en video",
+    "html.vr.title": "Ta opp video",
     "ig.post": "Instagram-innlegg",
     "ig.reel": "Instagram-reel",
     "ig.story": "Instagram-story",
@@ -3302,11 +3339,24 @@ var PrekShrink = (() => {
     "ctx.fetchBackup": "Hente sikkerhetskopi",
     "common.unknown": "Ukjent",
     "chat.previewImage": "\u{1F4F7} Bilde",
+    "chat.previewVideo": "\u{1F3AC} Video",
     "chat.undecryptable": "(kan ikke dekrypteres)",
     "chat.dlDp": "(dobbeltpling)",
     "chat.dlImage": "(bilde)",
+    "chat.dlVideo": "(video)",
     "chat.mutedTitle": "Dempet",
     "img.alt": "Bilde",
+    "vid.onlyVideo": "Bare videoklipp kan sendes",
+    "vid.sent": "Klippet er sendt",
+    "vid.readFailed": "Kunne ikke lese videoen",
+    "vid.tooBig": "Du har lastet opp et klipp som er for stort. Velg en kortere video.",
+    "vid.play": "Spill av",
+    "vid.missing": "(klippet finnes ikke lenger eller kan ikke \xE5pnes)",
+    "vid.alt": "Videoklipp",
+    "save.menu": "Lagre",
+    "save.notice": "Kopien i Bilder er ikke beskyttet av prek. Trykk Lagre igjen for \xE5 fortsette.",
+    "save.notReady": "Vent til klippet er hentet",
+    "save.failed": "Kunne ikke lagre",
     "emo.tabFigures": "Figurer",
     "emo.tabEmoji": "Emoji",
     "keypin.title": "N\xF8kkelen til {name} er endret",
@@ -4174,6 +4224,7 @@ var PrekPreviews = (() => {
     "rpt.done": "Takk, rapporten er sendt",
     "rpt.failed": "Rapporten ble ikke sendt. Pr\xF8v igjen om litt.",
     "rpt.img": "(bilde)",
+    "rpt.vid": "(video)",
     "del.open": "Slett konto",
     "del.title": "Vil du slette kontoen din?",
     "del.lead": "Dette kan ikke angres.",
@@ -4334,6 +4385,7 @@ var PrekPreviews = (() => {
     "reply.toMe": "Svarer deg selv",
     "reply.cancel": "Avbryt svar",
     "reply.img": "Bilde",
+    "reply.vid": "Video",
     "reply.gone": "Meldingen er slettet",
     "reply.jump": "G\xE5 til meldingen",
     "chat.newMsg": "Ny melding \u2193",
@@ -4537,6 +4589,8 @@ var PrekPreviews = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "html.vb.title": "Send en video",
+    "html.vr.title": "Ta opp video",
     "ig.post": "Instagram-innlegg",
     "ig.reel": "Instagram-reel",
     "ig.story": "Instagram-story",
@@ -4612,11 +4666,24 @@ var PrekPreviews = (() => {
     "ctx.fetchBackup": "Hente sikkerhetskopi",
     "common.unknown": "Ukjent",
     "chat.previewImage": "\u{1F4F7} Bilde",
+    "chat.previewVideo": "\u{1F3AC} Video",
     "chat.undecryptable": "(kan ikke dekrypteres)",
     "chat.dlDp": "(dobbeltpling)",
     "chat.dlImage": "(bilde)",
+    "chat.dlVideo": "(video)",
     "chat.mutedTitle": "Dempet",
     "img.alt": "Bilde",
+    "vid.onlyVideo": "Bare videoklipp kan sendes",
+    "vid.sent": "Klippet er sendt",
+    "vid.readFailed": "Kunne ikke lese videoen",
+    "vid.tooBig": "Du har lastet opp et klipp som er for stort. Velg en kortere video.",
+    "vid.play": "Spill av",
+    "vid.missing": "(klippet finnes ikke lenger eller kan ikke \xE5pnes)",
+    "vid.alt": "Videoklipp",
+    "save.menu": "Lagre",
+    "save.notice": "Kopien i Bilder er ikke beskyttet av prek. Trykk Lagre igjen for \xE5 fortsette.",
+    "save.notReady": "Vent til klippet er hentet",
+    "save.failed": "Kunne ikke lagre",
     "emo.tabFigures": "Figurer",
     "emo.tabEmoji": "Emoji",
     "keypin.title": "N\xF8kkelen til {name} er endret",
@@ -4733,6 +4800,7 @@ var PrekPreviews = (() => {
     if (!m) return tr("chat.undecryptable");
     if (m.dp) return tr("chat.dp");
     if (m.img) return m.img.t === "image/gif" ? "GIF" : tr("chat.previewImage");
+    if (m.vid) return tr("chat.previewVideo");
     return String(m.t == null ? "" : m.t);
   }
   function listLine(l) {
@@ -5104,6 +5172,7 @@ var PrekHelpers = (() => {
     "rpt.done": "Takk, rapporten er sendt",
     "rpt.failed": "Rapporten ble ikke sendt. Pr\xF8v igjen om litt.",
     "rpt.img": "(bilde)",
+    "rpt.vid": "(video)",
     "del.open": "Slett konto",
     "del.title": "Vil du slette kontoen din?",
     "del.lead": "Dette kan ikke angres.",
@@ -5264,6 +5333,7 @@ var PrekHelpers = (() => {
     "reply.toMe": "Svarer deg selv",
     "reply.cancel": "Avbryt svar",
     "reply.img": "Bilde",
+    "reply.vid": "Video",
     "reply.gone": "Meldingen er slettet",
     "reply.jump": "G\xE5 til meldingen",
     "chat.newMsg": "Ny melding \u2193",
@@ -5467,6 +5537,8 @@ var PrekHelpers = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "html.vb.title": "Send en video",
+    "html.vr.title": "Ta opp video",
     "ig.post": "Instagram-innlegg",
     "ig.reel": "Instagram-reel",
     "ig.story": "Instagram-story",
@@ -5542,11 +5614,24 @@ var PrekHelpers = (() => {
     "ctx.fetchBackup": "Hente sikkerhetskopi",
     "common.unknown": "Ukjent",
     "chat.previewImage": "\u{1F4F7} Bilde",
+    "chat.previewVideo": "\u{1F3AC} Video",
     "chat.undecryptable": "(kan ikke dekrypteres)",
     "chat.dlDp": "(dobbeltpling)",
     "chat.dlImage": "(bilde)",
+    "chat.dlVideo": "(video)",
     "chat.mutedTitle": "Dempet",
     "img.alt": "Bilde",
+    "vid.onlyVideo": "Bare videoklipp kan sendes",
+    "vid.sent": "Klippet er sendt",
+    "vid.readFailed": "Kunne ikke lese videoen",
+    "vid.tooBig": "Du har lastet opp et klipp som er for stort. Velg en kortere video.",
+    "vid.play": "Spill av",
+    "vid.missing": "(klippet finnes ikke lenger eller kan ikke \xE5pnes)",
+    "vid.alt": "Videoklipp",
+    "save.menu": "Lagre",
+    "save.notice": "Kopien i Bilder er ikke beskyttet av prek. Trykk Lagre igjen for \xE5 fortsette.",
+    "save.notReady": "Vent til klippet er hentet",
+    "save.failed": "Kunne ikke lagre",
     "emo.tabFigures": "Figurer",
     "emo.tabEmoji": "Emoji",
     "keypin.title": "N\xF8kkelen til {name} er endret",
@@ -5666,6 +5751,7 @@ var PrekReply = (() => {
     if (typeof orig.id !== "number" || !Number.isInteger(orig.id) || orig.id < 1) return null;
     const a = orig.mine ? 1 : 0;
     if (orig.img) return { i: orig.id, a, q: "", k: "img" };
+    if (orig.vid) return { i: orig.id, a, q: "", k: "vid" };
     const q = cleanQuote(orig.t);
     if (!q) return null;
     return { i: orig.id, a, q };
@@ -5676,6 +5762,7 @@ var PrekReply = (() => {
     const i = typeof v.i === "number" && Number.isInteger(v.i) && v.i >= 1 && v.i <= 1e15 ? v.i : null;
     const a = v.a === 1 ? 1 : 0;
     if (v.k === "img") return { i, a, q: "", k: "img" };
+    if (v.k === "vid") return { i, a, q: "", k: "vid" };
     const q = cleanQuote(v.q, REPLY_Q_MAX);
     if (!q) return null;
     return { i, a, q };
@@ -5778,6 +5865,77 @@ var PrekUsername = (() => {
     return out;
   }
   return __toCommonJS(username_exports);
+})();
+
+"use strict";
+var PrekVideo = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/video.ts
+  var video_exports = {};
+  __export(video_exports, {
+    VID_AUTO: () => VID_AUTO,
+    VID_MAX: () => VID_MAX,
+    fmtDur: () => fmtDur,
+    fmtSize: () => fmtSize,
+    validVid: () => validVid,
+    vidMime: () => vidMime,
+    vidName: () => vidName
+  });
+  var VID_MAX = 50 * 1024 * 1024 - 4096;
+  var VID_AUTO = 10 * 1024 * 1024;
+  var MIMES = ["video/mp4", "video/quicktime", "video/webm"];
+  var EXT = { mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm" };
+  var PATH = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  function vidMime(f) {
+    if (!f) return null;
+    const t = String(f.type || "").toLowerCase();
+    if (MIMES.includes(t)) return t;
+    if (t === "video/x-m4v") return "video/mp4";
+    if (t && !t.startsWith("video/")) return null;
+    const m = /\.([a-z0-9]+)$/i.exec(String(f.name || ""));
+    return m && EXT[m[1].toLowerCase()] ? EXT[m[1].toLowerCase()] : null;
+  }
+  function validVid(x) {
+    const v = x;
+    if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+    if (typeof v.p !== "string" || !PATH.test(v.p)) return null;
+    const num = (n, lo, hi, d2) => typeof n === "number" && Number.isFinite(n) && n >= lo && n <= hi ? Math.round(n) : d2;
+    const t = typeof v.t === "string" && MIMES.includes(v.t) ? v.t : "video/mp4";
+    const d = typeof v.d === "number" && Number.isFinite(v.d) && v.d >= 0 && v.d <= 86400 ? Math.round(v.d) : 0;
+    return { p: v.p, w: num(v.w, 16, 8e3, 16), h: num(v.h, 16, 8e3, 9), d, s: num(v.s, 0, 60 * 1024 * 1024, 0), t };
+  }
+  function fmtDur(sec) {
+    const s = Math.max(0, Math.round(Number.isFinite(sec) ? sec : 0)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
+    const two = (n) => n < 10 ? "0" + n : String(n);
+    return h ? h + ":" + two(m) + ":" + two(r) : m + ":" + two(r);
+  }
+  function fmtSize(n) {
+    if (!Number.isFinite(n) || n <= 0) return "";
+    if (n < 1024 * 1024) return Math.max(1, Math.round(n / 1024)) + " KB";
+    const mb = n / (1024 * 1024);
+    return (mb < 10 ? String(Math.round(mb * 10) / 10).replace(".", ",") : String(Math.round(mb))) + " MB";
+  }
+  function vidName(t) {
+    return t === "video/quicktime" ? "prek-video.mov" : t === "video/webm" ? "prek-video.webm" : "prek-video.mp4";
+  }
+  return __toCommonJS(video_exports);
 })();
 
 /* ---------- kryptering ----------
@@ -6035,7 +6193,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="9f4c77e";
+const PREK_VERSION="0.1.0",PREK_BUILD="5430d90";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -6541,7 +6699,7 @@ function showReport(m){
   let pick="spam",blk=true;
   const box=el("div",{class:"infob",role:"dialog","aria-modal":"true","aria-label":tr("rpt.title")});
   box.append(el("div",{class:"infoh"},el("b",{},tr("rpt.title")),el("span",{class:"pgt"},tr("rpt.title")),el("button",{class:"glass sm",type:"button","aria-label":tr("del.cancel"),onclick:closeInfo},tr("del.cancel"))));
-  const quote=el("div",{class:"rptq"},m.img?tr("rpt.img"):String(m.t==null?"":m.t));
+  const quote=el("div",{class:"rptq"},m.img?tr("rpt.img"):m.vid?tr("rpt.vid"):String(m.t==null?"":m.t));
   const grp=el("div",{class:"rptr",role:"radiogroup","aria-label":tr("rpt.title")}),opts=[];
   const paint=()=>{for(const[b,k]of opts){b.setAttribute("aria-checked",String(k===pick));b.classList.toggle("on",k===pick)}};
   for(const[k,lb]of reasons){const b=el("button",{type:"button",role:"radio",class:"rptro"},el("span",{class:"rpto"},el("span",{})),el("span",{},lb));b.onclick=()=>{pick=k;paint()};opts.push([b,k]);grp.append(b)}
@@ -6554,7 +6712,7 @@ function showReport(m){
   o.classList.add("pg");o.append(box);o.hidden=false;o.onclick=e=>{if(e.target===o)closeInfo()};
   go.addEventListener("click",async()=>{
     if(go.disabled)return;go.disabled=true;go.textContent=tr("rpt.sending");msg.textContent="";
-    let r;try{r=await api.reportMessage(cid,m.id,pick,m.img?tr("rpt.img"):String(m.t==null?"":m.t),blk)}catch(e){r={error:e}}
+    let r;try{r=await api.reportMessage(cid,m.id,pick,m.img?tr("rpt.img"):m.vid?tr("rpt.vid"):String(m.t==null?"":m.t),blk)}catch(e){r={error:e}}
     if(r&&!r.error){closeInfo();toast(tr("rpt.done"));if(blk){closeChat();refresh()}return}
     msg.textContent=tr("rpt.failed");go.textContent=tr("rpt.send");go.disabled=false});
   go.focus();
@@ -6962,7 +7120,7 @@ const PAGE=50;
 /* ---------- lenker og forhåndsvisning: src/links.ts, glue i app/links.js ---------- */
 async function decodeRows(rows,key){
   const out=[];
-  for(const r of rows){const m=await open(key,r.iv,r.ct);out.push({id:r.id,mine:r.sender===S.user.id,t:m&&m.t!=null?String(m.t):null,dp:!!(m&&m.dp),img:(m&&m.img&&typeof m.img.p==="string")?m.img:null,lk:validLk(m&&m.lk),rp:validReply(m&&m.rp),ok:!!m,ts:r.created_at})}
+  for(const r of rows){const m=await open(key,r.iv,r.ct);out.push({id:r.id,mine:r.sender===S.user.id,t:m&&m.t!=null?String(m.t):null,dp:!!(m&&m.dp),img:(m&&m.img&&typeof m.img.p==="string")?m.img:null,vid:validVid(m&&m.vid),lk:validLk(m&&m.lk),rp:validReply(m&&m.rp),ok:!!m,ts:r.created_at})}
   return out;
 }
 async function loadMsgs(){
@@ -7032,13 +7190,14 @@ function drawLog(keepPos){
     const t0=seen.get(m.id),isNew=!firstDraw&&t0===undefined&&(m.mine?!!m.pending:true);if(!firstDraw&&t0===undefined&&!m.mine)incoming++;
     if(t0===undefined)seen.set(m.id,firstDraw?0:Date.now());
     const age=isNew?0:(t0?Date.now()-t0:Infinity),enter=isNew||age<250;
-    const d=el("div",{class:"m"+(m.mine?" mine":"")+(m.img?" pic":"")+(m.pending?" pending":"")+(cont?" cont":"")+(enter?" enter":"")});d.dataset.mid=m.id;if(enter&&age>0)d.style.animationDelay="-"+age+"ms";
+    const d=el("div",{class:"m"+(m.mine?" mine":"")+((m.img||m.vid)?" pic":"")+(m.pending?" pending":"")+(cont?" cont":"")+(enter?" enter":"")});d.dataset.mid=m.id;if(enter&&age>0)d.style.animationDelay="-"+age+"ms";
     if(m.rp)d.append(quoteEl(m));
     if(m.img)d.append(picEl(m.img));else
+    if(m.vid)d.append(vidEl(m.vid,m.pending));else
     if(m.ok)d.append(...linkify(m.t==null?"":m.t,m.lk));else d.append(tr("chat.undecryptable"));
     if(m.lk)d.append(lkCard(m.lk));
     d.append(el("br"),el("time",{},tm(m.ts)));
-    if((m.ok||m.img)&&!m.pending){const ch=rxChips(m);if(ch)d.append(ch);if(typeof m.id==="number"&&makeReply(m))d.append(el("button",{type:"button",class:"rpb","aria-label":tr("reply.menu"),title:tr("reply.menu"),onclick:e=>{e.stopPropagation();startReply(m)}},"\u21A9\uFE0E"));d.append(el("button",{type:"button",class:"rxb","aria-label":tr("rx.ariaReact"),title:tr("rx.react"),onclick:e=>{e.stopPropagation();openRx(m,e.currentTarget)}},"☺"))}
+    if((m.ok||m.img||m.vid)&&!m.pending){const ch=rxChips(m);if(ch)d.append(ch);if(typeof m.id==="number"&&makeReply(m))d.append(el("button",{type:"button",class:"rpb","aria-label":tr("reply.menu"),title:tr("reply.menu"),onclick:e=>{e.stopPropagation();startReply(m)}},"\u21A9\uFE0E"));d.append(el("button",{type:"button",class:"rxb","aria-label":tr("rx.ariaReact"),title:tr("rx.react"),onclick:e=>{e.stopPropagation();openRx(m,e.currentTarget)}},"☺"))}
     log.append(d);
     const nx=S.msgs[i+1],last=!nx||nx.dp||nx.mine!==m.mine||Math.abs(new Date(nx.ts)-new Date(m.ts))>=18e4||new Date(nx.ts).toDateString()!==new Date(m.ts).toDateString();
     if(last&&!m.pending){ // phone layout: time (and read ticks on mine) under the last bubble of a run; hidden on desktop
@@ -7081,9 +7240,10 @@ function openRx(m,anchor){
   }
   /* Reaksjonene på én rad, handlingene på en rad under, så menyen aldri blir bredere enn skjermen (Dan 26. nov). */
   const ac=el("div",{class:"rxa"});
-  if((m.ok||m.img)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk rxr",onclick:e=>{e.stopPropagation();closeRx();startReply(m)}},tr("reply.menu")));
-  if(m.ok&&m.t!=null&&!m.img)ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();copyText(String(m.t))}},tr("common.copy")));
-  if(!m.mine&&(m.ok||m.img)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();showReport(m)}},tr("rpt.menu")));
+  if((m.ok||m.img||m.vid)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk rxr",onclick:e=>{e.stopPropagation();closeRx();startReply(m)}},tr("reply.menu")));
+  if((m.img||m.vid)&&!m.pending)ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();saveMedia(m)}},tr("save.menu")));
+  if(m.ok&&m.t!=null&&!m.img&&!m.vid)ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();copyText(String(m.t))}},tr("common.copy")));
+  if(!m.mine&&(m.ok||m.img||m.vid)&&!m.pending&&typeof m.id==="number")ac.append(el("button",{type:"button",class:"rxk",onclick:e=>{e.stopPropagation();closeRx();showReport(m)}},tr("rpt.menu")));
   if(ac.children.length)p.append(ac);
   document.body.append(p);rxPop=p;
   const a=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
@@ -7105,7 +7265,7 @@ document.addEventListener("pointerdown",e=>{
   lpCancel();
   const mid=b.dataset.mid;
   lp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{
-    lp=null;const m=S.msgs.find(z=>String(z.id)===mid);if(!m||!(m.ok||m.img))return;
+    lp=null;const m=S.msgs.find(z=>String(z.id)===mid);if(!m||!(m.ok||m.img||m.vid))return;
     lpFired=Date.now();b.classList.add("lpd");setTimeout(()=>b.classList.remove("lpd"),700);
     try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}
     openRx(m,b);
@@ -7137,7 +7297,7 @@ function drawReply2(b){
   const r=replyTo,x=el("button",{type:"button",class:"rpx","aria-label":tr("reply.cancel"),title:tr("reply.cancel"),onclick:()=>{clearReply();$("#tx").focus()}},"✕");
   b.append(el("span",{class:"rpl","aria-hidden":"true"}),el("span",{class:"rsm"},
     el("span",{class:"rpn"},r.a?tr("reply.toMe"):tr("reply.toOther",{name:nameOf(S.chat.other)})),
-    el("span",{class:"rpt"},r.k==="img"?tr("reply.img"):r.q)),x);
+    el("span",{class:"rpt"},r.k==="img"?tr("reply.img"):r.k==="vid"?tr("reply.vid"):r.q)),x);
   b.hidden=false;
 }
 /* Sitatet øverst i boblen. Finnes ikke originalen lenger (slettet eller utløpt) står det «Meldingen er slettet». */
@@ -7146,7 +7306,7 @@ function quoteEl(m){
   const gone=r.i!=null&&oldest!=null&&!nums.some(z=>z.id===r.i)&&(r.i>=oldest||!S.more);
   const q=el("button",{type:"button",class:"qt"+(gone?" gone":""),"aria-label":tr("reply.jump"),onclick:e=>{e.stopPropagation();if(gone)toast(tr("reply.gone"));else jumpTo(r.i)}},
     el("span",{class:"qtn"},me?tr("reply.me"):nameOf(S.chat.other)));
-  q.append(el("span",{class:"qtt"},...(gone?[tr("reply.gone")]:r.k==="img"?[tr("reply.img")]:emojiNodes(r.q))));
+  q.append(el("span",{class:"qtt"},...(gone?[tr("reply.gone")]:r.k==="img"?[tr("reply.img")]:r.k==="vid"?[tr("reply.vid")]:emojiNodes(r.q))));
   return q;
 }
 async function jumpTo(i){
@@ -7163,7 +7323,7 @@ async function jumpTo(i){
  document.addEventListener("pointerdown",e=>{
   sw=null;if(e.pointerType!=="touch"||!S.chat)return;
   const b=e.target.closest&&e.target.closest("#log .m[data-mid]");if(!b||e.target.closest("a,button,.rxs"))return;
-  const m=S.msgs.find(z=>String(z.id)===b.dataset.mid);if(!m||!(m.ok||m.img)||m.pending||!makeReply(m))return;
+  const m=S.msgs.find(z=>String(z.id)===b.dataset.mid);if(!m||!(m.ok||m.img||m.vid)||m.pending||!makeReply(m))return;
   sw={b,m,x:e.clientX,y:e.clientY,id:e.pointerId,dir:m.mine?-1:1,on:false,dx:0,hit:false};
  });
  document.addEventListener("pointermove",e=>{
@@ -7288,6 +7448,100 @@ function lightbox(u,gif){
   b.append(el("img",{src:u,alt:tr("img.alt")}),el("div",{class:"row"},
     el("a",{class:"btnlink",href:u,download:gif?"prek.gif":"prek-bilde.jpg"},tr("img.download")),el("button",{class:"glass",type:"button",onclick:()=>{b.hidden=true;b.textContent=""}},tr("common.close"))));
   b.hidden=false;
+}
+
+/* ---------- videoklipp (27. des) ----------
+   Krypteres som bilder (samme nøkkel, samme bøtte) og meldingen bærer `vid` i den krypterte delen. Ingen grense på lengde, men på størrelse (VID_MAX).
+   Klipp under VID_AUTO hentes av seg selv; større venter på trykk. Mens det sendes eller hentes går en ring rundt avspillingsknappen. Se claude/video.md. */
+const {validVid,vidMime,fmtDur,fmtSize,vidName,VID_MAX,VID_AUTO}=PrekVideo;
+const vidCache=new Map(),vidLoading=new Map();
+const VPLAY='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="rgba(10,20,40,.55)"/><path d="M22 17l16 10-16 10z" fill="#fff"/></svg>';
+const VRING='<svg class="vring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="rgba(10,20,40,.55)"/><circle cx="27" cy="27" r="22" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle cx="27" cy="27" r="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 140"/></svg>';
+function vidMeta(file){
+  return new Promise((ok,no)=>{
+    const u=URL.createObjectURL(file),v=document.createElement("video");v.preload="metadata";v.muted=true;v.playsInline=true;
+    let end=false;const done=f=>{if(end)return;end=true;clearTimeout(tm);v.removeAttribute("src");try{v.load()}catch(e){}URL.revokeObjectURL(u);f()};
+    const tm=setTimeout(()=>done(()=>no(new Error(tr("vid.readFailed")))),8000);
+    v.onloadedmetadata=()=>{const r={w:v.videoWidth||16,h:v.videoHeight||9,d:isFinite(v.duration)?v.duration:0};done(()=>ok(r))}; /* HVORFOR: les verdiene før done() tømmer elementet */
+    v.onerror=()=>done(()=>no(new Error(tr("vid.readFailed"))));
+    v.src=u;
+  });
+}
+function vidLoad(v){
+  if(vidCache.has(v.p))return Promise.resolve(vidCache.get(v.p));
+  if(vidLoading.has(v.p))return vidLoading.get(v.p);
+  const other=S.profiles.get(S.chat.other);
+  const pr=(async()=>{
+    const r=await api.downloadFile(v.p);if(r.error)throw r.error;
+    const buf=new Uint8Array(await r.data.arrayBuffer()),key=await pairKey(other.pub);
+    const pt=await PrekCrypto.decryptBytes(key,buf);
+    const u=URL.createObjectURL(new Blob([pt],{type:v.t}));vidCache.set(v.p,u);return u;
+  })();
+  vidLoading.set(v.p,pr);const done=()=>vidLoading.delete(v.p);pr.then(done,done);return pr;
+}
+function vidEl(v,pending){
+  const box=el("span",{class:"vid-box",style:"aspect-ratio:"+v.w+"/"+v.h});
+  const lab=el("span",{class:"vid-lab"},[fmtDur(v.d),fmtSize(v.s)].filter(Boolean).join(" · "));
+  const btn=el("button",{type:"button",class:"vid-btn","aria-label":tr("vid.play")});
+  const busy=on=>{btn.innerHTML=on?VRING:VPLAY;btn.disabled=on;box.classList.toggle("busy",on)};
+  const poster=u=>{if(box.querySelector("video"))return;const vd=el("video",{src:u+"#t=0.1",preload:"metadata",playsinline:"","aria-hidden":"true",tabindex:"-1"});vd.muted=true;box.prepend(vd)};
+  box.append(btn,lab);
+  const have=vidCache.get(v.p);
+  if(pending){if(have)poster(have);busy(true);return box}
+  busy(false);
+  const load=async()=>{
+    busy(true);
+    try{const u=await vidLoad(v);poster(u);busy(false);return u}
+    catch(e){busy(false);box.classList.add("gone");lab.textContent=tr("vid.missing");btn.hidden=true;return null}
+  };
+  btn.addEventListener("click",async e=>{e.stopPropagation();const u=vidCache.get(v.p)||await load();if(u)videoBox(u)});
+  if(have)poster(have);else if(v.s<=(window.__vidAuto||VID_AUTO))load(); /* __vidAuto: bare for testene (den falske lagringen rommer ikke 10 MB) */
+  return box;
+}
+function videoBox(u){
+  const b=$("#lb");b.textContent="";
+  const vd=el("video",{src:u,controls:"",playsinline:"",autoplay:"","aria-label":tr("vid.alt")});
+  const close=()=>{try{vd.pause()}catch(e){}b.hidden=true;b.textContent=""};
+  b.append(vd,el("div",{class:"row"},el("button",{class:"glass",type:"button",onclick:close},tr("common.close"))));
+  b.hidden=false;vd.play().catch(()=>{});
+}
+async function sendVideo(file){
+  if(!S.chat||!file)return;
+  const t=vidMime(file);if(!t){toast(tr("vid.onlyVideo"),true);return}
+  if(file.size>VID_MAX){toast(tr("vid.tooBig"),true);return}
+  const cid=S.chat.id,other=S.profiles.get(S.chat.other);let path=null,p=null;
+  try{
+    const meta=await vidMeta(file);
+    path=cid+"/"+crypto.randomUUID();
+    vidCache.set(path,URL.createObjectURL(file)); /* egen kopi: ingen ny nedlasting og dekryptering av det vi selv sendte */
+    const v={p:path,w:meta.w,h:meta.h,d:meta.d,s:file.size,t};
+    p={id:"p"+Date.now(),cid,pending:true,mine:true,t:null,dp:false,img:null,vid:v,lk:null,rp:null,ok:true,ts:new Date().toISOString()};
+    pend.push(p);S.msgs=[...S.msgs,p];S.justSent=true;drawLog();
+    const key=await pairKey(other.pub),blob=await PrekCrypto.encryptBytes(key,new Uint8Array(await file.arrayBuffer()));
+    const up=await api.uploadFile(path,blob);
+    if(up.error)throw new Error(tr("img.uploadFailed",{msg:up.error.message}));
+    const ok=await sendMsg({vid:v,ts:Date.now()},path);
+    if(ok){try{await loadMsgs()}catch(e){}}
+    pend=pend.filter(x=>x!==p);S.msgs=S.msgs.filter(x=>x!==p);if(S.chat)drawLog(true);
+    if(!ok){await api.removeFiles([path]);return}
+    toast(tr("vid.sent"));
+  }catch(e){
+    if(p){pend=pend.filter(x=>x!==p);S.msgs=S.msgs.filter(x=>x!==p);if(S.chat)drawLog(true)}
+    fail(e);if(path)api.removeFiles([path]).then(()=>{},()=>{});
+  }
+}
+/* «Lagre» i hold-inne-menyen (Dan 27. des): via iPhones delingsark (ingen plugin), ellers vanlig nedlasting. Første gang sier vi at kopien ikke lenger er beskyttet. Ingen melding til motparten. */
+async function saveMedia(m){
+  const v=m.vid,u=v?vidCache.get(v.p):m.img?picCache.get(m.img.p):null;
+  if(!u){toast(tr("save.notReady"));return}
+  try{if(!localStorage.getItem("pling_save_ok")){localStorage.setItem("pling_save_ok","1");toast(tr("save.notice"));return}}catch(e){}
+  try{
+    const b=await(await fetch(u)).blob(),gif=!!(m.img&&m.img.t==="image/gif");
+    const name=v?vidName(v.t):gif?"prek.gif":"prek-bilde.jpg";
+    const f=new File([b],name,{type:b.type||(v?v.t:gif?"image/gif":"image/jpeg")});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+    const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+  }catch(e){if(!(e&&e.name==="AbortError"))toast(tr("save.failed"),true)}
 }
 
 /* ---------- kamera i appen ----------
@@ -7498,14 +7752,14 @@ function wire(){
     if(!s){s=true;L.textContent=tr("common.sure");t=setTimeout(()=>{s=false;L.textContent=label},3500);return}
     clearTimeout(t);s=false;L.textContent=label;fn()})};
   sure($("#bx"),tr("chat.deleteMine"),async()=>{try{
-    const mine=S.msgs.filter(m=>m.mine&&m.img).map(m=>m.img.p);
+    const mine=S.msgs.filter(m=>m.mine&&(m.img||m.vid)).map(m=>(m.img||m.vid).p);
     if(mine.length)await api.removeFiles(mine);
     await q(api.deleteMyMessages(S.chat.id,S.user.id),tr("ctx.delete"));S.sig=null;toast(tr("msg.mineDeleted"));refreshSoon()}catch(e){fail(e)}});
   sure($("#bfr"),tr("chat.removeFriend"),async()=>{try{await q(api.removeFriend(S.chat.other),tr("ctx.removeFriend"));closeChat();refresh()}catch(e){fail(e)}});
   $("#bmu").addEventListener("click",()=>{if(!S.chat)return;const id=S.chat.other,on=!muted(id);setMuted(id,on);drawMute();drawFriends();toast(on?tr("mute.on"):tr("mute.off"))});
   sure($("#bbl"),tr("chat.block"),async()=>{try{await q(api.blockUser(S.chat.other),tr("ctx.block"));closeChat();toast(tr("block.done"));refresh()}catch(e){fail(e)}});
   $("#bd").addEventListener("click",()=>{
-    const t=S.msgs.map(m=>"["+new Date(m.ts).toLocaleString("nb-NO")+"] "+(m.mine?S.profile.name:nameOf(S.chat.other))+": "+(m.dp?tr("chat.dlDp"):m.img?tr("chat.dlImage"):m.ok?m.t:tr("chat.undecryptable"))).join("\n");
+    const t=S.msgs.map(m=>"["+new Date(m.ts).toLocaleString("nb-NO")+"] "+(m.mine?S.profile.name:nameOf(S.chat.other))+": "+(m.dp?tr("chat.dlDp"):m.img?tr("chat.dlImage"):m.vid?tr("chat.dlVideo"):m.ok?m.t:tr("chat.undecryptable"))).join("\n");
     download("prek-samtale.txt",t+"\n");
   });
   const tx=$("#tx");
@@ -7557,7 +7811,7 @@ function wire(){
   emo.append(el("span",{class:"emoh","aria-hidden":"true"}),el("div",{class:"etabs"},t1,t2),pf,pe);
   $("#plusb").addEventListener("click",e=>{ // telefon: «+» åpner Bilde / Kamera
     e.stopPropagation();const old=document.querySelector(".plusm");if(old){old.remove();$("#plusb").setAttribute("aria-expanded","false");return}
-    const m=el("div",{class:"plusm",role:"menu"},el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");pickPhoto()}},tr("html.ab.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#gf").click()}},tr("html.gb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");camOpen()}},tr("html.cb.title")));
+    const m=el("div",{class:"plusm",role:"menu"},el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");pickPhoto()}},tr("html.ab.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#gf").click()}},tr("html.gb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#vf").click()}},tr("html.vb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");camOpen()}},tr("html.cb.title")),el("button",{type:"button",role:"menuitem",onclick:()=>{m.remove();$("#plusb").setAttribute("aria-expanded","false");$("#vc").click()}},tr("html.vr.title")));
     $("#bar").append(m);$("#plusb").setAttribute("aria-expanded","true");
   });
   document.addEventListener("click",e=>{const m=document.querySelector(".plusm");if(m&&!e.target.closest(".plusm,#plusb")){m.remove();$("#plusb").setAttribute("aria-expanded","false")}});
@@ -7566,6 +7820,8 @@ function wire(){
   $("#cf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendImage(f)});
   $("#af").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendImage(f)});
   /* HVORFOR: «Send en GIF» bruker vanlig filvalg, ikke Capacitors bildevelger (den gjør alt om til JPEG, så GIF-er ble stillbilder). iOS kan gi tom filtype; da avgjør filnavnet. */
+  /* Video (27. des): «Send en video» velger fra biblioteket, «Ta opp video» åpner kameraet i videomodus (capture). Begge gir en fil til sendVideo. */
+  for(const id of["#vf","#vc"])$(id).addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)sendVideo(f)});
   $("#gf").addEventListener("change",e=>{let f=e.target.files[0];e.target.value="";if(!f)return;if(f.type!=="image/gif"&&/\.gif$/i.test(f.name))f=new File([f],f.name,{type:"image/gif"});sendImage(f)});
   tx.addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(f=>/^image\//.test(f.type));if(f){e.preventDefault();sendImage(f)}});
   $("#lb").addEventListener("click",e=>{if(e.target.id==="lb"){$("#lb").hidden=true;$("#lb").textContent=""}});

@@ -39,7 +39,7 @@ jobs:
           source ../desktop/ci-step.sh
           # without these iOS kills the app the moment the camera or photo picker is opened
           P=ios/App/App/Info.plist
-          step plist bash -c "/usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string Prek! bruker kameraet når du tar et bilde som du vil sende i en samtale eller bruke som profilbilde.' $P; /usr/libexec/PlistBuddy -c 'Add :NSPhotoLibraryUsageDescription string Prek! trenger tilgang til bildene dine når du velger et bilde å sende eller bruke som profilbilde.' $P; /usr/libexec/PlistBuddy -c 'Print' $P | grep -c UsageDescription"
+          step plist bash -c "/usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string Prek! bruker kameraet når du tar et bilde som du vil sende i en samtale eller bruke som profilbilde.' $P; /usr/libexec/PlistBuddy -c 'Add :NSPhotoLibraryUsageDescription string Prek! trenger tilgang til bildene dine når du velger et bilde å sende eller bruke som profilbilde.' $P; /usr/libexec/PlistBuddy -c 'Add :NSMicrophoneUsageDescription string prek. bruker mikrofonen når du tar opp video som du vil sende i en samtale.' $P; /usr/libexec/PlistBuddy -c 'Print' $P | grep -c UsageDescription"
       - name: Push notifications
         run: |
           source ../desktop/ci-step.sh

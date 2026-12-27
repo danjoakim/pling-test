@@ -30,6 +30,8 @@ export interface DecodedMsg {
   dp: boolean;
   /** a picture: path in storage, size, and "image/gif" for an animated one */
   img: { p: string; w?: number; h?: number; t?: string } | null;
+  /** a short video clip: path in storage, size in pixels, seconds, bytes and type */
+  vid?: { p: string; w: number; h: number; d: number; s: number; t: string } | null;
   lk: LinkCard | null; ok: boolean;
   /** when the server stored it (ISO time) */
   ts: string;
