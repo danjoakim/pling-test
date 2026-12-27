@@ -55,6 +55,25 @@ export function gifLinkOnly(t: string): string | null {
   } catch { return null; }
 }
 
+/**
+ * Sites that only show a "log in" page to our preview robot (Instagram, 27 Dec 2026). For these we do not ask the server at all and make a plain card instead.
+ * Returns what kind of Instagram link it is, or null for any other address. The card texts are in the language file (`ig.*`).
+ */
+export function stubKind(u: string): "post" | "reel" | "story" | "profile" | "other" | null {
+  try {
+    const x = new URL(u), h = x.hostname.toLowerCase().replace(/^www\./, "");
+    if (h !== "instagram.com" && h !== "instagr.am" && !h.endsWith(".instagram.com")) return null;
+    const p = x.pathname.split("/").filter(Boolean);
+    if (!p.length) return "other";
+    const k = p[0].toLowerCase();
+    if (k === "p" || k === "tv") return "post";
+    if (k === "reel" || k === "reels") return "reel";
+    if (k === "stories") return "story";
+    if (k === "share" || k === "explore" || k === "accounts" || k === "direct") return "other";
+    return "profile";
+  } catch { return null; }
+}
+
 /** The biggest GIF the preview function may send back (bytes). Bigger files are shrunk by the normal image path afterwards. */
 export const GIF_LINK_MAX = 6_000_000;
 

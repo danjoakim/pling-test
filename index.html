@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-7bOrSTE4vcItFoJ9HkEayICuUtj0RhhpYzOu0vnmQ5Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-M1w4+XlnyFEXhl/EuSWyzUws7tUs6BLmboZnyjCsAaY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -2145,6 +2145,12 @@ var PrekI18n = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "ig.post": "Instagram-innlegg",
+    "ig.reel": "Instagram-reel",
+    "ig.story": "Instagram-story",
+    "ig.profile": "Instagram-profil",
+    "ig.other": "Instagram",
+    "ig.desc": "Trykk for \xE5 \xE5pne i Instagram.",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -3221,6 +3227,12 @@ var PrekShrink = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "ig.post": "Instagram-innlegg",
+    "ig.reel": "Instagram-reel",
+    "ig.story": "Instagram-story",
+    "ig.profile": "Instagram-profil",
+    "ig.other": "Instagram",
+    "ig.desc": "Trykk for \xE5 \xE5pne i Instagram.",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -3717,6 +3729,7 @@ var PrekLinks = (() => {
     okHttp: () => okHttp,
     splitLinks: () => splitLinks,
     splitLinksForCard: () => splitLinksForCard,
+    stubKind: () => stubKind,
     thumb: () => thumb,
     validLk: () => validLk
   });
@@ -3752,6 +3765,22 @@ var PrekLinks = (() => {
       const x = new URL(u), h = x.hostname.toLowerCase();
       if (/\.gif$/i.test(x.pathname)) return u;
       return GIF_PAGE_HOSTS.some((g) => h === g || h.endsWith("." + g)) ? u : null;
+    } catch {
+      return null;
+    }
+  }
+  function stubKind(u) {
+    try {
+      const x = new URL(u), h = x.hostname.toLowerCase().replace(/^www\./, "");
+      if (h !== "instagram.com" && h !== "instagr.am" && !h.endsWith(".instagram.com")) return null;
+      const p = x.pathname.split("/").filter(Boolean);
+      if (!p.length) return "other";
+      const k = p[0].toLowerCase();
+      if (k === "p" || k === "tv") return "post";
+      if (k === "reel" || k === "reels") return "reel";
+      if (k === "stories") return "story";
+      if (k === "share" || k === "explore" || k === "accounts" || k === "direct") return "other";
+      return "profile";
     } catch {
       return null;
     }
@@ -4508,6 +4537,12 @@ var PrekPreviews = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "ig.post": "Instagram-innlegg",
+    "ig.reel": "Instagram-reel",
+    "ig.story": "Instagram-story",
+    "ig.profile": "Instagram-profil",
+    "ig.other": "Instagram",
+    "ig.desc": "Trykk for \xE5 \xE5pne i Instagram.",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -5432,6 +5467,12 @@ var PrekHelpers = (() => {
     "html.ab.aria": "Send et bilde",
     "html.ab.title": "Send et bilde",
     "html.gb.title": "Send en GIF",
+    "ig.post": "Instagram-innlegg",
+    "ig.reel": "Instagram-reel",
+    "ig.story": "Instagram-story",
+    "ig.profile": "Instagram-profil",
+    "ig.other": "Instagram",
+    "ig.desc": "Trykk for \xE5 \xE5pne i Instagram.",
     "html.cb.aria": "Ta bilde med kameraet",
     "html.cb.title": "Ta bilde med kameraet",
     "html.tx.placeholder": "Hva skjer?",
@@ -5994,7 +6035,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="239140d";
+const PREK_VERSION="0.1.0",PREK_BUILD="9f4c77e";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -7475,6 +7516,9 @@ function wire(){
     if(gl){const sd0=$("#sd");sd0.disabled=true;sd0.textContent="…";let g=null;try{g=await fetchGif(gl)}finally{sd0.disabled=false;sd0.textContent=tr("common.send")}
       if(g){await sendImage(new File([g],"gif.gif",{type:"image/gif"}));return}}
     const pl={t,ts:Date.now()},u=LP_ON()?firstUrl(t):null,sd=$("#sd"),rp=replyTo;if(rp){pl.rp=rp;clearReply()}
+    /* Instagram viser roboter bare «Logg inn». Da lager vi et enkelt kort selv og spør ikke serveren (Dan 27. des). */
+    const sk=u?PrekLinks.stubKind(u):null;
+    if(sk){const lk=PrekLinks.validLk({u,ti:({post:tr("ig.post"),reel:tr("ig.reel"),story:tr("ig.story"),profile:tr("ig.profile"),other:tr("ig.other")})[sk],d:tr("ig.desc"),s:"instagram.com"});if(lk)pl.lk=lk}else
     if(u){sd.disabled=true;sd.textContent="…";try{const lk=await fetchPreview(u);if(lk)pl.lk=lk}finally{sd.disabled=false;sd.textContent=tr("common.send")}}
     if(!await sendMsg(pl)){tx.value=t;drawPv();if(rp&&!replyTo){replyTo=rp;drawReply()}}};
   $("#sd").addEventListener("click",send);

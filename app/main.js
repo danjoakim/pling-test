@@ -1209,6 +1209,9 @@ function wire(){
     if(gl){const sd0=$("#sd");sd0.disabled=true;sd0.textContent="…";let g=null;try{g=await fetchGif(gl)}finally{sd0.disabled=false;sd0.textContent=tr("common.send")}
       if(g){await sendImage(new File([g],"gif.gif",{type:"image/gif"}));return}}
     const pl={t,ts:Date.now()},u=LP_ON()?firstUrl(t):null,sd=$("#sd"),rp=replyTo;if(rp){pl.rp=rp;clearReply()}
+    /* Instagram viser roboter bare «Logg inn». Da lager vi et enkelt kort selv og spør ikke serveren (Dan 27. des). */
+    const sk=u?PrekLinks.stubKind(u):null;
+    if(sk){const lk=PrekLinks.validLk({u,ti:({post:tr("ig.post"),reel:tr("ig.reel"),story:tr("ig.story"),profile:tr("ig.profile"),other:tr("ig.other")})[sk],d:tr("ig.desc"),s:"instagram.com"});if(lk)pl.lk=lk}else
     if(u){sd.disabled=true;sd.textContent="…";try{const lk=await fetchPreview(u);if(lk)pl.lk=lk}finally{sd.disabled=false;sd.textContent=tr("common.send")}}
     if(!await sendMsg(pl)){tx.value=t;drawPv();if(rp&&!replyTo){replyTo=rp;drawReply()}}};
   $("#sd").addEventListener("click",send);
