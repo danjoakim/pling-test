@@ -1320,9 +1320,12 @@ function wire(){
   /* Feltet vokser oppover til omtrent seks linjer (CSS max-height), så ruller det inni. Pila vises bare når det står tekst (`.has`, mobil.css). */
   const fit=()=>{
     $("#bar").classList.toggle("has",!!tx.value.trim());
+    if(!tx.value.trim()){$("#bar").classList.remove("open");$("#bmore").setAttribute("aria-expanded","false")}
     if(!tx.value){tx.style.height="";return}
     tx.style.height="auto";const ex=tx.offsetHeight-tx.clientHeight;tx.style.height=(tx.scrollHeight+ex)+"px";
   };
+  /* Mens det skrives gjemmer pluss, smilefjes og bjelle seg bak én pil (som i Messenger), så feltet får plass (Dan 27. des). Pila åpner dem igjen. */
+  $("#bmore").addEventListener("click",()=>{const b=$("#bar"),o=b.classList.toggle("open");$("#bmore").setAttribute("aria-expanded",String(o))});
   tx.addEventListener("input",fit);
   /* «skriver …»: første tastetrykk etter en pause sendes med en gang, så sendes det hvert 2. sekund mens du skriver. Tomt felt sender «ikke skriver» med en gang. */
   tx.addEventListener("input",()=>{if(!S.chat)return;const now=Date.now();

@@ -100,7 +100,8 @@ const ok=(c,m)=>assert.ok(c,m);
   const vis=async()=>B.evaluate(()=>({sd:getComputedStyle(document.querySelector("#sd")).display,dp:getComputedStyle(document.querySelector("#dp")).display}));
   assert.deepStrictEqual(await vis(),{sd:"none",dp:"block"},"tomt felt: bare bjella");
   await B.fill("#tx","a");await B.dispatchEvent("#tx","input");
-  assert.notStrictEqual((await vis()).sd,"none","med tekst: pila vises");assert.strictEqual((await vis()).dp,"block","bjella blir stående ved siden av");
+  assert.notStrictEqual((await vis()).sd,"none","med tekst: pila vises");assert.strictEqual((await vis()).dp,"none","med tekst: bjella gjemmes bak pila (27. des)");
+  await B.click("#bmore");assert.strictEqual((await vis()).dp,"block","pila åpner bjella igjen");await B.click("#bmore");
   const h1=await B.evaluate(()=>document.querySelector("#tx").offsetHeight);
   // returtasten gir linjeskift og sender ikke
   await B.click("#tx");await B.keyboard.press("Enter");
