@@ -1102,6 +1102,8 @@ const pushKey="prek_push_token";
 /* Uten bunter finnes ikke alltid cap.Plugins.X; registerPlugin(navn) gir en proxy til den innebygde modulen uansett. */
 function nativePlugin(name){const cap=window.Capacitor;if(!(cap&&cap.isNativePlatform&&cap.isNativePlatform()))return null;
   return (cap.Plugins&&cap.Plugins[name])||(cap.registerPlugin?cap.registerPlugin(name):null)}
+/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende. «resize: none» i capacitor.config.json beholder dagens oppførsel for siden. */
+try{const kb=nativePlugin("Keyboard");if(kb&&kb.setAccessoryBarVisible)kb.setAccessoryBarVisible({isVisible:false}).catch(()=>{})}catch(e){}
 function pushPlugin(){try{return nativePlugin("PushNotifications")}catch(e){return null}}
 let pushWired=false;
 async function initPush(){
