@@ -1102,8 +1102,19 @@ const pushKey="prek_push_token";
 /* Uten bunter finnes ikke alltid cap.Plugins.X; registerPlugin(navn) gir en proxy til den innebygde modulen uansett. */
 function nativePlugin(name){const cap=window.Capacitor;if(!(cap&&cap.isNativePlatform&&cap.isNativePlatform()))return null;
   return (cap.Plugins&&cap.Plugins[name])||(cap.registerPlugin?cap.registerPlugin(name):null)}
-/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende. «resize: body» i capacitor.config.json krymper siden i det tastaturet begynner å komme, så skrivefeltet ligger rett over det uten forsinkelse (none la det bak tastaturet i 0.1.51; native ga ca. ett sekunds forsinkelse i 0.1.52 til 0.1.55). */
-try{const kb=nativePlugin("Keyboard");if(kb&&kb.setAccessoryBarVisible)kb.setAccessoryBarVisible({isVisible:false}).catch(()=>{})}catch(e){}
+/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende.
+   Siden flytter seg selv sammen med tastaturet: tillegget sier fra i det tastaturet begynner å komme (keyboardWillShow) og hvor høyt det blir, og vi løfter skrivefeltet like jevnt som tastaturet glir opp (html.kb + --kb i mobil.css).
+   Før (resize: native/body) krympet iPhone siden først når tastaturet var ferdig, så feltet hoppet på plass ca. et halvt sekund for sent (Dan 27. des, skjermopptak). «resize: none» i capacitor.config.json gjør at iPhone ikke gjør noe selv. */
+function setKeyboard(h){
+  const de=document.documentElement,lg=document.getElementById("log");
+  const atEnd=!!lg&&lg.scrollHeight-lg.scrollTop-lg.clientHeight<90;
+  de.style.setProperty("--kb",Math.max(0,Math.round(h||0))+"px");de.classList.toggle("kb",h>0);
+  if(atEnd&&lg){const t0=performance.now();const pin=()=>{lg.scrollTop=lg.scrollHeight;if(performance.now()-t0<420)requestAnimationFrame(pin)};requestAnimationFrame(pin)} /* samtalen blir stående nederst mens feltet løftes */
+}
+try{const kb=nativePlugin("Keyboard");if(kb){
+  if(kb.setAccessoryBarVisible)kb.setAccessoryBarVisible({isVisible:false}).catch(()=>{});
+  if(kb.addListener){kb.addListener("keyboardWillShow",i=>setKeyboard(i&&i.keyboardHeight));kb.addListener("keyboardWillHide",()=>setKeyboard(0))}
+}}catch(e){}
 function pushPlugin(){try{return nativePlugin("PushNotifications")}catch(e){return null}}
 let pushWired=false;
 async function initPush(){

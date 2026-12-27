@@ -770,3 +770,11 @@ html.lys .conv .pml{color:#4d6f93}
 /* Mens det står tekst i feltet tar send-pila bjellas plass (Dan 27. des) */
 .bar.has #dp{display:none!important}
 }
+
+/* Tastaturet (27. des): iPhone-appen sier fra om tastaturets høyde (--kb); siden krymper like jevnt som tastaturet glir opp. Uten tastatur er --kb 0 og ingenting skjer. */
+@media(max-width:700px){
+body{transition:height .25s cubic-bezier(.2,.7,.2,1)}
+html.kb body{height:calc(100dvh - var(--kb,0px))}
+html.kb .bar{padding-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){body{transition:none}}

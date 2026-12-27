@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-g2UF0/80PxNA5cHtTPcz6ZoMMohp04nfkCdEsjBlt6A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-njrBpkqsU3s0S5Id0Ey82lwl8E+UwQAv7wvkzjcu73g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -1468,6 +1468,14 @@ html.lys .conv .pml{color:#4d6f93}
 /* Mens det står tekst i feltet tar send-pila bjellas plass (Dan 27. des) */
 .bar.has #dp{display:none!important}
 }
+
+/* Tastaturet (27. des): iPhone-appen sier fra om tastaturets høyde (--kb); siden krymper like jevnt som tastaturet glir opp. Uten tastatur er --kb 0 og ingenting skjer. */
+@media(max-width:700px){
+body{transition:height .25s cubic-bezier(.2,.7,.2,1)}
+html.kb body{height:calc(100dvh - var(--kb,0px))}
+html.kb .bar{padding-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
 
 </style>
 </head>
@@ -6212,7 +6220,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="cb09220";
+const PREK_VERSION="0.1.0",PREK_BUILD="4f0ddba";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -7586,8 +7594,19 @@ const pushKey="prek_push_token";
 /* Uten bunter finnes ikke alltid cap.Plugins.X; registerPlugin(navn) gir en proxy til den innebygde modulen uansett. */
 function nativePlugin(name){const cap=window.Capacitor;if(!(cap&&cap.isNativePlatform&&cap.isNativePlatform()))return null;
   return (cap.Plugins&&cap.Plugins[name])||(cap.registerPlugin?cap.registerPlugin(name):null)}
-/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende. «resize: body» i capacitor.config.json krymper siden i det tastaturet begynner å komme, så skrivefeltet ligger rett over det uten forsinkelse (none la det bak tastaturet i 0.1.51; native ga ca. ett sekunds forsinkelse i 0.1.52 til 0.1.55). */
-try{const kb=nativePlugin("Keyboard");if(kb&&kb.setAccessoryBarVisible)kb.setAccessoryBarVisible({isVisible:false}).catch(()=>{})}catch(e){}
+/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende.
+   Siden flytter seg selv sammen med tastaturet: tillegget sier fra i det tastaturet begynner å komme (keyboardWillShow) og hvor høyt det blir, og vi løfter skrivefeltet like jevnt som tastaturet glir opp (html.kb + --kb i mobil.css).
+   Før (resize: native/body) krympet iPhone siden først når tastaturet var ferdig, så feltet hoppet på plass ca. et halvt sekund for sent (Dan 27. des, skjermopptak). «resize: none» i capacitor.config.json gjør at iPhone ikke gjør noe selv. */
+function setKeyboard(h){
+  const de=document.documentElement,lg=document.getElementById("log");
+  const atEnd=!!lg&&lg.scrollHeight-lg.scrollTop-lg.clientHeight<90;
+  de.style.setProperty("--kb",Math.max(0,Math.round(h||0))+"px");de.classList.toggle("kb",h>0);
+  if(atEnd&&lg){const t0=performance.now();const pin=()=>{lg.scrollTop=lg.scrollHeight;if(performance.now()-t0<420)requestAnimationFrame(pin)};requestAnimationFrame(pin)} /* samtalen blir stående nederst mens feltet løftes */
+}
+try{const kb=nativePlugin("Keyboard");if(kb){
+  if(kb.setAccessoryBarVisible)kb.setAccessoryBarVisible({isVisible:false}).catch(()=>{});
+  if(kb.addListener){kb.addListener("keyboardWillShow",i=>setKeyboard(i&&i.keyboardHeight));kb.addListener("keyboardWillHide",()=>setKeyboard(0))}
+}}catch(e){}
 function pushPlugin(){try{return nativePlugin("PushNotifications")}catch(e){return null}}
 let pushWired=false;
 async function initPush(){
