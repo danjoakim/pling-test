@@ -767,4 +767,6 @@ html.lys .conv .pml{color:#4d6f93}
 .bar #eb .smil{width:26px;height:26px}
 .bar #dp{width:38px;height:38px;min-width:38px;min-height:38px}
 .bar #sd{width:40px;height:40px;min-width:40px;min-height:40px}
+/* Mens det står tekst i feltet tar send-pila bjellas plass (Dan 27. des) */
+.bar.has #dp{display:none!important}
 }
