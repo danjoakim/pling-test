@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-g7oDzGTx1hhoeJBW1TOlHqYD81jSGAzgZTO8dz5isVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-db1VfiY0jc8Nnpd72uAC/QLV8lrLdZcjzRa8h1Hkpw8=' 'sha256-g2UF0/80PxNA5cHtTPcz6ZoMMohp04nfkCdEsjBlt6A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://frvnbcltyvcnyympmjua.supabase.co wss://frvnbcltyvcnyympmjua.supabase.co ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>prek. testside</title>
 <script>(function(){var t="auto";try{t=localStorage.getItem("pling_theme")||"auto"}catch(e){}
@@ -6212,7 +6212,7 @@ const {applyPresenceEvent,presenceFromRows,trackPlan,typingToSend,typingShown}=P
 const {dmChats,unreadCount,shouldRing,dpCandidate,dpDecision,freshMessages}=PrekUnread;
 const {inviteFromHash,b64url,isMuted,withMuted,daysText,appBase,externalLink}=PrekHelpers;
 const appUrl=()=>appBase(location); // where links to this app point (the web address, also inside the desktop app)
-const PREK_VERSION="0.1.0",PREK_BUILD="d05b9b6";
+const PREK_VERSION="0.1.0",PREK_BUILD="cb09220";
 if(window.__TAURI_INTERNALS__)document.documentElement.classList.add("desk");
 if(window.__TAURI_INTERNALS__)document.addEventListener("click",e=>{
   const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
@@ -7586,7 +7586,7 @@ const pushKey="prek_push_token";
 /* Uten bunter finnes ikke alltid cap.Plugins.X; registerPlugin(navn) gir en proxy til den innebygde modulen uansett. */
 function nativePlugin(name){const cap=window.Capacitor;if(!(cap&&cap.isNativePlatform&&cap.isNativePlatform()))return null;
   return (cap.Plugins&&cap.Plugins[name])||(cap.registerPlugin?cap.registerPlugin(name):null)}
-/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende. «resize: native» i capacitor.config.json krymper siden til plassen over tastaturet, så skrivefeltet ligger rett over det (resize: none i 0.1.51 la det bak tastaturet). */
+/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende. «resize: body» i capacitor.config.json krymper siden i det tastaturet begynner å komme, så skrivefeltet ligger rett over det uten forsinkelse (none la det bak tastaturet i 0.1.51; native ga ca. ett sekunds forsinkelse i 0.1.52 til 0.1.55). */
 try{const kb=nativePlugin("Keyboard");if(kb&&kb.setAccessoryBarVisible)kb.setAccessoryBarVisible({isVisible:false}).catch(()=>{})}catch(e){}
 function pushPlugin(){try{return nativePlugin("PushNotifications")}catch(e){return null}}
 let pushWired=false;

@@ -1102,7 +1102,7 @@ const pushKey="prek_push_token";
 /* Uten bunter finnes ikke alltid cap.Plugins.X; registerPlugin(navn) gir en proxy til den innebygde modulen uansett. */
 function nativePlugin(name){const cap=window.Capacitor;if(!(cap&&cap.isNativePlatform&&cap.isNativePlatform()))return null;
   return (cap.Plugins&&cap.Plugins[name])||(cap.registerPlugin?cap.registerPlugin(name):null)}
-/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende. «resize: native» i capacitor.config.json krymper siden til plassen over tastaturet, så skrivefeltet ligger rett over det (resize: none i 0.1.51 la det bak tastaturet). */
+/* iPhone-appen: skjul den grå linjen over tastaturet (piler og hake). Dan 27. des: folk synes den er irriterende. «resize: body» i capacitor.config.json krymper siden i det tastaturet begynner å komme, så skrivefeltet ligger rett over det uten forsinkelse (none la det bak tastaturet i 0.1.51; native ga ca. ett sekunds forsinkelse i 0.1.52 til 0.1.55). */
 try{const kb=nativePlugin("Keyboard");if(kb&&kb.setAccessoryBarVisible)kb.setAccessoryBarVisible({isVisible:false}).catch(()=>{})}catch(e){}
 function pushPlugin(){try{return nativePlugin("PushNotifications")}catch(e){return null}}
 let pushWired=false;
