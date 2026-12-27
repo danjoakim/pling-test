@@ -1029,16 +1029,16 @@ function vidEl(v,pending){
     try{const u=await vidLoad(v);poster(u);busy(false);return u}
     catch(e){busy(false);box.classList.add("gone");lab.textContent=tr("vid.missing");btn.hidden=true;return null}
   };
-  btn.addEventListener("click",async e=>{e.stopPropagation();const u=vidCache.get(v.p)||await load();if(u)videoBox(u)});
+  /* Spilles av der klippet ligger (Dan 27. des: ikke åpne en egen fullskjerm med iPhones spiller). Trykk på klippet for å stille det på pause. */
+  const stop=()=>{box.classList.remove("playing")};
+  btn.addEventListener("click",async e=>{
+    e.stopPropagation();const u=vidCache.get(v.p)||await load();if(!u)return;poster(u);
+    const x=box.querySelector("video");x.muted=false;x.onpause=stop;x.onended=()=>{try{x.currentTime=.1}catch(_){}stop()};
+    box.classList.add("playing");x.play().catch(stop);
+  });
+  box.addEventListener("click",e=>{if(!box.classList.contains("playing"))return;e.stopPropagation();const x=box.querySelector("video");if(x)x.pause()});
   if(have)poster(have);else if(v.s<=(window.__vidAuto||VID_AUTO))load(); /* __vidAuto: bare for testene (den falske lagringen rommer ikke 10 MB) */
   return box;
-}
-function videoBox(u){
-  const b=$("#lb");b.textContent="";
-  const vd=el("video",{src:u,controls:"",playsinline:"",autoplay:"","aria-label":tr("vid.alt")});
-  const close=()=>{try{vd.pause()}catch(e){}b.hidden=true;b.textContent=""};
-  b.append(vd,el("div",{class:"row"},el("button",{class:"glass",type:"button",onclick:close},tr("common.close"))));
-  b.hidden=false;vd.play().catch(()=>{});
 }
 async function sendVideo(file){
   if(!S.chat||!file)return;

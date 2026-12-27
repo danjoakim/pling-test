@@ -530,6 +530,8 @@ html.lys .untog{background:#c5ddf2}html.lys .untog.on{background:#2d62c4}
 .vid-btn svg{display:block;width:54px;height:54px}
 .vid-btn[disabled]{cursor:default}
 .vid-lab{position:absolute;left:8px;bottom:8px;padding:2px 9px;border-radius:10px;background:rgba(10,20,40,.6);color:#fff;font-size:12px;font-weight:700;line-height:1.5}
+.vid-box.playing .vid-btn,.vid-box.playing .vid-lab{display:none}
+.vid-box.playing{cursor:pointer}
 .vid-box.gone{aspect-ratio:auto!important;min-height:60px}
 .vid-box.gone .vid-lab{position:static;display:block;padding:14px;background:none;color:var(--mut);font-weight:400}
 .vring{transform-origin:50% 50%;animation:vspin 1s linear infinite}

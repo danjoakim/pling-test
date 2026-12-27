@@ -51,10 +51,15 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
  // 4. B: klippet hentes av seg selv (lite), forhåndsvisning finnes, trykk åpner avspilleren
  await B.evaluate(()=>refresh());await B.waitForSelector(".vid-box",{timeout:8000});
  await B.waitForSelector(".vid-box video",{timeout:8000});
- await B.click(".vid-btn");await B.waitForSelector("#lb:not([hidden]) video");
- const ok=await B.evaluate(()=>new Promise(r=>{const v=document.querySelector("#lb video");const f=()=>r([v.videoWidth,v.videoHeight,v.duration>0]);v.readyState>=1?f():v.onloadedmetadata=f}));
- assert.deepStrictEqual(ok,[160,120,true],"B kan spille klippet");
- await B.click("#lb button");assert.ok(await B.evaluate(()=>document.querySelector("#lb").hidden&&!document.querySelector("#lb video")),"Lukk stenger avspilleren");
+ await B.click(".vid-btn");
+ await B.waitForSelector(".vid-box.playing",{timeout:8000});
+ const ok=await B.evaluate(()=>new Promise(r=>{const v=document.querySelector(".vid-box video");const f=()=>r([v.videoWidth,v.videoHeight,v.duration>0,v.paused,!document.querySelector("#lb video")&&document.querySelector("#lb").hidden]);v.readyState>=1?f():v.onloadedmetadata=f}));
+ assert.deepStrictEqual(ok.slice(0,3),[160,120,true],"B kan spille klippet");
+ assert.ok(ok[4],"ingen egen fullskjerm åpnes");
+ await B.waitForFunction(()=>!document.querySelector(".vid-box video").paused,null,{timeout:8000});
+ await B.click(".vid-box video",{force:true});
+ await B.waitForFunction(()=>document.querySelector(".vid-box video").paused&&!document.querySelector(".vid-box.playing"),null,{timeout:5000});
+ assert.ok(await B.evaluate(()=>getComputedStyle(document.querySelector(".vid-btn")).display!=="none"),"play-knappen er tilbake etter pause");
  console.log("4 B henter og spiller klippet");
 
  // 5. hold-inne-menyen (☺) har Lagre for video; første trykk viser teksten, ikke noe delingsark
@@ -86,9 +91,8 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
  const st=await B.evaluate(()=>{const b=[...document.querySelectorAll("#log .vid-box")][1];return{video:!!b.querySelector("video"),dis:b.querySelector(".vid-btn").disabled,lab:b.querySelector(".vid-lab").textContent}});
  assert.deepStrictEqual([st.video,st.dis],[false,false],"stort klipp venter på trykk: "+JSON.stringify(st));
  await B.evaluate(()=>[...document.querySelectorAll("#log .vid-box")][1].querySelector(".vid-btn").click());
- await B.waitForSelector("#lb:not([hidden]) video",{timeout:10000});
+ await B.waitForSelector("#log .vid-box.playing",{timeout:10000});
  console.log("7 stort klipp venter på trykk, så spilles det");
- await B.click("#lb button");
 
  assert.deepStrictEqual([A.errs,B.errs],[[],[]],"ingen sidefeil: "+JSON.stringify([A.errs,B.errs]));
  console.log("FEIL: ingen");
