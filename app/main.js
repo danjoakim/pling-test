@@ -988,7 +988,7 @@ function lightbox(u,gif){
 /* ---------- videoklipp (27. des) ----------
    Krypteres som bilder (samme nøkkel, samme bøtte) og meldingen bærer `vid` i den krypterte delen. Ingen grense på lengde, men på størrelse (VID_MAX).
    Klipp under VID_AUTO hentes av seg selv; større venter på trykk. Mens det sendes eller hentes går en ring rundt avspillingsknappen. Se claude/video.md. */
-const {validVid,vidMime,fmtDur,fmtSize,vidName,VID_MAX,VID_AUTO}=PrekVideo;
+const {validVid,vidMime,fmtDur,vidName,VID_MAX,VID_AUTO}=PrekVideo;
 const vidCache=new Map(),vidLoading=new Map();
 const VPLAY='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="rgba(10,20,40,.55)"/><path d="M22 17l16 10-16 10z" fill="#fff"/></svg>';
 const VRING='<svg class="vring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="rgba(10,20,40,.55)"/><circle cx="27" cy="27" r="22" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle cx="27" cy="27" r="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 140"/></svg>';
@@ -1016,7 +1016,7 @@ function vidLoad(v){
 }
 function vidEl(v,pending){
   const box=el("span",{class:"vid-box",style:"aspect-ratio:"+v.w+"/"+v.h});
-  const lab=el("span",{class:"vid-lab"},[fmtDur(v.d),fmtSize(v.s)].filter(Boolean).join(" · "));
+  const lab=el("span",{class:"vid-lab"},fmtDur(v.d) /* bare lengden (Dan 27. des: størrelsen er ikke viktig for de som sender video) */);
   const btn=el("button",{type:"button",class:"vid-btn","aria-label":tr("vid.play")});
   const busy=on=>{btn.innerHTML=on?VRING:VPLAY;btn.disabled=on;box.classList.toggle("busy",on)};
   const poster=u=>{if(box.querySelector("video"))return;const vd=el("video",{src:u+"#t=0.1",preload:"metadata",playsinline:"","aria-hidden":"true",tabindex:"-1"});vd.muted=true;box.prepend(vd)};

@@ -36,7 +36,7 @@ const srv=http.createServer((q,r)=>{const f=q.url.startsWith("/lib/")?DIR+q.url.
  await A.setInputFiles("#vf",{name:"klipp.webm",mimeType:"video/webm",buffer:CLIP});
  await A.waitForSelector(".vid-box",{timeout:8000});
  await A.waitForFunction(()=>!document.querySelector(".vid-box.busy")&&document.querySelectorAll("#log .m:not(.pending) .vid-box").length===1,null,{timeout:8000});
- const lab=await A.textContent(".vid-lab");assert.ok(/^0:0[1-2] · \d+ KB$/.test(lab),"etikett: "+lab);
+ const lab=await A.textContent(".vid-lab");assert.ok(/^0:0[1-2]$/.test(lab),"etikett: "+lab);
  assert.ok(await A.locator(".vid-btn svg:not(.vring)").count()>0,"avspillingsknapp");
  const ar=await A.evaluate(()=>document.querySelector(".vid-box").style.aspectRatio);assert.strictEqual(ar.replace(/\s/g,""),"160/120");
  console.log("2 A ser klippet:",lab);
